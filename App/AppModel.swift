@@ -78,6 +78,8 @@ final class AppModel {
     var lastExtensionActivity: Date?
     /// What macOS reports for the Mail extension. Nil when it could not be asked.
     var extensionEnabled: Bool?
+    /// True after an update installed while Mail was open: Mail checks nothing until it is restarted.
+    var mailNeedsRestart = false
     var loginItemError: String?
 
     /// Whether macOS opens Coincide when you log in. On by default, set once on first launch.
@@ -121,6 +123,7 @@ final class AppModel {
         }
         loadKey()
         loadFallbackKey()
+        MailRestart.noteLaunch(hadRunBefore: UserDefaults.standard.bool(forKey: "loginItemConfigured"))
         refresh()
         if !UserDefaults.standard.bool(forKey: "loginItemConfigured") {
             UserDefaults.standard.set(true, forKey: "loginItemConfigured")
@@ -186,6 +189,8 @@ final class AppModel {
         if loaded != entries { entries = loaded }
         let beat = heartbeat.lastBeat
         if beat != lastExtensionActivity { lastExtensionActivity = beat }
+        let restart = MailRestart.isNeeded
+        if restart != mailNeedsRestart { mailNeedsRestart = restart }
         Task.detached(priority: .utility) {
             let enabled = ExtensionStatus.isEnabledInMail()
             await MainActor.run {

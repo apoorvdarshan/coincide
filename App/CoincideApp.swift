@@ -72,6 +72,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.activate()
             ensureWindow(attemptsLeft: 4)
         }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { MailRestart.askIfNeeded() }
     }
 
     /// An app that stays out of the Dock sometimes launches without its window. Opening the app again,

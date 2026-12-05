@@ -1,9 +1,13 @@
 {
   "title": "Changelog - Coincide",
-  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.1.3.",
+  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.1.4.",
   "h1": "Changelog",
   "lede": "Every release of Coincide, newest first. The app updates itself by default, so you most likely already have the latest version.",
   "sections": [
+    {
+      "h2": "0.1.4 (December 5, 2026)",
+      "html": "<ul><li><strong>Fixed: filtering stopped after an update.</strong> When Coincide was updated while Mail was open, Mail kept using the old copy of the extension and checked no mail until Mail was restarted. Coincide now notices this and offers to restart Mail for you.</li><li>If you updated from an earlier version and Mail has been open since, restart Mail once.</li></ul>"
+    },
     {
       "h2": "0.1.3 (December 5, 2026)",
       "html": "<ul><li>Added a Product Hunt link to the Support and About pages.</li></ul>"

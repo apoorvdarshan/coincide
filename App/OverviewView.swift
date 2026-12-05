@@ -7,6 +7,7 @@ struct OverviewView: View {
 
     var body: some View {
         PageScroll(title: heroTitle, subtitle: LocalizedStringKey(heroSubtitle)) {
+            if model.mailNeedsRestart { restartMailCard }
             status
             if case .waitingForMail = model.state { turnOnCard }
             if case .needsModel = model.state { needsModelCard }
@@ -16,15 +17,17 @@ struct OverviewView: View {
     }
 
     private var heroTitle: LocalizedStringKey {
+        if model.mailNeedsRestart { return "Mail needs a restart" }
         switch model.state {
-        case .active: "Your mail is being filtered"
-        case .paused: "Filtering is paused"
-        case .waitingForMail: "One step left"
-        case .needsModel: "Finish setting up"
+        case .active: return "Your mail is being filtered"
+        case .paused: return "Filtering is paused"
+        case .waitingForMail: return "One step left"
+        case .needsModel: return "Finish setting up"
         }
     }
 
     private var heroSubtitle: String {
+        if model.mailNeedsRestart { return "No mail is being checked until Mail is restarted." }
         switch model.state {
         case .active, .paused:
             return model.settings.mode == .moveToJunk ? "Spam, scams and phishing go to Junk." : "Watch Only: unwanted mail is flagged and nothing moves."
@@ -71,6 +74,22 @@ struct OverviewView: View {
                 }
                 .padding(.horizontal, 18)
                 .padding(.vertical, 12)
+            }
+        }
+    }
+
+    private var restartMailCard: some View {
+        Card {
+            HStack(spacing: 14) {
+                Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 26)).foregroundStyle(.orange)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Restart Mail to finish updating").font(.headline)
+                    Text("Coincide was updated while Mail was open. Mail checks no mail until it is restarted.").foregroundStyle(.secondary)
+                }
+                Spacer()
+                Button("Restart Mail") { MailRestart.restartMail { model.refresh() } }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
             }
         }
     }

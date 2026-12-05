@@ -80,3 +80,4 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 - Never invent menu names, settings or steps. Only use what is on this sheet.
 - UK/US spelling: US.
 - Product Hunt: https://www.producthunt.com/posts/coincide-2 (launch day 5 December 2026).
+- After Coincide is updated while Mail is open, Mail keeps using the old copy of the extension and checks no mail until Mail is restarted. From 0.1.4 the app notices this and offers to restart Mail. Versions 0.1.1 to 0.1.3 did not, so anyone updated by them must restart Mail once.

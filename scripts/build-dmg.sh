@@ -21,10 +21,15 @@ xcodebuild -project Coincide.xcodeproj -scheme Coincide -configuration Release \
   -derivedDataPath "$DERIVED" -destination "generic/platform=macOS" \
   ONLY_ACTIVE_ARCH=NO COINCIDE_SIGN_IDENTITY="$IDENTITY" \
   OTHER_CODE_SIGN_FLAGS="--timestamp" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
-  build | grep -E "error:|warning: .*deprecated|BUILD (SUCCEEDED|FAILED)" || true
+  build > "$DIST.build.log" 2>&1 || { grep -E "error:|BUILD FAILED" "$DIST.build.log" >&2; echo "Build failed. Nothing was packed." >&2; exit 1; }
+grep -E "warning: .*deprecated|BUILD SUCCEEDED" "$DIST.build.log" || true
+rm -f "$DIST.build.log"
 
 APP="$DERIVED/Build/Products/Release/Coincide.app"
 test -d "$APP" || { echo "Build failed: $APP is missing" >&2; exit 1; }
+# A failed build once left the previous version's app here, and it was packed under the new name.
+BUILT="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$APP/Contents/Info.plist")"
+test "$BUILT" = "$VERSION" || { echo "Built app is $BUILT, not $VERSION. Nothing was packed." >&2; exit 1; }
 codesign --verify --deep --strict "$APP"
 lipo -archs "$APP/Contents/MacOS/Coincide"
 
