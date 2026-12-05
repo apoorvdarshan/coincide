@@ -114,6 +114,7 @@ extension ProviderPreset {
         case "apple": "apple.intelligence"
         case "ollama", "lmstudio": "desktopcomputer"
         case "custom": "server.rack"
+        case _ where cliTool != nil: "terminal"
         default: "cloud"
         }
     }
@@ -123,6 +124,7 @@ extension ProviderPreset {
         case "apple": "Free, private, no setup"
         case "ollama", "lmstudio": "A model you run yourself"
         case "custom": "Any OpenAI-compatible address"
+        case _ where cliTool != nil: "Uses the tool's own sign-in"
         default: "Your own API key"
         }
     }

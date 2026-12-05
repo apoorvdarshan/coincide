@@ -7,6 +7,7 @@ You choose the model:
 - **Apple Intelligence**, on your Mac. Free, no key, and no email leaves the Mac.
 - **A local model** through Ollama, LM Studio or any OpenAI-compatible server on your Mac or network.
 - **Your own API key** for OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or any other OpenAI-compatible service.
+- **A command-line tool you already use**: Claude Code, Codex or OpenCode, with its own sign-in and no key to enter.
 
 > **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so check Junk and the Activity page while you get used to it.
 
@@ -71,6 +72,14 @@ swift run coincide-check message.eml
 - With a hosted service, each new Inbox message's sender, recipients, subject and headers are sent to the address you entered, plus its text unless you turn that off. What happens to it there is up to that service.
 - Plain `http` is accepted only for this Mac and `.local` names. Anything else must be `https`.
 - API keys are stored in a file only your user can read, inside the app's group container. They are sent only in request headers.
+
+## Command-line tools
+
+Coincide can judge mail with Claude Code, Codex or OpenCode if one is installed and signed in. The Mail extension is sandboxed and cannot start programs, so the app runs the tool for it: the extension sends the request to the app over a connection on `127.0.0.1`, guarded by a token only the two of them can read.
+
+- The app has to be running. Open at Login, on by default, takes care of that.
+- It is slower than the other choices, several seconds a message.
+- Email text is untrusted, so each tool is kept away from your files and shell as far as it allows: Claude Code runs with no tools, Codex in a read-only sandbox, and OpenCode without permission to approve anything. All run in an empty folder.
 
 ## The app
 

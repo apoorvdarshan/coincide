@@ -38,6 +38,10 @@ final class AppModel {
     private let heartbeat: ExtensionHeartbeat
     let history: HistoryStore
     let keys = SharedGroup.keys
+    private let bridge: CLIBridgeServer
+    /// Command-line AI tools found on this Mac.
+    var installedTools: [CLITool] = []
+    var toolsChecked = false
 
     var page: Page = .overview
 
@@ -105,7 +109,16 @@ final class AppModel {
         settingsStore = SettingsStore(directory: directory)
         heartbeat = ExtensionHeartbeat(directory: directory)
         history = HistoryStore(directory: directory)
+        bridge = CLIBridgeServer(directory: directory)
         settings = settingsStore.load()
+        bridge.start()
+        Task.detached(priority: .utility) {
+            let found = CLIRunner.installedTools()
+            await MainActor.run {
+                self.installedTools = found
+                self.toolsChecked = true
+            }
+        }
         loadKey()
         loadFallbackKey()
         refresh()
@@ -143,6 +156,8 @@ final class AppModel {
         switch settings.provider {
         case .appleIntelligence:
             return appleIntelligenceProblem
+        case .cli:
+            return toolsChecked && !installedTools.contains(settings.cliTool) ? "install \(settings.cliTool.name) first" : nil
         case .openAICompatible, .anthropic:
             if settings.provider == .openAICompatible, Endpoint.trimmed(settings.baseURL).isEmpty { return "enter the server address" }
             if preset.needsKey, apiKey.trimmingCharacters(in: .whitespaces).isEmpty { return "add your API key" }
@@ -161,7 +176,7 @@ final class AppModel {
     }
 
     var modelName: String {
-        settings.provider == .appleIntelligence ? "Apple Intelligence" : (settings.model.isEmpty ? preset.name : settings.model)
+        ClassifierFactory.sourceName(for: settings)
     }
 
     // MARK: Activity
@@ -201,10 +216,11 @@ final class AppModel {
         settings.provider = preset.provider
         settings.baseURL = preset.baseURL
         settings.model = ""
+        if let tool = preset.cliTool { settings.cliTool = tool }
         models = []
         connection = nil
         loadKey()
-        if preset.provider != .appleIntelligence, !preset.baseURL.isEmpty, !preset.needsKey || !apiKey.isEmpty {
+        if preset.provider != .appleIntelligence, preset.provider != .cli, !preset.baseURL.isEmpty, !preset.needsKey || !apiKey.isEmpty {
             Task { await checkConnection() }
         }
     }
@@ -213,6 +229,10 @@ final class AppModel {
     func checkConnection() async {
         isChecking = true
         defer { isChecking = false }
+        if settings.provider == .cli {
+            connection = installedTools.contains(settings.cliTool) ? .ok("\(settings.cliTool.name) is installed.") : .failed("\(settings.cliTool.name) is not installed.")
+            return
+        }
         if settings.provider == .appleIntelligence {
             connection = appleIntelligenceProblem.map { .failed("Not available: \($0).") } ?? .ok("Ready on this Mac.")
             return
@@ -248,6 +268,7 @@ final class AppModel {
         var s = settings
         s.provider = settings.fallbackProvider
         s.baseURL = settings.fallbackBaseURL
+        s.cliTool = settings.fallbackCLITool
         return ProviderPreset.matching(s)
     }
 
@@ -261,6 +282,7 @@ final class AppModel {
         settings.fallbackProvider = preset.provider
         settings.fallbackBaseURL = preset.baseURL
         settings.fallbackModel = ""
+        if let tool = preset.cliTool { settings.fallbackCLITool = tool }
         fallbackModels = []
         fallbackConnection = nil
         loadFallbackKey()
@@ -272,6 +294,8 @@ final class AppModel {
         switch fallback.provider {
         case .appleIntelligence:
             return appleIntelligenceProblem
+        case .cli:
+            return installedTools.contains(fallback.cliTool) ? nil : "\(fallback.cliTool.name) is not installed"
         case .openAICompatible, .anthropic:
             if fallback.provider == .openAICompatible, Endpoint.trimmed(fallback.baseURL).isEmpty { return "enter the server address" }
             if fallbackPreset.needsKey, fallbackKey.trimmingCharacters(in: .whitespaces).isEmpty { return "add its API key" }
@@ -284,6 +308,10 @@ final class AppModel {
         guard let fallback = settings.fallbackSettings else { return }
         isCheckingFallback = true
         defer { isCheckingFallback = false }
+        if fallback.provider == .cli {
+            fallbackConnection = installedTools.contains(fallback.cliTool) ? .ok("\(fallback.cliTool.name) is installed.") : .failed("\(fallback.cliTool.name) is not installed.")
+            return
+        }
         if fallback.provider == .appleIntelligence {
             fallbackConnection = appleIntelligenceProblem.map { .failed("Not available: \($0).") } ?? .ok("Ready on this Mac.")
             return

@@ -109,7 +109,7 @@ public struct ModelLister: Sendable {
         var request: URLRequest
         let key = keys.apiKey(account: settings.keyAccount) ?? ""
         switch settings.provider {
-        case .appleIntelligence:
+        case .appleIntelligence, .cli:
             return []
         case .anthropic:
             request = URLRequest(url: try Endpoint.url(base: AnthropicClassifier.base(settings), path: "/v1/models"))

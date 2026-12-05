@@ -422,3 +422,55 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(await engine.evaluate(sample).entry.action == .failed)
     }
 }
+
+@Suite struct CLIToolTests {
+    @Test func claudeRunsWithNoTools() {
+        let args = CLITool.claude.arguments(system: "SYS", prompt: "MAIL", model: "")
+        #expect(args.first == "-p")
+        #expect(args.last == "MAIL")
+        let tools = args.firstIndex(of: "--tools")!
+        #expect(args[tools + 1] == "")
+        #expect(args.contains("--strict-mcp-config"))
+        #expect(!args.contains("--model"))
+        #expect(CLITool.claude.arguments(system: "S", prompt: "P", model: "haiku").contains("haiku"))
+    }
+
+    @Test func codexIsReadOnlyAndOpenCodeNeverAutoApproves() {
+        let codex = CLITool.codex.arguments(system: "SYS", prompt: "MAIL", model: "")
+        #expect(codex[0...2] == ["exec", "--sandbox", "read-only"])
+        #expect(codex.last == "SYS\n\nMAIL")
+        let opencode = CLITool.opencode.arguments(system: "SYS", prompt: "MAIL", model: "a/b")
+        #expect(opencode.first == "run")
+        #expect(!opencode.contains("--auto"))
+        #expect(opencode.contains("a/b"))
+    }
+
+    @Test func presetsAndNames() {
+        var s = Settings()
+        s.provider = .cli
+        s.cliTool = .codex
+        #expect(ProviderPreset.matching(s).id == "cli-codex")
+        #expect(ClassifierFactory.sourceName(for: s) == "Codex")
+        s.fallbackEnabled = true
+        s.fallbackProvider = .cli
+        s.fallbackCLITool = .opencode
+        #expect(s.fallbackSettings?.cliTool == .opencode)
+    }
+
+    @Test func bridgeIsUsedAndItsAbsenceIsExplained() async throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("coincide-tests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        var s = Settings()
+        s.provider = .cli
+        let seen = Box<URLRequest>()
+        let http = MockHTTP(body: #"{"text":"Sure. {\"verdict\":\"spam\",\"reason\":\"pitch\"}"}"#) { seen.value = $0 }
+        let classifier = CLIBridgeClassifier(directory: dir, http: http)
+        await #expect(throws: FilterError.self) { try await classifier.classify(sample, settings: s) }
+        try BridgeFile(directory: dir).save(BridgeInfo(port: 5123, token: "secret"))
+        let mode = try FileManager.default.attributesOfItem(atPath: BridgeFile(directory: dir).fileURL.path)[.posixPermissions] as? Int
+        #expect(mode == 0o600)
+        #expect(try await classifier.classify(sample, settings: s).kind == .spam)
+        #expect(seen.value?.url?.absoluteString == "http://127.0.0.1:5123/classify")
+        #expect(seen.value?.value(forHTTPHeaderField: "X-Coincide-Token") == "secret")
+    }
+}

@@ -10,7 +10,8 @@ struct ModelView: View {
     var body: some View {
         PageScroll {
             group("On this Mac", subtitle: "Mail never leaves your Mac or your network.", presets: ProviderPreset.all.filter(\.isLocal))
-            group("With your own key", subtitle: "Mail is sent to the service you choose.", presets: ProviderPreset.all.filter { !$0.isLocal })
+            group("With your own key", subtitle: "Mail is sent to the service you choose.", presets: ProviderPreset.all.filter { !$0.isLocal && $0.cliTool == nil })
+            group("Command-line tools on this Mac", subtitle: "Uses a tool you already installed and signed in to, with no key to enter.", presets: ProviderPreset.all.filter { $0.cliTool != nil })
             configuration
             fallback
             if let error = model.saveError {
@@ -25,7 +26,9 @@ struct ModelView: View {
             SectionTitle(title, subtitle: subtitle)
             LazyVGrid(columns: columns, alignment: .leading, spacing: 10) {
                 ForEach(presets) { preset in
-                    PresetCard(preset: preset, isSelected: preset == model.preset) { model.choose(preset) }
+                    let missing = preset.cliTool.map { model.toolsChecked && !model.installedTools.contains($0) } ?? false
+                    PresetCard(preset: preset, isSelected: preset == model.preset, isMissing: missing) { model.choose(preset) }
+                        .disabled(missing)
                 }
             }
         }
@@ -38,7 +41,9 @@ struct ModelView: View {
             SectionTitle(LocalizedStringKey(model.preset.shortName))
             Card {
                 VStack(alignment: .leading, spacing: 14) {
-                    if model.settings.provider == .appleIntelligence {
+                    if model.settings.provider == .cli {
+                        cliConfiguration
+                    } else if model.settings.provider == .appleIntelligence {
                         if let problem = model.appleIntelligenceProblem {
                             Label("Not available: \(problem).", systemImage: "exclamationmark.triangle.fill")
                                 .foregroundStyle(.orange)
@@ -115,6 +120,27 @@ struct ModelView: View {
     }
 
     @ViewBuilder
+    private var cliConfiguration: some View {
+        @Bindable var model = model
+        let tool = model.settings.cliTool
+        if model.installedTools.contains(tool) {
+            Label("\(tool.name) is installed. Coincide runs it for each new message.", systemImage: "checkmark.circle.fill")
+                .foregroundStyle(.green)
+        } else if model.toolsChecked {
+            Label("\(tool.name) was not found on this Mac.", systemImage: "exclamationmark.triangle.fill")
+                .foregroundStyle(.orange)
+        }
+        field("Model (optional)") {
+            TextField("Model", text: $model.settings.model, prompt: Text("Leave empty to use the tool's default"))
+                .labelsHidden()
+                .textFieldStyle(.roundedBorder)
+        }
+        Text("This uses \(tool.name)'s own sign-in and plan, and sends each message wherever that tool sends it. It is slower than the other choices, often several seconds a message, and it needs the Coincide app running, which Open at Login takes care of. The tool is run with its own file and command tools switched off or read-only, because email text is untrusted.")
+            .font(.callout)
+            .foregroundStyle(.secondary)
+    }
+
+    @ViewBuilder
     private var fallback: some View {
         @Bindable var model = model
         VStack(alignment: .leading, spacing: 10) {
@@ -132,7 +158,13 @@ struct ModelView: View {
                         Picker("Fallback", selection: Binding(get: { model.fallbackPreset }, set: { model.chooseFallback($0) })) {
                             ForEach(ProviderPreset.all) { Text($0.shortName).tag($0) }
                         }
-                        if model.settings.fallbackProvider != .appleIntelligence {
+                        if model.settings.fallbackProvider == .cli {
+                            field("Model (optional)") {
+                                TextField("Model", text: $model.settings.fallbackModel, prompt: Text("Leave empty to use the tool's default"))
+                                    .labelsHidden()
+                                    .textFieldStyle(.roundedBorder)
+                            }
+                        } else if model.settings.fallbackProvider != .appleIntelligence {
                             if model.fallbackPreset.id == "custom" {
                                 field("Server address") {
                                     TextField("Server address", text: $model.settings.fallbackBaseURL, prompt: Text(verbatim: "https://example.com/v1"))
@@ -197,6 +229,7 @@ struct ModelView: View {
 struct PresetCard: View {
     let preset: ProviderPreset
     let isSelected: Bool
+    var isMissing = false
     let action: () -> Void
 
     var body: some View {
@@ -208,7 +241,7 @@ struct PresetCard: View {
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(preset.shortName).fontWeight(.medium).lineLimit(1)
-                    Text(preset.tagline).font(.callout).foregroundStyle(.secondary).lineLimit(2)
+                    Text(isMissing ? "Not installed" : preset.tagline).font(.callout).foregroundStyle(.secondary).lineLimit(2)
                 }
                 Spacer(minLength: 0)
                 if isSelected {

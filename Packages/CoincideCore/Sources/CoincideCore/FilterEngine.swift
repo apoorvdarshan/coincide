@@ -13,8 +13,10 @@ public struct Decision: Sendable {
 
 public enum ClassifierFactory {
     public static func make(for settings: Settings, keys: any KeyProviding,
-                            http: any HTTPClient = URLSessionHTTPClient()) -> any SpamClassifier {
+                            http: any HTTPClient = URLSessionHTTPClient(),
+                            bridgeDirectory: URL = SharedGroup.directory()) -> any SpamClassifier {
         switch settings.provider {
+        case .cli: return CLIBridgeClassifier(directory: bridgeDirectory, http: http)
         case .appleIntelligence: return AppleIntelligenceClassifier()
         case .openAICompatible: return OpenAICompatibleClassifier(http: http, keys: keys)
         case .anthropic: return AnthropicClassifier(http: http, keys: keys)
@@ -24,6 +26,7 @@ public enum ClassifierFactory {
     public static func sourceName(for settings: Settings) -> String {
         switch settings.provider {
         case .appleIntelligence: return "Apple Intelligence"
+        case .cli: return settings.model.isEmpty ? settings.cliTool.name : "\(settings.cliTool.name) (\(settings.model))"
         default: return settings.model.isEmpty ? ProviderPreset.matching(settings).name : settings.model
         }
     }

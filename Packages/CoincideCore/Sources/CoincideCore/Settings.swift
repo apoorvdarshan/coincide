@@ -7,6 +7,8 @@ public enum ProviderKind: String, Codable, Sendable, CaseIterable {
     case openAICompatible
     /// Anthropic's Messages API.
     case anthropic
+    /// A command-line tool on this Mac, such as Claude Code, run by the app.
+    case cli
 }
 
 public enum FilterMode: String, Codable, Sendable, CaseIterable {
@@ -37,6 +39,9 @@ public struct Settings: Codable, Equatable, Sendable {
     public var fallbackProvider: ProviderKind = .appleIntelligence
     public var fallbackBaseURL = ""
     public var fallbackModel = ""
+    /// Which command-line tool to use when the provider is `.cli`.
+    public var cliTool: CLITool = .claude
+    public var fallbackCLITool: CLITool = .claude
 
     public init() {}
 
@@ -57,6 +62,8 @@ public struct Settings: Codable, Equatable, Sendable {
         fallbackProvider = try c.decodeIfPresent(ProviderKind.self, forKey: .fallbackProvider) ?? d.fallbackProvider
         fallbackBaseURL = try c.decodeIfPresent(String.self, forKey: .fallbackBaseURL) ?? d.fallbackBaseURL
         fallbackModel = try c.decodeIfPresent(String.self, forKey: .fallbackModel) ?? d.fallbackModel
+        cliTool = try c.decodeIfPresent(CLITool.self, forKey: .cliTool) ?? d.cliTool
+        fallbackCLITool = try c.decodeIfPresent(CLITool.self, forKey: .fallbackCLITool) ?? d.fallbackCLITool
     }
 
     /// These settings with the fallback model in place of the main one. Nil when no fallback is set.
@@ -66,6 +73,7 @@ public struct Settings: Codable, Equatable, Sendable {
         s.provider = fallbackProvider
         s.baseURL = fallbackBaseURL
         s.model = fallbackModel
+        s.cliTool = fallbackCLITool
         s.fallbackEnabled = false
         return s
     }
@@ -74,6 +82,7 @@ public struct Settings: Codable, Equatable, Sendable {
     public var keyAccount: String {
         switch provider {
         case .appleIntelligence: return "apple-intelligence"
+        case .cli: return "cli"
         case .anthropic: return Endpoint.host(of: baseURL) ?? "api.anthropic.com"
         case .openAICompatible: return Endpoint.host(of: baseURL) ?? "custom"
         }
@@ -88,6 +97,7 @@ public struct ProviderPreset: Identifiable, Sendable, Hashable {
     public var baseURL: String
     public var needsKey: Bool
     public var isLocal: Bool
+    public var cliTool: CLITool?
 
     public static let all: [ProviderPreset] = [
         .init(id: "apple", name: "Apple Intelligence (on this Mac)", provider: .appleIntelligence, baseURL: "", needsKey: false, isLocal: true),
@@ -99,11 +109,14 @@ public struct ProviderPreset: Identifiable, Sendable, Hashable {
         .init(id: "openrouter", name: "OpenRouter", provider: .openAICompatible, baseURL: "https://openrouter.ai/api/v1", needsKey: true, isLocal: false),
         .init(id: "deepseek", name: "DeepSeek", provider: .openAICompatible, baseURL: "https://api.deepseek.com/v1", needsKey: true, isLocal: false),
         .init(id: "custom", name: "Other OpenAI-compatible server", provider: .openAICompatible, baseURL: "", needsKey: false, isLocal: false),
-    ]
+    ] + CLITool.allCases.map {
+        .init(id: "cli-" + $0.rawValue, name: $0.name, provider: .cli, baseURL: "", needsKey: false, isLocal: false, cliTool: $0)
+    }
 
     /// The preset that matches these settings, or the custom one.
     public static func matching(_ settings: Settings) -> ProviderPreset {
         if settings.provider == .appleIntelligence { return all[0] }
+        if settings.provider == .cli { return all.first { $0.cliTool == settings.cliTool }! }
         let wanted = Endpoint.trimmed(settings.baseURL)
         return all.first { $0.provider == settings.provider && !$0.baseURL.isEmpty && $0.baseURL == wanted }
             ?? all.first { $0.id == (settings.provider == .anthropic ? "anthropic" : "custom") }!
