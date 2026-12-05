@@ -39,6 +39,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         LSApplicationCategoryType: public.app-category.productivity
+        LSUIElement: true
         LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
         CoincideGroup: $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)
         NSAppTransportSecurity:
@@ -47,9 +48,9 @@ targets:
     entitlements:
       path: App/Coincide.entitlements
       properties:
-        com.apple.security.app-sandbox: true
-        com.apple.security.network.client: true
-        com.apple.security.files.user-selected.read-only: true
+        # The app is not sandboxed so it can ask macOS whether the Mail extension is switched on.
+        # The extension, which is what reads mail, stays sandboxed.
+        com.apple.security.app-sandbox: false
         com.apple.security.application-groups:
           - $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)
   CoincideMailExtension:

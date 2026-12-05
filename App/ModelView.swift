@@ -12,6 +12,7 @@ struct ModelView: View {
             group("On this Mac", subtitle: "Mail never leaves your Mac or your network.", presets: ProviderPreset.all.filter(\.isLocal))
             group("With your own key", subtitle: "Mail is sent to the service you choose.", presets: ProviderPreset.all.filter { !$0.isLocal })
             configuration
+            fallback
             if let error = model.saveError {
                 Label("Settings could not be saved: \(error)", systemImage: "exclamationmark.triangle.fill")
                     .foregroundStyle(.red)
@@ -113,6 +114,78 @@ struct ModelView: View {
         }
     }
 
+    @ViewBuilder
+    private var fallback: some View {
+        @Bindable var model = model
+        VStack(alignment: .leading, spacing: 10) {
+            SectionTitle("Fallback model", subtitle: "Asked when the model above fails, is over its limit or takes too long.")
+            Card {
+                VStack(alignment: .leading, spacing: 14) {
+                    HStack {
+                        Text("Use a fallback model")
+                        Spacer()
+                        Toggle("Use a fallback model", isOn: $model.settings.fallbackEnabled)
+                            .labelsHidden()
+                            .toggleStyle(.switch)
+                    }
+                    if model.settings.fallbackEnabled {
+                        Picker("Fallback", selection: Binding(get: { model.fallbackPreset }, set: { model.chooseFallback($0) })) {
+                            ForEach(ProviderPreset.all) { Text($0.shortName).tag($0) }
+                        }
+                        if model.settings.fallbackProvider != .appleIntelligence {
+                            if model.fallbackPreset.id == "custom" {
+                                field("Server address") {
+                                    TextField("Server address", text: $model.settings.fallbackBaseURL, prompt: Text(verbatim: "https://example.com/v1"))
+                                        .labelsHidden()
+                                        .textFieldStyle(.roundedBorder)
+                                }
+                            }
+                            field(model.fallbackPreset.needsKey ? "API key" : "API key (optional)") {
+                                SecureField("API key", text: $model.fallbackKey)
+                                    .labelsHidden()
+                                    .textFieldStyle(.roundedBorder)
+                            }
+                            field("Model") {
+                                HStack {
+                                    TextField("Model", text: $model.settings.fallbackModel, prompt: Text("Model name"))
+                                        .labelsHidden()
+                                        .textFieldStyle(.roundedBorder)
+                                    Menu("Choose") {
+                                        ForEach(model.fallbackModels, id: \.self) { name in
+                                            Button(name) { model.settings.fallbackModel = name }
+                                        }
+                                    }
+                                    .fixedSize()
+                                    .disabled(model.fallbackModels.isEmpty)
+                                }
+                            }
+                        }
+                        HStack(spacing: 10) {
+                            Button("Connect") { Task { await model.checkFallback() } }
+                                .disabled(model.isCheckingFallback)
+                            if model.isCheckingFallback { ProgressView().controlSize(.small) }
+                            switch model.fallbackConnection {
+                            case .ok(let text):
+                                Label(text, systemImage: "checkmark.circle.fill").foregroundStyle(.green)
+                            case .failed(let text):
+                                Label(text, systemImage: "xmark.circle.fill").foregroundStyle(.red).lineLimit(3)
+                            case nil:
+                                EmptyView()
+                            }
+                        }
+                        if let problem = model.fallbackProblem {
+                            Label("Not ready yet: \(problem).", systemImage: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.orange)
+                        } else if model.fallbackPreset == model.preset && model.settings.fallbackModel == model.settings.model {
+                            Label("This is the same model as above, so it will fail the same way.", systemImage: "exclamationmark.triangle.fill")
+                                .foregroundStyle(.orange)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     private func field<Content: View>(_ label: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 5) {
             Text(label).font(.callout.weight(.medium))
@@ -131,7 +204,7 @@ struct PresetCard: View {
             HStack(spacing: 10) {
                 Image(systemName: preset.symbol)
                     .font(.title3)
-                    .foregroundStyle(isSelected ? Color.accentColor : .secondary)
+                    .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 1) {
                     Text(preset.shortName).fontWeight(.medium).lineLimit(1)
@@ -144,11 +217,7 @@ struct PresetCard: View {
             }
             .padding(12)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(isSelected ? AnyShapeStyle(Color.accentColor.opacity(0.12)) : AnyShapeStyle(.background.secondary),
-                        in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator.opacity(0.5)), lineWidth: isSelected ? 1.5 : 1))
-            .contentShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+            .selectable(isSelected, radius: 10)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

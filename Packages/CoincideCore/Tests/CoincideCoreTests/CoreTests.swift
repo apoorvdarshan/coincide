@@ -364,3 +364,61 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(abs((heartbeat.lastBeat ?? .distantPast).timeIntervalSinceNow) < 5)
     }
 }
+
+@Suite struct FallbackTests {
+    func settings() -> Settings {
+        var s = Settings()
+        s.provider = .openAICompatible
+        s.baseURL = "https://api.openai.com/v1"
+        s.model = "main-model"
+        s.fallbackEnabled = true
+        s.fallbackProvider = .openAICompatible
+        s.fallbackBaseURL = "http://localhost:11434/v1"
+        s.fallbackModel = "local-model"
+        return s
+    }
+
+    @Test func fallbackSettingsSwapTheModel() {
+        let f = settings().fallbackSettings
+        #expect(f?.model == "local-model")
+        #expect(f?.keyAccount == "localhost")
+        #expect(f?.fallbackEnabled == false)
+        #expect(Settings().fallbackSettings == nil)
+    }
+
+    @Test func fallbackAnswersWhenMainFails() async {
+        let engine = FilterEngine(settings: settings(),
+                                  classifier: FixedClassifier(result: .failure(.http(status: 429, message: "limit"))),
+                                  fallback: FixedClassifier(result: .success(Verdict(kind: .spam, reason: "r"))), timeout: 5)
+        let d = await engine.evaluate(sample)
+        #expect(d.outcome == .moveToJunk)
+        #expect(d.entry.source == "local-model (fallback)")
+    }
+
+    @Test func mainAnswerIsUsedWhenItWorks() async {
+        let engine = FilterEngine(settings: settings(),
+                                  classifier: FixedClassifier(result: .success(Verdict(kind: .legitimate, reason: "r"))),
+                                  fallback: FixedClassifier(result: .success(Verdict(kind: .spam, reason: "r"))), timeout: 5)
+        let d = await engine.evaluate(sample)
+        #expect(d.outcome == .keep)
+        #expect(d.entry.source == "main-model")
+    }
+
+    @Test func bothFailingKeepsTheEmail() async {
+        let engine = FilterEngine(settings: settings(),
+                                  classifier: FixedClassifier(result: .failure(.timedOut)),
+                                  fallback: FixedClassifier(result: .failure(.http(status: 500, message: "down"))), timeout: 5)
+        let d = await engine.evaluate(sample)
+        #expect(d.outcome == .keep)
+        #expect(d.entry.action == .failed)
+        #expect(d.entry.reason.contains("fallback model also failed"))
+    }
+
+    @Test func noFallbackWhenTurnedOff() async {
+        var s = settings()
+        s.fallbackEnabled = false
+        let engine = FilterEngine(settings: s, classifier: FixedClassifier(result: .failure(.timedOut)),
+                                  fallback: FixedClassifier(result: .success(Verdict(kind: .spam, reason: "r"))), timeout: 5)
+        #expect(await engine.evaluate(sample).entry.action == .failed)
+    }
+}

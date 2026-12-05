@@ -1,6 +1,7 @@
 import CoincideCore
 import Foundation
 import Observation
+import ServiceManagement
 import SwiftUI
 
 /// Whether mail is being filtered right now, as shown on Overview and in the sidebar.
@@ -22,7 +23,7 @@ enum FilterState {
     var shortTitle: LocalizedStringKey {
         switch self {
         case .needsModel: "Needs setup"
-        case .waitingForMail: "Not on in Mail yet"
+        case .waitingForMail: "Not linked to Mail"
         case .paused: "Paused"
         case .active: "Filtering"
         }
@@ -71,6 +72,28 @@ final class AppModel {
     var isChecking = false
     var entries: [HistoryEntry] = []
     var lastExtensionActivity: Date?
+    /// What macOS reports for the Mail extension. Nil when it could not be asked.
+    var extensionEnabled: Bool?
+    var loginItemError: String?
+
+    /// Whether macOS opens Coincide when you log in. On by default, set once on first launch.
+    var openAtLogin = false {
+        didSet {
+            guard openAtLogin != oldValue, !isLoadingLoginItem else { return }
+            do {
+                if openAtLogin {
+                    try SMAppService.mainApp.register()
+                } else {
+                    try SMAppService.mainApp.unregister()
+                }
+                loginItemError = nil
+            } catch {
+                loginItemError = error.localizedDescription
+            }
+            syncLoginItem()
+        }
+    }
+    private var isLoadingLoginItem = false
 
     enum ConnectionResult: Equatable {
         case ok(String)
@@ -84,7 +107,23 @@ final class AppModel {
         history = HistoryStore(directory: directory)
         settings = settingsStore.load()
         loadKey()
+        loadFallbackKey()
         refresh()
+        if !UserDefaults.standard.bool(forKey: "loginItemConfigured") {
+            UserDefaults.standard.set(true, forKey: "loginItemConfigured")
+            do {
+                try SMAppService.mainApp.register()
+            } catch {
+                loginItemError = error.localizedDescription
+            }
+        }
+        syncLoginItem()
+    }
+
+    private func syncLoginItem() {
+        isLoadingLoginItem = true
+        openAtLogin = SMAppService.mainApp.status == .enabled
+        isLoadingLoginItem = false
     }
 
     private func loadKey() {
@@ -112,9 +151,12 @@ final class AppModel {
         }
     }
 
+    /// True once Coincide is selected under Mail > Settings > Extensions.
+    var isLinkedToMail: Bool { extensionEnabled ?? (lastExtensionActivity != nil) }
+
     var state: FilterState {
         if let problem = modelProblem { return .needsModel(problem) }
-        if lastExtensionActivity == nil { return .waitingForMail }
+        if !isLinkedToMail { return .waitingForMail }
         return settings.enabled ? .active : .paused
     }
 
@@ -129,6 +171,12 @@ final class AppModel {
         if loaded != entries { entries = loaded }
         let beat = heartbeat.lastBeat
         if beat != lastExtensionActivity { lastExtensionActivity = beat }
+        Task.detached(priority: .utility) {
+            let enabled = ExtensionStatus.isEnabledInMail()
+            await MainActor.run {
+                if self.extensionEnabled != enabled { self.extensionEnabled = enabled }
+            }
+        }
     }
 
     func clearHistory() {
@@ -179,6 +227,77 @@ final class AppModel {
         }
     }
 
+    // MARK: Fallback model
+
+    var fallbackKey = "" {
+        didSet {
+            guard fallbackKey != oldValue, !isLoadingKey, let fallback = settings.fallbackSettings else { return }
+            do {
+                try keys.setAPIKey(fallbackKey, account: fallback.keyAccount)
+                keyError = nil
+            } catch {
+                keyError = error.localizedDescription
+            }
+        }
+    }
+    var fallbackModels: [String] = []
+    var fallbackConnection: ConnectionResult?
+    var isCheckingFallback = false
+
+    var fallbackPreset: ProviderPreset {
+        var s = settings
+        s.provider = settings.fallbackProvider
+        s.baseURL = settings.fallbackBaseURL
+        return ProviderPreset.matching(s)
+    }
+
+    private func loadFallbackKey() {
+        isLoadingKey = true
+        fallbackKey = settings.fallbackSettings.flatMap { keys.apiKey(account: $0.keyAccount) } ?? ""
+        isLoadingKey = false
+    }
+
+    func chooseFallback(_ preset: ProviderPreset) {
+        settings.fallbackProvider = preset.provider
+        settings.fallbackBaseURL = preset.baseURL
+        settings.fallbackModel = ""
+        fallbackModels = []
+        fallbackConnection = nil
+        loadFallbackKey()
+    }
+
+    /// What the fallback still needs before it can be used, if anything.
+    var fallbackProblem: String? {
+        guard let fallback = settings.fallbackSettings else { return nil }
+        switch fallback.provider {
+        case .appleIntelligence:
+            return appleIntelligenceProblem
+        case .openAICompatible, .anthropic:
+            if fallback.provider == .openAICompatible, Endpoint.trimmed(fallback.baseURL).isEmpty { return "enter the server address" }
+            if fallbackPreset.needsKey, fallbackKey.trimmingCharacters(in: .whitespaces).isEmpty { return "add its API key" }
+            if fallback.model.trimmingCharacters(in: .whitespaces).isEmpty { return "choose a model" }
+            return nil
+        }
+    }
+
+    func checkFallback() async {
+        guard let fallback = settings.fallbackSettings else { return }
+        isCheckingFallback = true
+        defer { isCheckingFallback = false }
+        if fallback.provider == .appleIntelligence {
+            fallbackConnection = appleIntelligenceProblem.map { .failed("Not available: \($0).") } ?? .ok("Ready on this Mac.")
+            return
+        }
+        do {
+            fallbackModels = try await ModelLister(keys: keys).models(for: fallback)
+            fallbackConnection = .ok(fallbackModels.isEmpty ? "Connected." : "Connected. \(fallbackModels.count) models available.")
+            if settings.fallbackModel.isEmpty, fallbackModels.count == 1 { settings.fallbackModel = fallbackModels[0] }
+        } catch {
+            fallbackModels = []
+            fallbackConnection = .failed((error as? LocalizedError)?.errorDescription ?? error.localizedDescription)
+        }
+    }
+
     // MARK: Senders
 
     enum SenderList { case never, always }
@@ -196,7 +315,36 @@ final class AppModel {
 
     /// Judges one email with the current settings. Nothing is moved.
     func test(_ email: EmailMessage) async -> Decision {
-        let engine = FilterEngine(settings: settings, classifier: ClassifierFactory.make(for: settings, keys: keys))
+        let engine = FilterEngine(settings: settings, keys: keys)
         return await engine.evaluate(email)
+    }
+}
+
+/// Asks macOS whether the Mail extension is switched on under Mail > Settings > Extensions.
+enum ExtensionStatus {
+    static func isEnabledInMail() -> Bool? {
+        guard let bundleID = Bundle.main.bundleIdentifier else { return nil }
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/pluginkit")
+        process.arguments = ["-m", "-i", bundleID + ".mail"]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = Pipe()
+        do {
+            try process.run()
+        } catch {
+            return nil
+        }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0, let output = String(data: data, encoding: .utf8) else { return nil }
+        // pluginkit marks an extension the person turned on with "+", and one turned off with "-".
+        for line in output.split(separator: "\n") where line.contains(bundleID) {
+            let mark = line.trimmingCharacters(in: .whitespaces).first
+            if mark == "+" { return true }
+            if mark == "-" { return false }
+            return nil
+        }
+        return nil
     }
 }

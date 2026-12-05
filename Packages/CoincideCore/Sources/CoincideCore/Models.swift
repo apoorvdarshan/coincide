@@ -49,6 +49,7 @@ public enum FilterError: Error, LocalizedError, Equatable {
     case badResponse(String)
     case modelUnavailable(String)
     case timedOut
+    case bothFailed(main: String, fallback: String)
 
     public var errorDescription: String? {
         switch self {
@@ -58,6 +59,7 @@ public enum FilterError: Error, LocalizedError, Equatable {
         case .badResponse(let why): return "The model's answer could not be read: \(why)"
         case .modelUnavailable(let why): return "The model is not available: \(why)"
         case .timedOut: return "The model took too long to answer."
+        case .bothFailed(let main, let fallback): return "\(main) The fallback model also failed: \(fallback)"
         }
     }
 }

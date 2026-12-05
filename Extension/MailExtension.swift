@@ -39,10 +39,7 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
             return
         }
         let email = Self.email(from: message, includeBody: settings.sendBody)
-        let engine = FilterEngine(
-            settings: settings,
-            classifier: ClassifierFactory.make(for: settings, keys: SharedGroup.keys)
-        )
+        let engine = FilterEngine(settings: settings, keys: SharedGroup.keys)
         let history = history
         Task {
             let decision = await engine.evaluate(email)

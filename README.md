@@ -18,7 +18,7 @@ You choose the model:
 4. The model answers `legitimate`, `spam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
 5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
 
-If the model fails, is slow or gives an unreadable answer, the message stays in the Inbox. Every decision is listed on the app's Activity page, which stays on your Mac.
+If the model fails, is slow or gives an unreadable answer, the fallback model is asked, if you set one. If that fails too, the message stays in the Inbox. Every decision is listed on the app's Activity page, which stays on your Mac.
 
 ## Requirements
 
@@ -72,6 +72,10 @@ swift run coincide-check message.eml
 - Plain `http` is accepted only for this Mac and `.local` names. Anything else must be `https`.
 - API keys are stored in a file only your user can read, inside the app's group container. They are sent only in request headers.
 
+## The app
+
+The app is for settings and history; Mail filters whether or not it is open. By default it opens at login in the background, stays out of the Dock and keeps running when its window is closed. A menu bar icon is optional. The app is not sandboxed, so that it can ask macOS whether the extension is switched on in Mail. The extension, which is what reads mail, is sandboxed.
+
 ## Known limits
 
 - Mac only, and Mail must be running. Mail on iPhone has no extensions, though it sees the result once the Mac moves a message.
@@ -82,5 +86,5 @@ swift run coincide-check message.eml
 ## Layout
 
 - `Packages/CoincideCore`: settings, prompt, model backends, email parsing, the decision engine, and tests.
-- `App`: the SwiftUI app (Overview, Activity, Model, Rules, Test, About).
+- `App`: the SwiftUI app (Overview, Activity, Model, Rules, General, Test, About).
 - `Extension`: the Mail extension.

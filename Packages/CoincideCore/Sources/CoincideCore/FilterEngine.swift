@@ -34,12 +34,33 @@ public enum ClassifierFactory {
 public struct FilterEngine: Sendable {
     let settings: Settings
     let classifier: any SpamClassifier
+    let fallback: (any SpamClassifier)?
     let timeout: Double
 
-    public init(settings: Settings, classifier: any SpamClassifier, timeout: Double = 45) {
+    public init(settings: Settings, classifier: any SpamClassifier, fallback: (any SpamClassifier)? = nil, timeout: Double = 45) {
         self.settings = settings
         self.classifier = classifier
+        self.fallback = fallback
         self.timeout = timeout
+    }
+
+    /// The engine for these settings, with the fallback model wired in when one is set.
+    public init(settings: Settings, keys: any KeyProviding, http: any HTTPClient = URLSessionHTTPClient()) {
+        self.init(
+            settings: settings,
+            classifier: ClassifierFactory.make(for: settings, keys: keys, http: http),
+            fallback: settings.fallbackSettings.map { ClassifierFactory.make(for: $0, keys: keys, http: http) }
+        )
+    }
+
+    static func describe(_ error: Error) -> String {
+        (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+    }
+
+    private func ask(_ classifier: any SpamClassifier, _ settings: Settings, _ email: EmailMessage) async throws -> Verdict {
+        try await withTimeout(seconds: timeout) {
+            try await classifier.classify(email, settings: settings)
+        }
     }
 
     func unwantedOutcome() -> (Outcome, ActionTaken) {
@@ -63,13 +84,22 @@ public struct FilterEngine: Sendable {
         case nil:
             break
         }
-        let source = ClassifierFactory.sourceName(for: settings)
+        var source = ClassifierFactory.sourceName(for: settings)
         let started = Date()
         do {
-            let classifier = classifier
-            let settings = settings
-            let verdict = try await withTimeout(seconds: timeout) {
-                try await classifier.classify(email, settings: settings)
+            let verdict: Verdict
+            do {
+                verdict = try await ask(classifier, settings, email)
+            } catch {
+                // The main model failed, so the fallback gets one try before the email is left alone.
+                guard let fallback, let fallbackSettings = settings.fallbackSettings else { throw error }
+                let fallbackName = ClassifierFactory.sourceName(for: fallbackSettings)
+                do {
+                    verdict = try await ask(fallback, fallbackSettings, email)
+                    source = "\(fallbackName) (fallback)"
+                } catch let second {
+                    throw FilterError.bothFailed(main: Self.describe(error), fallback: Self.describe(second))
+                }
             }
             let seconds = Date().timeIntervalSince(started)
             if verdict.isUnwanted {
@@ -78,7 +108,7 @@ public struct FilterEngine: Sendable {
             }
             return Decision(outcome: .keep, entry: entry(.legitimate, verdict.reason, .kept, source, seconds))
         } catch {
-            let message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
+            let message = Self.describe(error)
             return Decision(outcome: .keep, entry: entry(nil, message, .failed, source, Date().timeIntervalSince(started)))
         }
     }

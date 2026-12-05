@@ -32,6 +32,11 @@ public struct Settings: Codable, Equatable, Sendable {
     public var neverSpam: [String] = []
     /// Addresses or domains that are always treated as spam.
     public var alwaysSpam: [String] = []
+    /// A second model that is asked when the first one fails.
+    public var fallbackEnabled = false
+    public var fallbackProvider: ProviderKind = .appleIntelligence
+    public var fallbackBaseURL = ""
+    public var fallbackModel = ""
 
     public init() {}
 
@@ -48,9 +53,24 @@ public struct Settings: Codable, Equatable, Sendable {
         customInstructions = try c.decodeIfPresent(String.self, forKey: .customInstructions) ?? d.customInstructions
         neverSpam = try c.decodeIfPresent([String].self, forKey: .neverSpam) ?? d.neverSpam
         alwaysSpam = try c.decodeIfPresent([String].self, forKey: .alwaysSpam) ?? d.alwaysSpam
+        fallbackEnabled = try c.decodeIfPresent(Bool.self, forKey: .fallbackEnabled) ?? d.fallbackEnabled
+        fallbackProvider = try c.decodeIfPresent(ProviderKind.self, forKey: .fallbackProvider) ?? d.fallbackProvider
+        fallbackBaseURL = try c.decodeIfPresent(String.self, forKey: .fallbackBaseURL) ?? d.fallbackBaseURL
+        fallbackModel = try c.decodeIfPresent(String.self, forKey: .fallbackModel) ?? d.fallbackModel
     }
 
-    /// The Keychain account that holds the API key for the current server.
+    /// These settings with the fallback model in place of the main one. Nil when no fallback is set.
+    public var fallbackSettings: Settings? {
+        guard fallbackEnabled else { return nil }
+        var s = self
+        s.provider = fallbackProvider
+        s.baseURL = fallbackBaseURL
+        s.model = fallbackModel
+        s.fallbackEnabled = false
+        return s
+    }
+
+    /// The name under which the API key for the current server is stored.
     public var keyAccount: String {
         switch provider {
         case .appleIntelligence: return "apple-intelligence"

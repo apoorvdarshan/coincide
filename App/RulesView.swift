@@ -10,10 +10,10 @@ struct RulesView: View {
             VStack(alignment: .leading, spacing: 10) {
                 SectionTitle("When mail is spam or phishing")
                 HStack(spacing: 10) {
-                    ModeCard(title: "Move it to Junk", detail: "It leaves your Inbox on every device.", symbol: "xmark.bin.fill",
-                             isSelected: model.settings.mode == .moveToJunk) { model.settings.mode = .moveToJunk }
-                    ModeCard(title: "Watch only", detail: "It gets an orange flag and nothing moves.", symbol: "flag.fill",
-                             isSelected: model.settings.mode == .watchOnly) { model.settings.mode = .watchOnly }
+                    ChoiceCard(title: "Move it to Junk", detail: "It leaves your Inbox on every device.", symbol: "xmark.bin.fill",
+                               isSelected: model.settings.mode == .moveToJunk) { model.settings.mode = .moveToJunk }
+                    ChoiceCard(title: "Watch only", detail: "It gets an orange flag and nothing moves.", symbol: "flag.fill",
+                               isSelected: model.settings.mode == .watchOnly) { model.settings.mode = .watchOnly }
                 }
                 Text("No model is perfect, so look in Junk now and then.")
                     .font(.callout)
@@ -61,40 +61,6 @@ struct RulesView: View {
                 }
             }
         }
-    }
-}
-
-struct ModeCard: View {
-    let title: LocalizedStringKey
-    let detail: LocalizedStringKey
-    let symbol: String
-    let isSelected: Bool
-    let action: () -> Void
-
-    var body: some View {
-        Button(action: action) {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Image(systemName: symbol)
-                        .font(.title3)
-                        .foregroundStyle(isSelected ? Color.accentColor : .secondary)
-                    Spacer()
-                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
-                        .foregroundStyle(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.tertiary))
-                }
-                Text(title).fontWeight(.medium)
-                Text(detail).font(.callout).foregroundStyle(.secondary)
-            }
-            .padding(14)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(isSelected ? AnyShapeStyle(Color.accentColor.opacity(0.12)) : AnyShapeStyle(.background.secondary),
-                        in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator.opacity(0.5)), lineWidth: isSelected ? 1.5 : 1))
-            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 

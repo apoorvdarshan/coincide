@@ -24,9 +24,19 @@ struct OverviewView: View {
                     .foregroundStyle(model.state.color.gradient)
                     .frame(width: 56, height: 56)
                     .background(model.state.color.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                VStack(alignment: .leading, spacing: 3) {
+                VStack(alignment: .leading, spacing: 4) {
                     Text(heroTitle).font(.title2.weight(.semibold))
                     Text(heroSubtitle).foregroundStyle(.secondary)
+                    HStack(spacing: 6) {
+                        StatusChip(text: model.isLinkedToMail ? "Linked to Mail" : "Not linked to Mail",
+                                   symbol: model.isLinkedToMail ? "link" : "link.badge.plus",
+                                   color: model.isLinkedToMail ? .green : .orange)
+                        StatusChip(text: LocalizedStringKey(model.modelName), symbol: "cpu", color: .secondary)
+                        if model.settings.fallbackEnabled {
+                            StatusChip(text: "Fallback on", symbol: "arrow.triangle.branch", color: .secondary)
+                        }
+                    }
+                    .padding(.top, 2)
                 }
                 Spacer()
                 Toggle("Filter new mail", isOn: $model.settings.enabled)
@@ -50,7 +60,7 @@ struct OverviewView: View {
         switch model.state {
         case .active: "Coincide is filtering your mail"
         case .paused: "Filtering is paused"
-        case .waitingForMail: "Almost ready"
+        case .waitingForMail: "One step left"
         case .needsModel: "Finish setting up"
         }
     }
@@ -58,7 +68,7 @@ struct OverviewView: View {
     private var heroSubtitle: String {
         let action = model.settings.mode == .moveToJunk ? "Spam and phishing go to Junk" : "Watch Only: spam is flagged, nothing moves"
         switch model.state {
-        case .active, .paused: return "\(action). Judged by \(model.modelName)."
+        case .active, .paused: return "\(action)."
         case .waitingForMail: return "Turn Coincide on in Mail to start."
         case .needsModel(let problem): return "To use \(model.preset.name), \(problem)."
         }
@@ -71,7 +81,7 @@ struct OverviewView: View {
                 VStack(alignment: .leading, spacing: 8) {
                     step(1, "Open Mail, then choose Mail > Settings.")
                     step(2, "Click Extensions and select Coincide.")
-                    step(3, "This page updates when the next message arrives.")
+                    step(3, "Come back here. This card goes away once Mail has it on.")
                 }
                 Button("Open Mail") {
                     if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.mail") {
@@ -190,5 +200,21 @@ struct ActivityRow: View {
                     .lineLimit(1)
             }
         }
+    }
+}
+
+/// A small rounded label with a symbol, used for status.
+struct StatusChip: View {
+    let text: LocalizedStringKey
+    let symbol: String
+    let color: Color
+
+    var body: some View {
+        Label(text, systemImage: symbol)
+            .font(.caption.weight(.medium))
+            .foregroundStyle(color)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(color.opacity(0.13), in: Capsule())
     }
 }
