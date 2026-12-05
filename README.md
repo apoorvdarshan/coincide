@@ -1,4 +1,14 @@
-# Coincide
+<p align="center">
+  <a href="https://coincide.dev"><img src="website/public/icon.png" width="128" height="128" alt="Coincide logo: a burgundy wax seal with an envelope pressed into it"></a>
+</p>
+
+<h1 align="center">Coincide</h1>
+
+<p align="center">
+  <a href="https://coincide.dev">Website</a> ·
+  <a href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a> ·
+  <a href="https://www.producthunt.com/posts/coincide-2">Product Hunt</a>
+</p>
 
 An open-source spam filter for Apple Mail on macOS. A Mail extension hands each new message to a language model, which decides whether it is spam or phishing, and Coincide moves it to Junk. It works with every account in Mail, because Mail itself does the moving.
 
