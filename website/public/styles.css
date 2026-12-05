@@ -307,3 +307,9 @@ footer.site { border-top: 0; background: var(--sheet); }
 }
 .bigstamp { right: 6%; top: 68%; font-size: clamp(1.4rem, 3vw, 2.5rem); }
 @media (max-width: 980px) { .bigstamp { top: auto; } }
+.ways > div, .copy { min-width: 0; max-width: 100%; }
+.copy pre { max-width: 100%; }
+@media (max-width: 980px) { .ways { grid-template-columns: minmax(0, 1fr); } }
+.ways > div { overflow: hidden; }
+.copy { width: 100%; }
+@media (max-width: 640px) { pre { white-space: pre-wrap; overflow-wrap: anywhere; } }
