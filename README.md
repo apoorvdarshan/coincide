@@ -83,5 +83,4 @@ swift run coincide-check message.eml
 
 - `Packages/CoincideCore`: settings, prompt, model backends, email parsing, the decision engine, and tests.
 - `App`: the SwiftUI app (Overview, Activity, Model, Rules, Test, About).
-- `Tools/make-icon.swift`: draws the app icon.
 - `Extension`: the Mail extension.

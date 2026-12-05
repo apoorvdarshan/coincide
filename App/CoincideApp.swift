@@ -9,6 +9,7 @@ struct CoincideApp: App {
             RootView()
                 .environment(model)
                 .frame(minWidth: 860, minHeight: 580)
+                .tint(Color("AccentColor"))
         }
         .defaultSize(width: 980, height: 680)
     }
