@@ -88,7 +88,7 @@ section.tint .card { background: var(--paper); }
 /* Install */
 .install { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
 .install .card { display: flex; flex-direction: column; gap: 12px; }
-pre { margin: 0; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 0.86rem/1.5 var(--mono); overflow-x: auto; white-space: pre; }
+pre { margin: 0; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; font: 0.86rem/1.5 var(--mono); overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 code { font-family: var(--mono); font-size: 0.9em; }
 .install .btn { align-self: flex-start; margin-top: auto; }
 
