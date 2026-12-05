@@ -8,6 +8,9 @@ SITE = "https://coincide.dev"
 REPO = "https://github.com/apoorvdarshan/coincide"
 DMG = REPO + "/releases/latest/download/Coincide.dmg"
 TODAY = datetime.date.today().isoformat()
+import hashlib
+# Changes whenever the stylesheet or script does, so browsers never pair new pages with old styles.
+ASSET = hashlib.sha256((OUT / "styles.css").read_bytes() + (OUT / "site.js").read_bytes()).hexdigest()[:10]
 UPDATED = "December 5, 2026"
 
 ICONS = {
@@ -73,6 +76,10 @@ def page(path, title, description, body, schema="", crumbs=None):
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coincide: spam stops at the seal. Envelopes stamped Kept and Junk.">
+<meta name="twitter:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@apoorvdarshan">
 <meta name="theme-color" content="#16233f">
@@ -80,8 +87,8 @@ def page(path, title, description, body, schema="", crumbs=None):
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css">
-<script src="/site.js" defer></script>
+<link rel="stylesheet" href="/styles.css?v={ASSET}">
+<script src="/site.js?v={ASSET}" defer></script>
 {schema}{crumb_schema}
 </head>
 <body>
@@ -168,7 +175,11 @@ def model(slug, logo, name):
     return f'<li><a href="/models/{slug}">{mark}{name}</a></li>'
 
 
-index_links = "".join(f'<a href="/{k}"><strong>{n}</strong><span>{d}</span></a>' for k, n, d in SECTIONS)
+def count(key):
+    return len(list((pathlib.Path(__file__).parent / "content" / key).glob("*.json")))
+
+
+index_links = "".join(f'<a href="/{k}"><strong>{n}<em>{count(k)}</em></strong><span>{d}</span></a>' for k, n, d in SECTIONS)
 
 home = f"""
 <section class="hero"><div class="wrap hero-grid">
@@ -184,7 +195,7 @@ home = f"""
   <ol class="pile" aria-label="Five example messages and what Coincide did with each">{pile}</ol>
 </div></section>
 
-<section id="catches"><div class="wrap">
+<section id="catches" class="sheet"><div class="wrap split">
   <div class="head"><h2>Four kinds of mail it sends to Junk.</h2>
   <p>An ordinary junk filter counts words. Coincide reads the message the way you would, and checks the things a scammer can't easily fake.</p></div>
   <div class="ledger">
@@ -205,7 +216,7 @@ home = f"""
   </ol>
 </div></section>
 
-<section id="app"><div class="wrap">
+<section id="app" class="sheet"><div class="wrap">
   <div class="head"><h2>It tells you why, and you can overrule it.</h2></div>
   <div class="showcase">
     <div class="tabs" role="tablist">
@@ -243,12 +254,13 @@ home = f"""
 </div></section>
 
 <section class="statement"><div class="wrap">
+  <img class="seal" src="/icon.png" alt="" width="120" height="120">
   <h2>No account. No server of ours. No analytics.</h2>
   <p class="lede">Your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
   <div class="actions"><a class="textlink" href="/privacy">Privacy policy</a><a class="textlink" href="/security">How it's built to be safe</a></div>
 </div></section>
 
-<section id="install"><div class="wrap">
+<section id="install" class="sheet"><div class="wrap">
   <div class="head"><h2>Three ways to install it.</h2>
   <p>All three give you the same signed app. Afterwards, open Mail, choose Mail &rsaquo; Settings &rsaquo; Extensions and select Coincide.</p></div>
   <div class="ways">
@@ -261,17 +273,18 @@ home = f"""
   </div>
 </div></section>
 
-<section id="explore"><div class="wrap">
-  <div class="head"><h2>Read more.</h2></div>
+<section id="explore"><div class="wrap split">
+  <div class="head"><h2>Read more.</h2><p>Ninety-odd pages on how it works, how to set it up, and the mail it is built to catch.</p></div>
   <div class="index-links">{index_links}</div>
 </div></section>
 
-<section id="faq"><div class="wrap narrow">
+<section id="faq" class="sheet"><div class="wrap split">
   <div class="head"><h2>Questions people ask.</h2></div>
-  {faq_html}
+  <div>{faq_html}</div>
 </div></section>
 
 <section class="closing"><div class="wrap">
+  <span class="bigstamp" aria-hidden="true">Return to sender</span>
   <h2>Take your Inbox back.</h2>
   <div class="actions"><a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a><a class="textlink" href="{REPO}">Star it on GitHub</a></div>
 </div></section>

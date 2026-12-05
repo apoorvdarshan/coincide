@@ -12,6 +12,10 @@
 <meta property="og:description" content="Coincide reads each new message in Apple Mail with an AI model you choose and moves spam, scams, phishing and cold pitches to Junk. Free and open source.">
 <meta property="og:url" content="https://coincide.dev/">
 <meta property="og:image" content="https://coincide.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Coincide: spam stops at the seal. Envelopes stamped Kept and Junk.">
+<meta name="twitter:image" content="https://coincide.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@apoorvdarshan">
 <meta name="theme-color" content="#16233f">
@@ -19,8 +23,8 @@
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
-<link rel="stylesheet" href="/styles.css">
-<script src="/site.js" defer></script>
+<link rel="stylesheet" href="/styles.css?v=a98515ad4a">
+<script src="/site.js?v=a98515ad4a" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"SoftwareApplication","name":"Coincide","operatingSystem":"macOS 26 or later","applicationCategory":"UtilitiesApplication","description":"Open-source AI spam filter for Apple Mail.","url":"https://coincide.dev/","downloadUrl":"https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Apoorv Darshan","url":"https://apoorvdarshan.com"}},
 {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Coincide is free and open source. With Apple Intelligence or a local model there is nothing to pay at all. With a hosted service you pay that service for what your own key uses."}},{"@type":"Question","name":"Does my mail leave my Mac?","acceptedAnswer":{"@type":"Answer","text":"Only if you choose a model that runs somewhere else. Apple Intelligence, Ollama and LM Studio keep every message on your Mac or your network. A hosted service or a command-line tool receives each new message's sender, subject, a few headers and, unless you turn it off, its text."}},{"@type":"Question","name":"Which mail accounts does it work with?","acceptedAnswer":{"@type":"Answer","text":"Every account you have in Apple Mail: iCloud, Gmail, Outlook, Exchange, Fastmail or your own server. Mail itself does the moving, so Coincide never needs your account password."}},{"@type":"Question","name":"Does it work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Mail on iPhone has no extensions, so the filtering happens on your Mac. Once the Mac moves a message to Junk, your iPhone shows it in Junk too, because the move happens on the mail server."}},{"@type":"Question","name":"What if it gets one wrong?","acceptedAnswer":{"@type":"Answer","text":"Open Activity to see why it decided what it did, then add the sender to Never Spam with one click. You can also start in Watch Only, which flags unwanted mail and moves nothing, until you trust it."}},{"@type":"Question","name":"What happens when the model is down?","acceptedAnswer":{"@type":"Answer","text":"The message stays in your Inbox. Nothing is ever moved on a failed or unreadable answer. You can also set a fallback model that is asked when the first one fails."}},{"@type":"Question","name":"Why is the app not sandboxed?","acceptedAnswer":{"@type":"Answer","text":"So it can ask macOS whether the extension is switched on in Mail and run command-line tools for you. The Mail extension, which is the only part that reads your mail, is sandboxed."}},{"@type":"Question","name":"Which Macs does it run on?","acceptedAnswer":{"@type":"Answer","text":"Any Mac on macOS 26 or later. Apple Intelligence needs Apple silicon and has to be turned on in System Settings. The other models work without it."}}]}]}</script>
@@ -50,7 +54,7 @@
   <ol class="pile" aria-label="Five example messages and what Coincide did with each"><li class="letter"><p class="from">Priya Sharma</p><p class="subject">Re: lunch on Friday?</p><p class="note">A real reply in a thread you started.</p><span class="mark kept" style="--d:0.35s">Kept<small>legitimate</small></span></li><li class="letter"><p class="from">&ldquo;Account Security Team&rdquo;</p><p class="subject">Your account has been limited</p><p class="note">A known name on an unrelated address, and a sign-in link that leads elsewhere.</p><span class="mark" style="--d:0.75s">Junk<small>phishing</small></span></li><li class="letter"><p class="from">Mark from GrowthLeads</p><p class="subject">Quick question about your app</p><p class="note">A stranger selling SEO backlinks and asking for a call.</p><span class="mark" style="--d:1.15s">Junk<small>cold pitch</small></span></li><li class="letter"><p class="from">GitHub</p><p class="subject">Run failed: CI on main</p><p class="note">Sender checks pass and the links lead to its own site.</p><span class="mark kept" style="--d:1.55s">Kept<small>legitimate</small></span></li><li class="letter"><p class="from">Accounts Dept</p><p class="subject">Invoice #88213: $399.99 charged today</p><p class="note">A charge you never made, and a phone number to call.</p><span class="mark" style="--d:1.95s">Junk<small>scam</small></span></li></ol>
 </div></section>
 
-<section id="catches"><div class="wrap">
+<section id="catches" class="sheet"><div class="wrap split">
   <div class="head"><h2>Four kinds of mail it sends to Junk.</h2>
   <p>An ordinary junk filter counts words. Coincide reads the message the way you would, and checks the things a scammer can't easily fake.</p></div>
   <div class="ledger">
@@ -71,7 +75,7 @@
   </ol>
 </div></section>
 
-<section id="app"><div class="wrap">
+<section id="app" class="sheet"><div class="wrap">
   <div class="head"><h2>It tells you why, and you can overrule it.</h2></div>
   <div class="showcase">
     <div class="tabs" role="tablist">
@@ -109,12 +113,13 @@
 </div></section>
 
 <section class="statement"><div class="wrap">
+  <img class="seal" src="/icon.png" alt="" width="120" height="120">
   <h2>No account. No server of ours. No analytics.</h2>
   <p class="lede">Your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
   <div class="actions"><a class="textlink" href="/privacy">Privacy policy</a><a class="textlink" href="/security">How it's built to be safe</a></div>
 </div></section>
 
-<section id="install"><div class="wrap">
+<section id="install" class="sheet"><div class="wrap">
   <div class="head"><h2>Three ways to install it.</h2>
   <p>All three give you the same signed app. Afterwards, open Mail, choose Mail &rsaquo; Settings &rsaquo; Extensions and select Coincide.</p></div>
   <div class="ways">
@@ -127,24 +132,25 @@
   </div>
 </div></section>
 
-<section id="explore"><div class="wrap">
-  <div class="head"><h2>Read more.</h2></div>
-  <div class="index-links"><a href="/features"><strong>Features</strong><span>What Coincide does, one piece at a time.</span></a><a href="/models"><strong>Models</strong><span>Every model Coincide can use, and how to set each one up.</span></a><a href="/accounts"><strong>Mail accounts</strong><span>Using Coincide with the accounts you have in Apple Mail.</span></a><a href="/guides"><strong>Guides</strong><span>Step-by-step help, from installing to fixing a wrong call.</span></a><a href="/spam"><strong>Spam types</strong><span>The kinds of unwanted mail, how to spot each, and how Coincide handles it.</span></a><a href="/compare"><strong>Compare</strong><span>How Coincide differs from other ways to filter mail on a Mac.</span></a><a href="/use-cases"><strong>Use cases</strong><span>Who Coincide suits, and the settings that fit.</span></a><a href="/blog"><strong>Blog</strong><span>Notes from building Coincide.</span></a></div>
+<section id="explore"><div class="wrap split">
+  <div class="head"><h2>Read more.</h2><p>Ninety-odd pages on how it works, how to set it up, and the mail it is built to catch.</p></div>
+  <div class="index-links"><a href="/features"><strong>Features<em>12</em></strong><span>What Coincide does, one piece at a time.</span></a><a href="/models"><strong>Models<em>12</em></strong><span>Every model Coincide can use, and how to set each one up.</span></a><a href="/accounts"><strong>Mail accounts<em>8</em></strong><span>Using Coincide with the accounts you have in Apple Mail.</span></a><a href="/guides"><strong>Guides<em>15</em></strong><span>Step-by-step help, from installing to fixing a wrong call.</span></a><a href="/spam"><strong>Spam types<em>20</em></strong><span>The kinds of unwanted mail, how to spot each, and how Coincide handles it.</span></a><a href="/compare"><strong>Compare<em>5</em></strong><span>How Coincide differs from other ways to filter mail on a Mac.</span></a><a href="/use-cases"><strong>Use cases<em>6</em></strong><span>Who Coincide suits, and the settings that fit.</span></a><a href="/blog"><strong>Blog<em>3</em></strong><span>Notes from building Coincide.</span></a></div>
 </div></section>
 
-<section id="faq"><div class="wrap narrow">
+<section id="faq" class="sheet"><div class="wrap split">
   <div class="head"><h2>Questions people ask.</h2></div>
-  <details><summary>Is it really free?</summary><p>Yes. Coincide is free and open source. With Apple Intelligence or a local model there is nothing to pay at all. With a hosted service you pay that service for what your own key uses.</p></details>
+  <div><details><summary>Is it really free?</summary><p>Yes. Coincide is free and open source. With Apple Intelligence or a local model there is nothing to pay at all. With a hosted service you pay that service for what your own key uses.</p></details>
 <details><summary>Does my mail leave my Mac?</summary><p>Only if you choose a model that runs somewhere else. Apple Intelligence, Ollama and LM Studio keep every message on your Mac or your network. A hosted service or a command-line tool receives each new message's sender, subject, a few headers and, unless you turn it off, its text.</p></details>
 <details><summary>Which mail accounts does it work with?</summary><p>Every account you have in Apple Mail: iCloud, Gmail, Outlook, Exchange, Fastmail or your own server. Mail itself does the moving, so Coincide never needs your account password.</p></details>
 <details><summary>Does it work on iPhone?</summary><p>Mail on iPhone has no extensions, so the filtering happens on your Mac. Once the Mac moves a message to Junk, your iPhone shows it in Junk too, because the move happens on the mail server.</p></details>
 <details><summary>What if it gets one wrong?</summary><p>Open Activity to see why it decided what it did, then add the sender to Never Spam with one click. You can also start in Watch Only, which flags unwanted mail and moves nothing, until you trust it.</p></details>
 <details><summary>What happens when the model is down?</summary><p>The message stays in your Inbox. Nothing is ever moved on a failed or unreadable answer. You can also set a fallback model that is asked when the first one fails.</p></details>
 <details><summary>Why is the app not sandboxed?</summary><p>So it can ask macOS whether the extension is switched on in Mail and run command-line tools for you. The Mail extension, which is the only part that reads your mail, is sandboxed.</p></details>
-<details><summary>Which Macs does it run on?</summary><p>Any Mac on macOS 26 or later. Apple Intelligence needs Apple silicon and has to be turned on in System Settings. The other models work without it.</p></details>
+<details><summary>Which Macs does it run on?</summary><p>Any Mac on macOS 26 or later. Apple Intelligence needs Apple silicon and has to be turned on in System Settings. The other models work without it.</p></details></div>
 </div></section>
 
 <section class="closing"><div class="wrap">
+  <span class="bigstamp" aria-hidden="true">Return to sender</span>
   <h2>Take your Inbox back.</h2>
   <div class="actions"><a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a><a class="textlink" href="https://github.com/apoorvdarshan/coincide">Star it on GitHub</a></div>
 </div></section>

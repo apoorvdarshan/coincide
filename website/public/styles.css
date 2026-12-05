@@ -244,3 +244,66 @@ h1 { line-height: 1.02; }
 .mark { font-size: 1.75rem; padding: 8px 14px 7px; right: 16px; border-width: 4px; }
 .mark small { font-size: 0.82rem; }
 @media (max-width: 640px) { .letter { padding-right: 14px; } .mark { font-size: 1.3rem; } }
+
+/* ===== Third pass: rhythm, material and one loud moment ===== */
+section { border-top: 0; }
+section.sheet { background: var(--sheet); }
+h3 { font-weight: 800; }
+.split { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 56px; align-items: start; }
+.split > .head { position: sticky; top: 96px; margin-bottom: 0; }
+.split > .head h2 { font-size: clamp(2.2rem, 4.2vw, 3.4rem); }
+
+.ledger > * { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.6fr); row-gap: 6px; }
+.ledger .eg { grid-column: 2; color: var(--wax); }
+.ledger h3 { font-size: 2.3rem; }
+
+.route { border-top: 0; gap: 0; }
+.route li { border-top: 3px dotted var(--ink); padding-top: 34px; }
+.route li::before { background: var(--ink); color: var(--paper); top: -21px; width: 40px; height: 40px; }
+
+.showcase { background: var(--manila); padding: 20px 20px 24px; border: 1px solid var(--manila-edge); border-radius: 4px; box-shadow: 5px 6px 0 #0000001f; }
+.showcase .tabs { border-bottom-color: #1c2333; }
+.showcase .tabs button { color: #1c2333b3; }
+.showcase .tabs button[aria-selected="true"] { background: #1c2333; color: #f3ead2; }
+.frame img { box-shadow: 0 14px 30px #00000059; }
+
+/* The one loud moment: a wall of wax. */
+section.statement { background: #8a1c2c; color: #fff5ec; position: relative; overflow: hidden; }
+section.statement .lede { color: #ffe6dc; }
+section.statement .textlink { color: #fff; }
+section.statement h2 { font-size: clamp(2.8rem, 7.4vw, 6rem); max-width: 12em; }
+section.statement .seal { position: absolute; right: -40px; bottom: -50px; width: 380px; height: 380px; opacity: 0.22; rotate: -14deg; filter: grayscale(1) brightness(2.2); pointer-events: none; }
+section.statement .wrap { position: relative; }
+section.statement :focus-visible { outline-color: #fff; }
+
+.ways { border-color: var(--ink); background: var(--paper); }
+pre { white-space: pre; overflow-x: auto; font-size: 0.82rem; }
+.copy pre { padding-right: 14px; padding-bottom: 46px; }
+.copy button { top: auto; bottom: 8px; right: 8px; }
+
+.index-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.index-links a strong { display: flex; justify-content: space-between; align-items: baseline; font-size: 2rem; }
+.index-links a strong em { font: 400 1rem/1 var(--text); font-style: normal; color: var(--soft); }
+
+section.closing { background: var(--ink); color: var(--paper); position: relative; overflow: hidden; }
+section.closing .textlink { color: var(--paper); }
+section.closing .btn:hover { box-shadow: 4px 4px 0 var(--paper); }
+.bigstamp { position: absolute; right: 4%; top: 50%; translate: 0 -50%; rotate: -11deg; font: 800 clamp(1.6rem, 4vw, 3.4rem)/1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; padding: 14px 22px 12px; border: 6px double currentColor; border-radius: 6px; color: var(--wax); opacity: 0.85; }
+@media (prefers-color-scheme: dark) { section.closing { background: #05080f; color: #e9ecf2; } section.closing .textlink { color: #e9ecf2; } }
+footer.site { border-top: 0; background: var(--sheet); }
+
+@media (max-width: 980px) {
+  .split { grid-template-columns: 1fr; gap: 28px; }
+  .split > .head { position: static; }
+  .bigstamp { position: static; display: inline-block; translate: none; margin-bottom: 26px; }
+  section.statement .seal { width: 240px; height: 240px; }
+  .route li { padding-top: 30px; }
+}
+@media (max-width: 640px) {
+  .ledger > * { grid-template-columns: 1fr; }
+  .ledger .eg { grid-column: 1; }
+  .index-links { grid-template-columns: 1fr; }
+  .showcase { padding: 12px 12px 14px; }
+}
+.bigstamp { right: 6%; top: 68%; font-size: clamp(1.4rem, 3vw, 2.5rem); }
+@media (max-width: 980px) { .bigstamp { top: auto; } }
