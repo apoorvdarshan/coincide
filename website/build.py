@@ -78,12 +78,14 @@ def page(path, title, description, body, schema="", crumbs=None):
 <meta property="og:image" content="{SITE}/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Coincide: spam stops at the seal. Envelopes stamped Kept and Junk.">
+<meta property="og:image:alt" content="Coincide: spam stops at the seal. A Mail window with messages marked Kept, Phishing, Cold pitch and Scam.">
 <meta name="twitter:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@apoorvdarshan">
-<meta name="theme-color" content="#16233f">
-<link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#060607">
+<meta name="color-scheme" content="dark">
+<link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
@@ -151,27 +153,32 @@ faq_schema = ",".join(
 
 explore_cards = "".join(f'<a class="card link" href="/{k}"><h3>{n}</h3><p>{d}</p></a>' for k, n, d in SECTIONS)
 
-def letter(sender, subject, note, stamp, sub, kept, delay):
-    kind = "mark kept" if kept else "mark"
-    return (f'<li class="letter"><p class="from">{sender}</p><p class="subject">{subject}</p><p class="note">{note}</p>'
-            f'<span class="{kind}" style="--d:{delay}s">{stamp}<small>{sub}</small></span></li>')
+def msg(sender, subject, why, verdict, junk, extra=""):
+    kind = "junk" if junk else "kept"
+    more = f' extra" data-sample="{extra}' if extra else ""
+    return (f'<li class="msg {kind}{more}" data-kind="{kind}"><span class="from">{sender}</span>'
+            f'<span class="tag" data-verdict="{verdict}">{verdict}</span><span class="subj">{subject}</span><span class="why">{why}</span></li>')
 
 
-pile = "".join([
-    letter("Priya Sharma", "Re: lunch on Friday?", "A real reply in a thread you started.", "Kept", "legitimate", True, 0.35),
-    letter("&ldquo;Account Security Team&rdquo;", "Your account has been limited", "A known name on an unrelated address, and a sign-in link that leads elsewhere.", "Junk", "phishing", False, 0.75),
-    letter("Mark from GrowthLeads", "Quick question about your app", "A stranger selling SEO backlinks and asking for a call.", "Junk", "cold pitch", False, 1.15),
-    letter("GitHub", "Run failed: CI on main", "Sender checks pass and the links lead to its own site.", "Kept", "legitimate", True, 1.55),
-    letter("Accounts Dept", "Invoice #88213: $399.99 charged today", "A charge you never made, and a phone number to call.", "Junk", "scam", False, 1.95),
+inbox = "".join([
+    msg("Priya Sharma", "Re: lunch on Friday?", "A real reply in a thread you started.", "Kept", False),
+    msg("Account Security Team", "Your account has been limited", "A known name on an unrelated address, and a sign-in link that leads elsewhere.", "Phishing", True),
+    msg("GitHub", "Run failed: CI on main", "Sender checks pass and the links lead to its own site.", "Kept", False),
+    msg("Mark from GrowthLeads", "Quick question about your app", "A stranger selling SEO backlinks and asking for a call.", "Cold pitch", True),
+    msg("Accounts Dept", "Invoice #88213: $399.99 charged today", "A charge you never made, and a phone number to call.", "Scam", True),
+    msg("Your bank", "OTP for your transaction", "Sender checks pass and it asks for nothing.", "Kept", False),
+    msg("Prize Desk", "You have been selected", "Bulk mail promising a prize you never entered for.", "Spam", True, "spam"),
+    msg("Courier Updates", "Your parcel is on hold: pay $2.99", "A small unpaid fee and a link to a site that is not the courier's.", "Phishing", True, "phishing"),
+    msg("Dana at a startup", "Re: your application", "A reply to an application you sent.", "Kept", False, "kept"),
 ])
 
 
-def row(slug, name, what, example):
-    return f'<a class="row" href="/features/{slug}"><h3>{name}</h3><p class="what">{what}</p><p class="eg">&ldquo;{example}&rdquo;</p></a>'
+def col(slug, name, what, example):
+    return f'<a href="/features/{slug}"><h3>{name}</h3><p>{what}</p><p class="eg">{example}</p></a>'
 
 
 def model(slug, logo, name):
-    mark = icon("lock") if logo is None else f'<img src="/{logo}.svg" alt="" width="22" height="22">'
+    mark = icon("lock") if logo is None else f'<img src="/{logo}.svg" alt="" width="20" height="20">'
     return f'<li><a href="/models/{slug}">{mark}{name}</a></li>'
 
 
@@ -179,44 +186,83 @@ def count(key):
     return len(list((pathlib.Path(__file__).parent / "content" / key).glob("*.json")))
 
 
-index_links = "".join(f'<a href="/{k}"><strong>{n}<em>{count(k)}</em></strong><span>{d}</span></a>' for k, n, d in SECTIONS)
+index_links = "".join(f'<a href="/{k}"><strong>{n}</strong><span>{d}</span><em>{count(k)} pages</em></a>' for k, n, d in SECTIONS)
 
 home = f"""
-<section class="hero"><div class="wrap hero-grid">
-  <div>
-    <h1>Spam stops at the seal.</h1>
-    <p class="lede">Coincide is a spam filter for Apple Mail. An AI model you choose reads each new message and sends spam, scams, phishing and cold pitches to Junk. It is free, open source, and can run entirely on your Mac.</p>
-    <div class="actions">
-      <a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a>
-      <a class="textlink" href="{REPO}">Read the source on GitHub</a>
-    </div>
-    <p class="fine">Needs macOS 26 or later. Signed and notarized by Apple.</p>
+<section class="hero"><div class="wrap">
+  <h1>Spam stops at the seal.</h1>
+  <p class="lede">Coincide is a spam filter for Apple Mail. An AI model you choose reads each new message and sends spam, scams, phishing and cold pitches to Junk. Free, open source, and it can run entirely on your Mac.</p>
+  <div class="actions">
+    <a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a>
+    <a class="btn" href="{REPO}">{icon("github")}View source</a>
   </div>
-  <ol class="pile" aria-label="Five example messages and what Coincide did with each">{pile}</ol>
+  <p class="fine">Needs macOS 26 or later. Signed and notarized by Apple.</p>
+
+  <div class="stage">
+    <div class="mac" aria-label="A demonstration of Coincide sorting an Inbox">
+      <div class="mac-bar"><i></i><i></i><i></i><strong>Mail</strong><span class="who"><img src="/icon.png" alt="" width="18" height="18">Coincide is on</span></div>
+      <div class="mac-body">
+        <div class="side">
+          <div class="on inbox">Inbox <b>3</b></div>
+          <div class="junk">Junk <b>3</b></div>
+          <div class="hide-s">Sent</div>
+          <div class="hide-s">Drafts</div>
+          <div class="hide-s">Archive</div>
+        </div>
+        <ul class="list">{inbox}</ul>
+      </div>
+    </div>
+    <div class="try">Send it one:
+      <button type="button" data-send="spam">Spam</button>
+      <button type="button" data-send="phishing">Phishing</button>
+      <button type="button" data-send="kept">A real reply</button>
+      <button type="button" data-replay>Replay</button>
+    </div>
+  </div>
 </div></section>
 
-<section id="catches" class="sheet"><div class="wrap split">
+<section id="catches"><div class="wrap">
   <div class="head"><h2>Four kinds of mail it sends to Junk.</h2>
   <p>An ordinary junk filter counts words. Coincide reads the message the way you would, and checks the things a scammer can't easily fake.</p></div>
-  <div class="ledger">
-    {row("spam-filter", "Spam", "Bulk junk, pills, gambling, fake giveaways and newsletters you never signed up for.", "You have been selected for a free prize")}
-    {row("scam-detection", "Scams", "Fake invoices, job offers that want your bank details, blackmail and crypto schemes.", "Your subscription renewed for $399.99")}
-    {row("phishing-protection", "Phishing", "Fake sign-in, delivery and payment notices pretending to be a company you know.", "Your password expires in 2 hours")}
-    {row("cold-pitch-blocker", "Cold pitches", "Sales, SEO and outreach mail from strangers, even the polite ones. Turn this one off if you want them.", "Quick question about your app")}
+  <div class="cols">
+    {col("spam-filter", "Spam", "Bulk junk, pills, gambling, fake giveaways and newsletters you never signed up for.", "You have been selected for a free prize")}
+    {col("scam-detection", "Scams", "Fake invoices, job offers that want your bank details, blackmail and crypto schemes.", "Your subscription renewed for $399.99")}
+    {col("phishing-protection", "Phishing", "Fake sign-in, delivery and payment notices pretending to be a company you know.", "Your password expires in 2 hours")}
+    {col("cold-pitch-blocker", "Cold pitches", "Sales, SEO and outreach mail from strangers, even the polite ones. Turn this one off if you want them.", "Quick question about your app")}
   </div>
 </div></section>
 
 <section id="how"><div class="wrap">
-  <div class="head"><h2>What happens to one message.</h2></div>
-  <ol class="route">
+  <div class="head"><h2>What happens to one message.</h2>
+  <p>Before the model sees anything, Coincide checks the facts in code. Here is one message, and what it finds.</p></div>
+  <div class="inspect">
+    <div class="mail-view" aria-label="An example phishing message">
+      <dl>
+        <dt>From</dt><dd><mark data-n="1">PayPal Support</mark> &lt;help@<mark data-n="1">secure-verify-center.co</mark>&gt;</dd>
+        <dt>Reply-To</dt><dd><mark data-n="2">recovery.desk@gmail.com</mark></dd>
+        <dt>Subject</dt><dd><mark data-n="3">Re:</mark> Your account has been limited</dd>
+      </dl>
+      <p>We noticed unusual activity on your account. Confirm your details within 24 hours or it will be closed.</p>
+      <p><span class="fake-link">paypal.com/signin</span> <span class="leads">leads to <mark data-n="4">185.203.11.7/login</mark></span></p>
+    </div>
+    <ol class="facts">
+      <li>A well-known name on an address from an unrelated domain.</li>
+      <li>Replies go to a different domain, a free personal address.</li>
+      <li>Starts with &ldquo;Re:&rdquo; but is not a reply to anything.</li>
+      <li>The link leads to a raw-number address, not the sender's site.</li>
+      <li>The sender checks (SPF, DKIM, DMARC) failed.</li>
+    </ol>
+    <div class="ruling"><span class="tag">Phishing</span><p>&ldquo;Pretends to be PayPal to get you to sign in on a site that isn't theirs.&rdquo;</p><span class="to">Moved to Junk</span></div>
+  </div>
+  <ol class="steps">
     <li><h3>Mail hands it over</h3><p>Coincide is a Mail extension, so Mail calls it as each message downloads.</p></li>
-    <li><h3>Coincide checks the facts</h3><p>A famous name on an unrelated address, failed sender checks, links that lead elsewhere, a faked &ldquo;Re:&rdquo;.</p></li>
+    <li><h3>Coincide checks the facts</h3><p>The sender, the links, the sender checks and whether it is a real reply.</p></li>
     <li><h3>The model decides</h3><p>Legitimate, cold pitch, spam, scam or phishing, with one sentence saying why.</p></li>
     <li><h3>Junk goes to Junk</h3><p>On every device, because the move happens on your mail server. Anything uncertain stays in your Inbox.</p></li>
   </ol>
 </div></section>
 
-<section id="app" class="sheet"><div class="wrap">
+<section id="app"><div class="wrap">
   <div class="head"><h2>It tells you why, and you can overrule it.</h2></div>
   <div class="showcase">
     <div class="tabs" role="tablist">
@@ -230,7 +276,7 @@ home = f"""
       <img data-name="rules" hidden src="/shots/rules-dark.png" alt="The Rules page: move to Junk or watch only, and what to catch" width="1600" height="1128" loading="lazy">
     </div>
   </div>
-  <div class="twocol">
+  <div class="points">
     <div><h3>A reason for every message</h3><p>Activity lists every decision with the model's one-line reason. It stays on your Mac.</p></div>
     <div><h3>Rules in your own words</h3><p>Write what you count as unwanted: &ldquo;Recruiter outreach is unwanted. Anything from my bank is fine.&rdquo;</p></div>
     <div><h3>Never and Always lists</h3><p>Senders and whole domains that skip the model. Add one from Activity with a click.</p></div>
@@ -254,13 +300,13 @@ home = f"""
 </div></section>
 
 <section class="statement"><div class="wrap">
-  <img class="seal" src="/icon.png" alt="" width="120" height="120">
+  <img class="seal" src="/icon.png" alt="" width="132" height="132">
   <h2>No account. No server of ours. No analytics.</h2>
   <p class="lede">Your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
   <div class="actions"><a class="textlink" href="/privacy">Privacy policy</a><a class="textlink" href="/security">How it's built to be safe</a></div>
 </div></section>
 
-<section id="install" class="sheet"><div class="wrap">
+<section id="install"><div class="wrap">
   <div class="head"><h2>Three ways to install it.</h2>
   <p>All three give you the same signed app. Afterwards, open Mail, choose Mail &rsaquo; Settings &rsaquo; Extensions and select Coincide.</p></div>
   <div class="ways">
@@ -273,21 +319,20 @@ home = f"""
   </div>
 </div></section>
 
-<section id="explore"><div class="wrap split">
-  <div class="head"><h2>Read more.</h2><p>Ninety-odd pages on how it works, how to set it up, and the mail it is built to catch.</p></div>
+<section id="explore"><div class="wrap">
+  <div class="head"><h2>Read more.</h2></div>
   <div class="index-links">{index_links}</div>
 </div></section>
 
-<section id="faq" class="sheet"><div class="wrap split">
+<section id="faq"><div class="wrap split">
   <div class="head"><h2>Questions people ask.</h2></div>
   <div>{faq_html}</div>
 </div></section>
 
-<section class="closing"><div class="wrap">
-  <span class="bigstamp" aria-hidden="true">Return to sender</span>
+<section class="closing"><div class="wrap"><div class="box">
   <h2>Take your Inbox back.</h2>
-  <div class="actions"><a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a><a class="textlink" href="{REPO}">Star it on GitHub</a></div>
-</div></section>
+  <div class="actions"><a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a><a class="btn" href="{REPO}">{icon("github")}Star it on GitHub</a></div>
+</div></div></section>
 """
 
 schema = f"""<script type="application/ld+json">{{"@context":"https://schema.org","@graph":[
