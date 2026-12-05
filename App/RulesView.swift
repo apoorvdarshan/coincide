@@ -9,11 +9,11 @@ struct RulesView: View {
         Form {
             Section("When mail is spam or phishing") {
                 Picker("Action", selection: $model.settings.mode) {
-                    Text("Watch only: flag it orange, move nothing").tag(FilterMode.watchOnly)
                     Text("Move it to Junk").tag(FilterMode.moveToJunk)
+                    Text("Watch only: flag it orange, move nothing").tag(FilterMode.watchOnly)
                 }
                 .pickerStyle(.radioGroup)
-                Text("Start with Watch Only and check History for a few days. No model is perfect, so look in Junk now and then.")
+                Text("No model is perfect, so look in Junk now and then. Watch Only lets you see what would move without moving it.")
                     .foregroundStyle(.secondary)
             }
 

@@ -182,14 +182,15 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
     }
 
     @Test func watchOnlyFlagsInsteadOfMoving() async {
-        let d = await engine(Settings(), .success(Verdict(kind: .spam, reason: "r"))).evaluate(sample)
+        var s = Settings()
+        s.mode = .watchOnly
+        let d = await engine(s, .success(Verdict(kind: .spam, reason: "r"))).evaluate(sample)
         #expect(d.outcome == .flag)
         #expect(d.entry.action == .flagged)
     }
 
-    @Test func moveModeMovesSpam() async {
-        var s = Settings()
-        s.mode = .moveToJunk
+    @Test func movesSpamByDefault() async {
+        let s = Settings()
         let d = await engine(s, .success(Verdict(kind: .phishing, reason: "r"))).evaluate(sample)
         #expect(d.outcome == .moveToJunk)
         #expect(d.entry.verdict == .phishing)
@@ -255,8 +256,8 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         s.alwaysSpam = ["x.com"]
         try store.save(s)
         #expect(store.load() == s)
-        try Data(#"{"mode":"moveToJunk"}"#.utf8).write(to: store.fileURL)
-        #expect(store.load().mode == .moveToJunk)
+        try Data(#"{"mode":"watchOnly"}"#.utf8).write(to: store.fileURL)
+        #expect(store.load().mode == .watchOnly)
         #expect(store.load().sendBody)
     }
 

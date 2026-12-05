@@ -8,7 +8,7 @@ You choose the model:
 - **A local model** through Ollama, LM Studio or any OpenAI-compatible server on your Mac or network.
 - **Your own API key** for OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or any other OpenAI-compatible service.
 
-> **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so start in Watch Only.
+> **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so check Junk and the History tab while you get used to it.
 
 ## How it works
 
@@ -16,7 +16,7 @@ You choose the model:
 2. Senders on your Never Spam or Always Spam list are decided at once.
 3. Otherwise the model gets the sender, recipients, subject, a few headers and, unless you turn it off, the message text.
 4. The model answers `legitimate`, `spam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
-5. In **Watch Only** (the default) unwanted mail is flagged orange and nothing moves. In **Move to Junk** it goes to that account's Junk mailbox.
+5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
 
 If the model fails, is slow or gives an unreadable answer, the message stays in the Inbox. Every decision is listed in the app's History tab, which stays on your Mac.
 

@@ -22,7 +22,7 @@ public struct Settings: Codable, Equatable, Sendable {
     /// Base URL of the server, such as `https://api.openai.com/v1`.
     public var baseURL = ""
     public var model = ""
-    public var mode: FilterMode = .watchOnly
+    public var mode: FilterMode = .moveToJunk
     /// Send the message text to the model. When off, only headers are sent.
     public var sendBody = true
     public var maxBodyCharacters = 4000
