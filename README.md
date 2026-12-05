@@ -1,5 +1,86 @@
 # Coincide
 
-AI spam filter for Apple Mail on macOS. It judges each new message with a language model and moves spam to Junk, for any account in Mail.
+An open-source spam filter for Apple Mail on macOS. A Mail extension hands each new message to a language model, which decides whether it is spam or phishing, and Coincide moves it to Junk. It works with every account in Mail, because Mail itself does the moving.
 
-Status: early work in progress. Nothing is built yet.
+You choose the model:
+
+- **Apple Intelligence**, on your Mac. Free, no key, and no email leaves the Mac.
+- **A local model** through Ollama, LM Studio or any OpenAI-compatible server on your Mac or network.
+- **Your own API key** for OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or any other OpenAI-compatible service.
+
+> **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so start in Watch Only.
+
+## How it works
+
+1. Mail downloads a message and calls the extension.
+2. Senders on your Never Spam or Always Spam list are decided at once.
+3. Otherwise the model gets the sender, recipients, subject, a few headers and, unless you turn it off, the message text.
+4. The model answers `legitimate`, `spam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
+5. In **Watch Only** (the default) unwanted mail is flagged orange and nothing moves. In **Move to Junk** it goes to that account's Junk mailbox.
+
+If the model fails, is slow or gives an unreadable answer, the message stays in the Inbox. Every decision is listed in the app's History tab, which stays on your Mac.
+
+## Requirements
+
+- macOS 26 or later.
+- Apple Intelligence needs an Apple silicon Mac with it turned on in System Settings. The other models work without it.
+
+## Build and install
+
+You need Xcode 26 or later and a code-signing identity. No provisioning profile is needed.
+
+```sh
+git clone https://github.com/apoorvdarshan/coincide.git
+cd coincide
+xcodebuild -project Coincide.xcodeproj -scheme Coincide -configuration Release \
+  -derivedDataPath build build
+cp -R build/Build/Products/Release/Coincide.app /Applications/
+open /Applications/Coincide.app
+```
+
+Then in Mail choose **Mail > Settings > Extensions** and select **Coincide**.
+
+### Building a fork
+
+Signing is set in `Config/Shared.xcconfig`. To use your own Apple team, create `Config/Local.xcconfig` (ignored by git):
+
+```
+DEVELOPMENT_TEAM = YOURTEAMID
+COINCIDE_BUNDLE_ID = com.example.coincide
+```
+
+The Xcode project is generated from `project.yml` with [XcodeGen](https://github.com/yonaskolb/XcodeGen). After changing `project.yml`, run `xcodegen generate`.
+
+## Tests
+
+```sh
+cd Packages/CoincideCore
+swift test
+```
+
+To judge raw `.eml` files with Apple Intelligence from the command line:
+
+```sh
+swift run coincide-check message.eml
+```
+
+## Privacy
+
+- Coincide has no server, account or analytics.
+- With Apple Intelligence or a local model, mail stays on your Mac or your network.
+- With a hosted service, each new Inbox message's sender, recipients, subject and headers are sent to the address you entered, plus its text unless you turn that off. What happens to it there is up to that service.
+- Plain `http` is accepted only for this Mac and `.local` names. Anything else must be `https`.
+- API keys are stored in a file only your user can read, inside the app's group container. They are sent only in request headers.
+
+## Known limits
+
+- Mac only, and Mail must be running. Mail on iPhone has no extensions, though it sees the result once the Mac moves a message.
+- Mail calls the extension as it downloads a message. Mail that arrives while the Mac sleeps may not be offered to it.
+- No model is perfect. Look in Junk now and then, and add senders you trust to Never Spam.
+- API keys are not in the Keychain yet.
+
+## Layout
+
+- `Packages/CoincideCore`: settings, prompt, model backends, email parsing, the decision engine, and tests.
+- `App`: the SwiftUI app (Setup, Rules, History, Test).
+- `Extension`: the Mail extension.

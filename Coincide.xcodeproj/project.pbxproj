@@ -1,0 +1,525 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0165DC53D5882238990C423D /* TestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D3DF82FC99030F408FB9E8 /* TestView.swift */; };
+		3119BA0548DCD84AF7B776BF /* MailKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3662D7D25DABA8215C99C2FD /* MailKit.framework */; };
+		44BA91FC1537ABD1C4EC2F17 /* MailExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F98A92DC05C19F29622B3F /* MailExtension.swift */; };
+		52B03AA176271DE07A566BF9 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B835AB5AC685B12DC3F1AC8E /* SetupView.swift */; };
+		59A1C32B0A835A5874D02205 /* CoincideCore in Frameworks */ = {isa = PBXBuildFile; productRef = AAD5E7407B53C34A9F4F8D69 /* CoincideCore */; };
+		5ED31F9DAC3AA5959E4A03EF /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCEDF92114696DF2A3E7672A /* HistoryView.swift */; };
+		6E1385C87D5160A2221BE033 /* CoincideCore in Frameworks */ = {isa = PBXBuildFile; productRef = AEB4EC37B36EC57F610C872A /* CoincideCore */; };
+		8AAA01E073B2C897ED8625C7 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F44D5748512D4B0470383 /* RulesView.swift */; };
+		9B98D62E19FB226445AF4318 /* CoincideMailExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C9617395803655637ABB7441 /* CoincideMailExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C3DE99C6A89813DC32141BF2 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5551303F258FE13C51ECE07B /* AppModel.swift */; };
+		FBFB50AFD42711A78BE7EA29 /* CoincideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82745E11B8ACE8684926D7E1 /* CoincideApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		385B0A00379A875AE59F6EE3 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = B9687768DC91FDD28CC13AAB /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 325471EDDB95CE05175DD4F2;
+			remoteInfo = CoincideMailExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		AC7898160CC3D114702198C5 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				9B98D62E19FB226445AF4318 /* CoincideMailExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		16F98A92DC05C19F29622B3F /* MailExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailExtension.swift; sourceTree = "<group>"; };
+		3662D7D25DABA8215C99C2FD /* MailKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MailKit.framework; path = System/Library/Frameworks/MailKit.framework; sourceTree = SDKROOT; };
+		43D3DF82FC99030F408FB9E8 /* TestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestView.swift; sourceTree = "<group>"; };
+		5551303F258FE13C51ECE07B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		79E397E7BF62157A69036EFA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		82745E11B8ACE8684926D7E1 /* CoincideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincideApp.swift; sourceTree = "<group>"; };
+		933CE311ECDAE3D73A018CDD /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		B360BDB6F319FC31020419B2 /* CoincideCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CoincideCore; path = Packages/CoincideCore; sourceTree = SOURCE_ROOT; };
+		B835AB5AC685B12DC3F1AC8E /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
+		BB8A82C7AEF23240BF39100C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C9617395803655637ABB7441 /* CoincideMailExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CoincideMailExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D11DFC2505426B7E7E54D0DE /* Coincide.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Coincide.entitlements; sourceTree = "<group>"; };
+		E0B8EC590B59BEF2A3A44F65 /* CoincideMailExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CoincideMailExtension.entitlements; sourceTree = "<group>"; };
+		E73BBEB1D5FFD051B51A4749 /* Coincide.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Coincide.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F59F44D5748512D4B0470383 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
+		FCEDF92114696DF2A3E7672A /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8D3D13577AA4AF39EB07EB25 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E1385C87D5160A2221BE033 /* CoincideCore in Frameworks */,
+				3119BA0548DCD84AF7B776BF /* MailKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A302EC90003FBC753CBDDD51 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				59A1C32B0A835A5874D02205 /* CoincideCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		21A33781B12DCA6512AC241A /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				933CE311ECDAE3D73A018CDD /* Shared.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		2D4B345256DBF6768305863B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				5551303F258FE13C51ECE07B /* AppModel.swift */,
+				D11DFC2505426B7E7E54D0DE /* Coincide.entitlements */,
+				82745E11B8ACE8684926D7E1 /* CoincideApp.swift */,
+				FCEDF92114696DF2A3E7672A /* HistoryView.swift */,
+				79E397E7BF62157A69036EFA /* Info.plist */,
+				F59F44D5748512D4B0470383 /* RulesView.swift */,
+				B835AB5AC685B12DC3F1AC8E /* SetupView.swift */,
+				43D3DF82FC99030F408FB9E8 /* TestView.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		3E4B69F55427E866961BFF80 /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				B360BDB6F319FC31020419B2 /* CoincideCore */,
+			);
+			path = Packages;
+			sourceTree = "<group>";
+		};
+		577E7432ABD9FC58957EB1DE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E73BBEB1D5FFD051B51A4749 /* Coincide.app */,
+				C9617395803655637ABB7441 /* CoincideMailExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A8E23F9929A9A450991530E3 = {
+			isa = PBXGroup;
+			children = (
+				2D4B345256DBF6768305863B /* App */,
+				21A33781B12DCA6512AC241A /* Config */,
+				CA4D9BAEE6A3A3E79E9A2D6D /* Extension */,
+				3E4B69F55427E866961BFF80 /* Packages */,
+				AC5143C7C4EF212B52899547 /* Frameworks */,
+				577E7432ABD9FC58957EB1DE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AC5143C7C4EF212B52899547 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				3662D7D25DABA8215C99C2FD /* MailKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		CA4D9BAEE6A3A3E79E9A2D6D /* Extension */ = {
+			isa = PBXGroup;
+			children = (
+				E0B8EC590B59BEF2A3A44F65 /* CoincideMailExtension.entitlements */,
+				BB8A82C7AEF23240BF39100C /* Info.plist */,
+				16F98A92DC05C19F29622B3F /* MailExtension.swift */,
+			);
+			path = Extension;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		325471EDDB95CE05175DD4F2 /* CoincideMailExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FD17404E45DAB1223809A55D /* Build configuration list for PBXNativeTarget "CoincideMailExtension" */;
+			buildPhases = (
+				979162AEAEFED82EF1496E79 /* Sources */,
+				8D3D13577AA4AF39EB07EB25 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CoincideMailExtension;
+			packageProductDependencies = (
+				AEB4EC37B36EC57F610C872A /* CoincideCore */,
+			);
+			productName = CoincideMailExtension;
+			productReference = C9617395803655637ABB7441 /* CoincideMailExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		FB588A405CDA920374A435A5 /* Coincide */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 995FB23CF1CD1C247214FFA1 /* Build configuration list for PBXNativeTarget "Coincide" */;
+			buildPhases = (
+				1549039EEBA554C2A3CBC8E0 /* Sources */,
+				A302EC90003FBC753CBDDD51 /* Frameworks */,
+				AC7898160CC3D114702198C5 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				68316EF4D472D7A34C2DD804 /* PBXTargetDependency */,
+			);
+			name = Coincide;
+			packageProductDependencies = (
+				AAD5E7407B53C34A9F4F8D69 /* CoincideCore */,
+			);
+			productName = Coincide;
+			productReference = E73BBEB1D5FFD051B51A4749 /* Coincide.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B9687768DC91FDD28CC13AAB /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					325471EDDB95CE05175DD4F2 = {
+						DevelopmentTeam = 23RV7FYH36;
+						ProvisioningStyle = Manual;
+					};
+					FB588A405CDA920374A435A5 = {
+						DevelopmentTeam = 23RV7FYH36;
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = B9B6C4E9B1CA7A8A75232031 /* Build configuration list for PBXProject "Coincide" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = A8E23F9929A9A450991530E3;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				09128F2D1EB0E67CDE525B6B /* XCLocalSwiftPackageReference "Packages/CoincideCore" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 577E7432ABD9FC58957EB1DE /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FB588A405CDA920374A435A5 /* Coincide */,
+				325471EDDB95CE05175DD4F2 /* CoincideMailExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		1549039EEBA554C2A3CBC8E0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C3DE99C6A89813DC32141BF2 /* AppModel.swift in Sources */,
+				FBFB50AFD42711A78BE7EA29 /* CoincideApp.swift in Sources */,
+				5ED31F9DAC3AA5959E4A03EF /* HistoryView.swift in Sources */,
+				8AAA01E073B2C897ED8625C7 /* RulesView.swift in Sources */,
+				52B03AA176271DE07A566BF9 /* SetupView.swift in Sources */,
+				0165DC53D5882238990C423D /* TestView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		979162AEAEFED82EF1496E79 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				44BA91FC1537ABD1C4EC2F17 /* MailExtension.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		68316EF4D472D7A34C2DD804 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 325471EDDB95CE05175DD4F2 /* CoincideMailExtension */;
+			targetProxy = 385B0A00379A875AE59F6EE3 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		27E776AF8D438692936CE73C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 933CE311ECDAE3D73A018CDD /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "$(COINCIDE_SIGN_IDENTITY)";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		4C245A06AB4BEBA2EB8C5F85 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 933CE311ECDAE3D73A018CDD /* Shared.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "$(COINCIDE_SIGN_IDENTITY)";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		7E3FBA7CCD7B646693186DB7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/CoincideMailExtension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(COINCIDE_BUNDLE_ID).mail";
+				PRODUCT_NAME = CoincideMailExtension;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		91A8B35ECAC79BECA1D73583 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = Extension/CoincideMailExtension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = Extension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(COINCIDE_BUNDLE_ID).mail";
+				PRODUCT_NAME = CoincideMailExtension;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BBC8BA935A73BD7509E4B736 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Coincide.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(COINCIDE_BUNDLE_ID)";
+				PRODUCT_NAME = Coincide;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		FC2C399791708A0A7C718EC8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/Coincide.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = App/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(COINCIDE_BUNDLE_ID)";
+				PRODUCT_NAME = Coincide;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		995FB23CF1CD1C247214FFA1 /* Build configuration list for PBXNativeTarget "Coincide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FC2C399791708A0A7C718EC8 /* Debug */,
+				BBC8BA935A73BD7509E4B736 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B9B6C4E9B1CA7A8A75232031 /* Build configuration list for PBXProject "Coincide" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				27E776AF8D438692936CE73C /* Debug */,
+				4C245A06AB4BEBA2EB8C5F85 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FD17404E45DAB1223809A55D /* Build configuration list for PBXNativeTarget "CoincideMailExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				91A8B35ECAC79BECA1D73583 /* Debug */,
+				7E3FBA7CCD7B646693186DB7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		09128F2D1EB0E67CDE525B6B /* XCLocalSwiftPackageReference "Packages/CoincideCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/CoincideCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AAD5E7407B53C34A9F4F8D69 /* CoincideCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoincideCore;
+		};
+		AEB4EC37B36EC57F610C872A /* CoincideCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = CoincideCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = B9687768DC91FDD28CC13AAB /* Project object */;
+}

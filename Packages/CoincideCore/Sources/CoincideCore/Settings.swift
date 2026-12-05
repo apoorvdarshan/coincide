@@ -1,0 +1,113 @@
+import Foundation
+
+public enum ProviderKind: String, Codable, Sendable, CaseIterable {
+    /// Apple's on-device model. Nothing leaves the Mac.
+    case appleIntelligence
+    /// Any server that speaks the OpenAI chat completions API, hosted or local.
+    case openAICompatible
+    /// Anthropic's Messages API.
+    case anthropic
+}
+
+public enum FilterMode: String, Codable, Sendable, CaseIterable {
+    /// Flag what would be moved, and move nothing.
+    case watchOnly
+    /// Move unwanted mail to the account's Junk mailbox.
+    case moveToJunk
+}
+
+public struct Settings: Codable, Equatable, Sendable {
+    public var enabled = true
+    public var provider: ProviderKind = .appleIntelligence
+    /// Base URL of the server, such as `https://api.openai.com/v1`.
+    public var baseURL = ""
+    public var model = ""
+    public var mode: FilterMode = .watchOnly
+    /// Send the message text to the model. When off, only headers are sent.
+    public var sendBody = true
+    public var maxBodyCharacters = 4000
+    /// The person's own rules, added to the instructions.
+    public var customInstructions = ""
+    /// Addresses or domains that are never judged.
+    public var neverSpam: [String] = []
+    /// Addresses or domains that are always treated as spam.
+    public var alwaysSpam: [String] = []
+
+    public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        let d = Settings()
+        enabled = try c.decodeIfPresent(Bool.self, forKey: .enabled) ?? d.enabled
+        provider = try c.decodeIfPresent(ProviderKind.self, forKey: .provider) ?? d.provider
+        baseURL = try c.decodeIfPresent(String.self, forKey: .baseURL) ?? d.baseURL
+        model = try c.decodeIfPresent(String.self, forKey: .model) ?? d.model
+        mode = try c.decodeIfPresent(FilterMode.self, forKey: .mode) ?? d.mode
+        sendBody = try c.decodeIfPresent(Bool.self, forKey: .sendBody) ?? d.sendBody
+        maxBodyCharacters = try c.decodeIfPresent(Int.self, forKey: .maxBodyCharacters) ?? d.maxBodyCharacters
+        customInstructions = try c.decodeIfPresent(String.self, forKey: .customInstructions) ?? d.customInstructions
+        neverSpam = try c.decodeIfPresent([String].self, forKey: .neverSpam) ?? d.neverSpam
+        alwaysSpam = try c.decodeIfPresent([String].self, forKey: .alwaysSpam) ?? d.alwaysSpam
+    }
+
+    /// The Keychain account that holds the API key for the current server.
+    public var keyAccount: String {
+        switch provider {
+        case .appleIntelligence: return "apple-intelligence"
+        case .anthropic: return Endpoint.host(of: baseURL) ?? "api.anthropic.com"
+        case .openAICompatible: return Endpoint.host(of: baseURL) ?? "custom"
+        }
+    }
+}
+
+/// A ready-made server choice shown in the app.
+public struct ProviderPreset: Identifiable, Sendable, Hashable {
+    public var id: String
+    public var name: String
+    public var provider: ProviderKind
+    public var baseURL: String
+    public var needsKey: Bool
+    public var isLocal: Bool
+
+    public static let all: [ProviderPreset] = [
+        .init(id: "apple", name: "Apple Intelligence (on this Mac)", provider: .appleIntelligence, baseURL: "", needsKey: false, isLocal: true),
+        .init(id: "ollama", name: "Ollama (local)", provider: .openAICompatible, baseURL: "http://localhost:11434/v1", needsKey: false, isLocal: true),
+        .init(id: "lmstudio", name: "LM Studio (local)", provider: .openAICompatible, baseURL: "http://localhost:1234/v1", needsKey: false, isLocal: true),
+        .init(id: "openai", name: "OpenAI", provider: .openAICompatible, baseURL: "https://api.openai.com/v1", needsKey: true, isLocal: false),
+        .init(id: "anthropic", name: "Anthropic", provider: .anthropic, baseURL: "https://api.anthropic.com", needsKey: true, isLocal: false),
+        .init(id: "gemini", name: "Google Gemini", provider: .openAICompatible, baseURL: "https://generativelanguage.googleapis.com/v1beta/openai", needsKey: true, isLocal: false),
+        .init(id: "openrouter", name: "OpenRouter", provider: .openAICompatible, baseURL: "https://openrouter.ai/api/v1", needsKey: true, isLocal: false),
+        .init(id: "deepseek", name: "DeepSeek", provider: .openAICompatible, baseURL: "https://api.deepseek.com/v1", needsKey: true, isLocal: false),
+        .init(id: "custom", name: "Other OpenAI-compatible server", provider: .openAICompatible, baseURL: "", needsKey: false, isLocal: false),
+    ]
+
+    /// The preset that matches these settings, or the custom one.
+    public static func matching(_ settings: Settings) -> ProviderPreset {
+        if settings.provider == .appleIntelligence { return all[0] }
+        let wanted = Endpoint.trimmed(settings.baseURL)
+        return all.first { $0.provider == settings.provider && !$0.baseURL.isEmpty && $0.baseURL == wanted }
+            ?? all.first { $0.id == (settings.provider == .anthropic ? "anthropic" : "custom") }!
+    }
+}
+
+/// Reads and writes settings as a JSON file in a shared folder.
+public struct SettingsStore: Sendable {
+    public let fileURL: URL
+
+    public init(directory: URL) {
+        fileURL = directory.appendingPathComponent("settings.json")
+    }
+
+    public func load() -> Settings {
+        guard let data = try? Data(contentsOf: fileURL),
+              let settings = try? JSONDecoder().decode(Settings.self, from: data) else { return Settings() }
+        return settings
+    }
+
+    public func save(_ settings: Settings) throws {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        try FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try encoder.encode(settings).write(to: fileURL, options: .atomic)
+    }
+}

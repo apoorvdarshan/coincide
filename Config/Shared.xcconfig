@@ -1,0 +1,11 @@
+// Signing and identifiers. To build a fork under your own Apple team, create
+// Config/Local.xcconfig (ignored by git) and override these settings there.
+// No provisioning profile is needed: the app uses no restricted entitlements.
+DEVELOPMENT_TEAM = 23RV7FYH36
+COINCIDE_BUNDLE_ID = com.apoorvdarshan.coincide
+COINCIDE_SIGN_IDENTITY = Apple Development
+
+MARKETING_VERSION = 0.1.0
+CURRENT_PROJECT_VERSION = 1
+
+#include? "Local.xcconfig"

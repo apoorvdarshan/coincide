@@ -1,0 +1,96 @@
+name: Coincide
+options:
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Shared.xcconfig
+  Release: Config/Shared.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: $(COINCIDE_SIGN_IDENTITY)
+    PROVISIONING_PROFILE_SPECIFIER: ""
+    ENABLE_HARDENED_RUNTIME: YES
+    DEAD_CODE_STRIPPING: YES
+packages:
+  CoincideCore:
+    path: Packages/CoincideCore
+targets:
+  Coincide:
+    type: application
+    platform: macOS
+    sources: [App]
+    dependencies:
+      - package: CoincideCore
+      - target: CoincideMailExtension
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(COINCIDE_BUNDLE_ID)
+        PRODUCT_NAME: Coincide
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Coincide
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        CoincideGroup: $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Coincide connects to a model server on your Mac or local network when you choose one.
+    entitlements:
+      path: App/Coincide.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.files.user-selected.read-only: true
+        com.apple.security.application-groups:
+          - $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)
+  CoincideMailExtension:
+    type: app-extension
+    platform: macOS
+    sources: [Extension]
+    dependencies:
+      - package: CoincideCore
+      - sdk: MailKit.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(COINCIDE_BUNDLE_ID).mail
+        PRODUCT_NAME: CoincideMailExtension
+    info:
+      path: Extension/Info.plist
+      properties:
+        CFBundleDisplayName: Coincide
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CoincideGroup: $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Coincide connects to a model server on your Mac or local network when you choose one.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.email.extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).MailExtension
+          NSExtensionAttributes:
+            MEExtensionCapabilities:
+              - MEMessageActionHandler
+    entitlements:
+      path: Extension/CoincideMailExtension.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.network.client: true
+        com.apple.security.application-groups:
+          - $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)
+schemes:
+  Coincide:
+    build:
+      targets:
+        Coincide: all
+    run:
+      config: Debug
+    archive:
+      config: Release
