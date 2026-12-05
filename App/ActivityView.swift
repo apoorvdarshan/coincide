@@ -40,6 +40,13 @@ struct ActivityView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            HStack(alignment: .lastTextBaseline) {
+                PageHeader(title: "Activity", subtitle: "Every message Coincide checked, and why.")
+                Spacer()
+            }
+            .padding(.horizontal, 36)
+            .padding(.top, 22)
+            .padding(.bottom, 14)
             if model.entries.isEmpty {
                 ContentUnavailableView("No mail checked yet", systemImage: "tray",
                                        description: Text("Decisions appear here once Coincide is on in Mail and new mail arrives."))
@@ -52,12 +59,14 @@ struct ActivityView: View {
                         .contextMenu { senderActions(entry) }
                 }
                 .listStyle(.inset)
+                .scrollContentBackground(.hidden)
             }
             if let entry = shown.first(where: { $0.id == selection }) {
-                Divider()
+                RowDivider(inset: 0)
                 detail(entry)
             }
         }
+        .background(Theme.paper)
         .searchable(text: $search, prompt: "Sender, subject or reason")
         .toolbar {
             ToolbarItem(placement: .principal) {
@@ -103,7 +112,7 @@ struct ActivityView: View {
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.background.secondary)
+        .background(Theme.card)
     }
 
     @ViewBuilder

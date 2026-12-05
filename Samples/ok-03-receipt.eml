@@ -1,0 +1,7 @@
+From: Apple <no_reply@email.apple.com>
+To: sam@example.com
+Subject: Your receipt from Apple
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Receipt. Apple Account: you@example.com. Order ID MX12345. iCloud+ 50GB monthly, $0.99. Total $0.99. View your purchase history: https://reportaproblem.apple.com

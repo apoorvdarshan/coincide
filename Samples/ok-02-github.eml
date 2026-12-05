@@ -1,0 +1,7 @@
+From: GitHub <noreply@github.com>
+To: sam@example.com
+Subject: [acme/app] Run failed: CI - main (a1b2c3d)
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+The workflow run CI failed on branch main. View results: https://github.com/acme/app/actions/runs/1

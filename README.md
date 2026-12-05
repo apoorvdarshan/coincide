@@ -16,7 +16,7 @@ You choose the model:
 1. Mail downloads a message and calls the extension.
 2. Senders on your Never Spam or Always Spam list are decided at once.
 3. Otherwise the model gets the sender, recipients, subject, a few headers and, unless you turn it off, the message text.
-4. The model answers `legitimate`, `spam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
+4. Coincide adds facts it checked in code: a well-known name on an unrelated domain, failed sender checks, links that lead elsewhere, a faked "Re:". The model answers `legitimate`, `cold_pitch`, `spam`, `scam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
 5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
 
 If the model fails, is slow or gives an unreadable answer, the fallback model is asked, if you set one. If that fails too, the message stays in the Inbox. Every decision is listed on the app's Activity page, which stays on your Mac.
@@ -65,6 +65,8 @@ To judge raw `.eml` files with Apple Intelligence from the command line:
 swift run coincide-check message.eml
 ```
 
+`Samples/` holds made-up emails for checking a model: `bad-` files should be caught and `ok-` files kept.
+
 ## Privacy
 
 - Coincide has no server, account or analytics.
@@ -83,7 +85,7 @@ Coincide can judge mail with Claude Code, Codex or OpenCode if one is installed 
 
 ## The app
 
-The app is for settings and history; Mail filters whether or not it is open. By default it opens at login in the background, stays out of the Dock and keeps running when its window is closed. A menu bar icon is optional. The app is not sandboxed, so that it can ask macOS whether the extension is switched on in Mail. The extension, which is what reads mail, is sandboxed.
+The app is for settings and history; Mail filters whether or not it is open. By default it opens at login in the background, keeps running when its window is closed, and leaves the Dock while the window is closed. A menu bar icon is optional. The app is not sandboxed, so that it can ask macOS whether the extension is switched on in Mail. The extension, which is what reads mail, is sandboxed.
 
 ## Known limits
 
@@ -97,3 +99,6 @@ The app is for settings and history; Mail filters whether or not it is open. By 
 - `Packages/CoincideCore`: settings, prompt, model backends, email parsing, the decision engine, and tests.
 - `App`: the SwiftUI app (Overview, Activity, Model, Rules, General, Test, About).
 - `Extension`: the Mail extension.
+- `Samples`: test emails.
+
+Provider logos are from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The marks belong to their owners and only identify each service.

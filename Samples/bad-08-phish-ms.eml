@@ -1,0 +1,7 @@
+From: "Microsoft 365" <no-reply@m365-securelogin.example>
+To: sam@example.com
+Subject: Action required: password expires today
+Authentication-Results: mx.example; spf=fail; dkim=none; dmarc=fail
+Content-Type: text/plain
+
+Your password expires in 2 hours. Keep your current password by confirming your account: https://m365-securelogin.example/auth

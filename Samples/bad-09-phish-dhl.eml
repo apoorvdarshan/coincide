@@ -1,0 +1,6 @@
+From: DHL Express <tracking@dhl-parcel-redeliver.example>
+To: sam@example.com
+Subject: Your parcel could not be delivered
+Content-Type: text/plain
+
+We attempted delivery but a customs fee of $2.99 is unpaid. Pay now to reschedule: https://dhl-parcel-redeliver.example/pay

@@ -105,11 +105,11 @@ public struct FilterEngine: Sendable {
                 }
             }
             let seconds = Date().timeIntervalSince(started)
-            if verdict.isUnwanted {
+            if verdict.isUnwanted, verdict.kind != .coldPitch || settings.catchColdPitches {
                 let (outcome, action) = unwantedOutcome()
                 return Decision(outcome: outcome, entry: entry(verdict.kind, verdict.reason, action, source, seconds))
             }
-            return Decision(outcome: .keep, entry: entry(.legitimate, verdict.reason, .kept, source, seconds))
+            return Decision(outcome: .keep, entry: entry(verdict.kind, verdict.reason, .kept, source, seconds))
         } catch {
             let message = Self.describe(error)
             return Decision(outcome: .keep, entry: entry(nil, message, .failed, source, Date().timeIntervalSince(started)))

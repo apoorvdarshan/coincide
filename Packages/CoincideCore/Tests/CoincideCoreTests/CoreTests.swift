@@ -474,3 +474,68 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(seen.value?.value(forHTTPHeaderField: "X-Coincide-Token") == "secret")
     }
 }
+
+@Suite struct DetectionTests {
+    @Test func newLabelsAreRead() throws {
+        #expect(try VerdictParser.parse(#"{"verdict":"cold_pitch","reason":"x"}"#).kind == .coldPitch)
+        #expect(try VerdictParser.parse(#"{"verdict":"Cold Outreach"}"#).kind == .coldPitch)
+        #expect(try VerdictParser.parse(#"{"verdict":"scam"}"#).kind == .scam)
+        #expect(try VerdictParser.parse(#"{"verdict":"not-spam"}"#).kind == .legitimate)
+    }
+
+    @Test func coldPitchesCanBeLetThrough() async {
+        var s = Settings()
+        let pitch = FixedClassifier(result: .success(Verdict(kind: .coldPitch, reason: "r")))
+        var d = await FilterEngine(settings: s, classifier: pitch, timeout: 5).evaluate(sample)
+        #expect(d.outcome == .moveToJunk)
+        s.catchColdPitches = false
+        d = await FilterEngine(settings: s, classifier: pitch, timeout: 5).evaluate(sample)
+        #expect(d.outcome == .keep)
+        #expect(d.entry.verdict == .coldPitch)
+        let scam = FixedClassifier(result: .success(Verdict(kind: .scam, reason: "r")))
+        #expect(await FilterEngine(settings: s, classifier: scam, timeout: 5).evaluate(sample).outcome == .moveToJunk)
+    }
+
+    @Test func forgedBrandAndForeignLinksAreNoted() {
+        let email = EmailMessage(from: "\"PayPal Security\" <alerts@paypa1-verify.example>", subject: "Limited",
+                                 headers: ["reply-to": "help@other.example", "authentication-results": "mx; spf=fail; dkim=pass"],
+                                 body: "Please Sign in [link: login.evil.example] or visit http://192.168.4.4/x now")
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("mentions \"paypal\""))
+        #expect(facts.contains("Replies go to a different domain"))
+        #expect(facts.contains("Sender checks failed: SPF"))
+        #expect(facts.contains("login.evil.example"))
+        #expect(facts.contains("raw number address"))
+    }
+
+    @Test func honestMailGetsReassuringFacts() {
+        let email = EmailMessage(from: "GitHub <noreply@github.com>", subject: "Run failed",
+                                 headers: ["authentication-results": "mx; spf=pass; dkim=pass; dmarc=pass"],
+                                 body: "View results: https://github.com/acme/app/actions")
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("all pass"))
+        #expect(facts.contains("Links lead to the sender's own site."))
+        #expect(!facts.contains("mentions"))
+        #expect(EmailSignals.site("mail.shop.co.uk") == "shop.co.uk")
+        #expect(Prompt.emailText(email, bodyLimit: 500).contains("Facts Coincide checked"))
+    }
+
+    @Test func freeMailIsNoted() {
+        let email = EmailMessage(from: "Amazon Support <amazon.help77@gmail.com>", subject: "s")
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("mentions \"amazon\""))
+        #expect(facts.contains("free personal mail address"))
+    }
+}
+
+@Suite struct ReplySignalTests {
+    @Test func realRepliesAndFakedOnes() {
+        var email = EmailMessage(from: "Dana <dana@startup.example>", subject: "Re: Your application",
+                                 headers: ["message-id": "<1@startup.example>", "in-reply-to": "<me@example.com>"])
+        #expect(EmailSignals.describe(email).joined().contains("real reply"))
+        email.headers["in-reply-to"] = nil
+        #expect(EmailSignals.describe(email).joined().contains("not a reply to anything"))
+        email.subject = "Hello"
+        #expect(!EmailSignals.describe(email).joined().contains("reply"))
+    }
+}

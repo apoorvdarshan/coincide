@@ -27,6 +27,8 @@ public struct Settings: Codable, Equatable, Sendable {
     public var mode: FilterMode = .moveToJunk
     /// Send the message text to the model. When off, only headers are sent.
     public var sendBody = true
+    /// Treat unsolicited sales and outreach from strangers as unwanted.
+    public var catchColdPitches = true
     public var maxBodyCharacters = 4000
     /// The person's own rules, added to the instructions.
     public var customInstructions = ""
@@ -54,6 +56,7 @@ public struct Settings: Codable, Equatable, Sendable {
         model = try c.decodeIfPresent(String.self, forKey: .model) ?? d.model
         mode = try c.decodeIfPresent(FilterMode.self, forKey: .mode) ?? d.mode
         sendBody = try c.decodeIfPresent(Bool.self, forKey: .sendBody) ?? d.sendBody
+        catchColdPitches = try c.decodeIfPresent(Bool.self, forKey: .catchColdPitches) ?? d.catchColdPitches
         maxBodyCharacters = try c.decodeIfPresent(Int.self, forKey: .maxBodyCharacters) ?? d.maxBodyCharacters
         customInstructions = try c.decodeIfPresent(String.self, forKey: .customInstructions) ?? d.customInstructions
         neverSpam = try c.decodeIfPresent([String].self, forKey: .neverSpam) ?? d.neverSpam

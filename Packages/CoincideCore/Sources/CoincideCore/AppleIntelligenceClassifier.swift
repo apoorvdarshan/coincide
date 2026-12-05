@@ -5,6 +5,8 @@ import FoundationModels
 enum GeneratedKind {
     case legitimate
     case spam
+    case coldPitch
+    case scam
     case phishing
 }
 
@@ -64,6 +66,8 @@ public struct AppleIntelligenceClassifier: SpamClassifier {
         switch response.content.verdict {
         case .legitimate: kind = .legitimate
         case .spam: kind = .spam
+        case .coldPitch: kind = .coldPitch
+        case .scam: kind = .scam
         case .phishing: kind = .phishing
         }
         return Verdict(kind: kind, reason: String(response.content.reason.prefix(300)))

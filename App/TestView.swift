@@ -18,8 +18,10 @@ struct TestView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            PageHeader(title: "Test", subtitle: "See what the model says about an email. Nothing is moved.")
             VStack(alignment: .leading, spacing: 8) {
-                SectionTitle("Try an email", subtitle: "Paste a message's raw source or open an .eml file. In Mail, View > Message > Raw Source shows it.")
+                Text("Paste a message's raw source or open an .eml file. In Mail, View > Message > Raw Source shows it.")
+                    .foregroundStyle(.secondary)
                 HStack(spacing: 8) {
                     Text("Samples:").foregroundStyle(.secondary)
                     ForEach(Array(Self.samples.enumerated()), id: \.offset) { _, sample in
@@ -36,8 +38,8 @@ struct TestView: View {
                 .font(.callout.monospaced())
                 .scrollContentBackground(.hidden)
                 .padding(8)
-                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.separator.opacity(0.5)))
+                .background(Theme.card, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Theme.hairline))
             HStack {
                 Button("Open File…") { isImporting = true }
                 Spacer()
@@ -63,9 +65,12 @@ struct TestView: View {
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
         }
-        .padding(24)
-        .frame(maxWidth: 760)
+        .padding(.horizontal, 36)
+        .padding(.top, 22)
+        .padding(.bottom, 28)
+        .frame(maxWidth: 772)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .background(Theme.paper)
         .animation(.snappy, value: result?.entry.id)
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.emailMessage, .plainText, .data]) { outcome in
             guard case .success(let url) = outcome else { return }
@@ -80,9 +85,9 @@ struct TestView: View {
 
     private func resultTitle(_ entry: HistoryEntry) -> LocalizedStringKey {
         switch entry.action {
-        case .kept: "Legitimate: it would stay in your Inbox"
-        case .movedToJunk: entry.verdict == .phishing ? "Phishing: it would go to Junk" : "Spam: it would go to Junk"
-        case .flagged: entry.verdict == .phishing ? "Phishing: it would be flagged" : "Spam: it would be flagged"
+        case .kept: entry.verdict == .coldPitch ? "Cold pitch: it would stay, because you let those through" : "Legitimate: it would stay in your Inbox"
+        case .movedToJunk: "\(entry.verdictName): it would go to Junk"
+        case .flagged: "\(entry.verdictName): it would be flagged"
         case .skipped: "Filtering is paused"
         case .failed: "It could not be checked"
         }

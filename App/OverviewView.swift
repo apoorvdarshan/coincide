@@ -6,59 +6,18 @@ struct OverviewView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        PageScroll {
-            hero
+        PageScroll(title: heroTitle, subtitle: LocalizedStringKey(heroSubtitle)) {
+            status
             if case .waitingForMail = model.state { turnOnCard }
             if case .needsModel = model.state { needsModelCard }
-            stats
-            recent
-        }
-    }
-
-    private var hero: some View {
-        @Bindable var model = model
-        return Card(padding: 20) {
-            HStack(spacing: 16) {
-                Image(systemName: heroSymbol)
-                    .font(.system(size: 34, weight: .medium))
-                    .foregroundStyle(model.state.color.gradient)
-                    .frame(width: 56, height: 56)
-                    .background(model.state.color.opacity(0.14), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(heroTitle).font(.title2.weight(.semibold))
-                    Text(heroSubtitle).foregroundStyle(.secondary)
-                    HStack(spacing: 6) {
-                        StatusChip(text: model.isLinkedToMail ? "Linked to Mail" : "Not linked to Mail",
-                                   symbol: model.isLinkedToMail ? "link" : "link.badge.plus",
-                                   color: model.isLinkedToMail ? .green : .orange)
-                        StatusChip(text: LocalizedStringKey(model.modelName), symbol: "cpu", color: .secondary)
-                        if model.settings.fallbackEnabled {
-                            StatusChip(text: "Fallback on", symbol: "arrow.triangle.branch", color: .secondary)
-                        }
-                    }
-                    .padding(.top, 2)
-                }
-                Spacer()
-                Toggle("Filter new mail", isOn: $model.settings.enabled)
-                    .labelsHidden()
-                    .toggleStyle(.switch)
-                    .controlSize(.large)
-            }
-        }
-    }
-
-    private var heroSymbol: String {
-        switch model.state {
-        case .active: "checkmark.shield.fill"
-        case .paused: "pause.circle.fill"
-        case .waitingForMail: "envelope.badge.shield.half.filled.fill"
-        case .needsModel: "exclamationmark.shield.fill"
+            Group_(title: "Last 7 days") { stats }
+            Group_(title: "Recent") { recent }
         }
     }
 
     private var heroTitle: LocalizedStringKey {
         switch model.state {
-        case .active: "Coincide is filtering your mail"
+        case .active: "Your mail is being filtered"
         case .paused: "Filtering is paused"
         case .waitingForMail: "One step left"
         case .needsModel: "Finish setting up"
@@ -66,19 +25,64 @@ struct OverviewView: View {
     }
 
     private var heroSubtitle: String {
-        let action = model.settings.mode == .moveToJunk ? "Spam and phishing go to Junk" : "Watch Only: spam is flagged, nothing moves"
         switch model.state {
-        case .active, .paused: return "\(action)."
+        case .active, .paused:
+            return model.settings.mode == .moveToJunk ? "Spam, scams and phishing go to Junk." : "Watch Only: unwanted mail is flagged and nothing moves."
         case .waitingForMail: return "Turn Coincide on in Mail to start."
-        case .needsModel(let problem): return "To use \(model.preset.name), \(problem)."
+        case .needsModel(let problem): return "To use \(model.preset.shortName), \(problem)."
+        }
+    }
+
+    private var status: some View {
+        @Bindable var model = model
+        return Card(padding: 0) {
+            VStack(spacing: 0) {
+                HStack(spacing: 14) {
+                    Image(systemName: model.settings.enabled ? "checkmark.seal.fill" : "pause.circle.fill")
+                        .font(.system(size: 30))
+                        .foregroundStyle(model.state.color)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Filter new mail").font(.headline)
+                        Text(model.settings.enabled ? "On. Every new message in your Inbox is checked." : "Off. New mail is left alone.")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Toggle("Filter new mail", isOn: $model.settings.enabled)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .controlSize(.large)
+                }
+                .padding(18)
+                RowDivider()
+                HStack(spacing: 8) {
+                    StatusChip(text: model.isLinkedToMail ? "Linked to Mail" : "Not linked to Mail",
+                               symbol: model.isLinkedToMail ? "link" : "link.badge.plus",
+                               color: model.isLinkedToMail ? .green : .orange)
+                    Button { model.page = .model } label: {
+                        StatusChip(text: LocalizedStringKey(model.modelName), symbol: "cpu", color: .secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .help("Change the model")
+                    if model.settings.fallbackEnabled, let fallback = model.settings.fallbackSettings {
+                        StatusChip(text: "Fallback: \(ClassifierFactory.sourceName(for: fallback))", symbol: "arrow.triangle.branch", color: .secondary)
+                    }
+                    Spacer()
+                }
+                .padding(.horizontal, 18)
+                .padding(.vertical, 12)
+            }
         }
     }
 
     private var turnOnCard: some View {
         Card {
-            VStack(alignment: .leading, spacing: 12) {
-                SectionTitle("Turn Coincide on in Mail", subtitle: "Mail has to be told to use the extension. This is done once.")
-                VStack(alignment: .leading, spacing: 8) {
+            VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Turn Coincide on in Mail").font(.headline)
+                    Text("Mail has to be told to use the extension. This is done once.").foregroundStyle(.secondary)
+                }
+                VStack(alignment: .leading, spacing: 10) {
                     step(1, "Open Mail, then choose Mail > Settings.")
                     step(2, "Click Extensions and select Coincide.")
                     step(3, "Come back here. This card goes away once Mail has it on.")
@@ -89,6 +93,7 @@ struct OverviewView: View {
                     }
                 }
                 .buttonStyle(.borderedProminent)
+                .controlSize(.large)
             }
         }
     }
@@ -97,8 +102,9 @@ struct OverviewView: View {
         HStack(alignment: .firstTextBaseline, spacing: 10) {
             Text("\(number)")
                 .font(.caption.weight(.bold))
-                .frame(width: 20, height: 20)
-                .background(.tint.opacity(0.18), in: Circle())
+                .foregroundStyle(.tint)
+                .frame(width: 22, height: 22)
+                .background(.tint.opacity(0.14), in: Circle())
             Text(text)
         }
     }
@@ -106,76 +112,79 @@ struct OverviewView: View {
     private var needsModelCard: some View {
         Card {
             HStack {
-                SectionTitle("The model isn't ready", subtitle: "Until it is, new mail stays in your Inbox unchecked.")
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("The model isn't ready").font(.headline)
+                    Text("Until it is, new mail stays in your Inbox unchecked.").foregroundStyle(.secondary)
+                }
                 Spacer()
                 Button("Set Up Model") { model.page = .model }
                     .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
             }
         }
     }
 
     private var stats: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionTitle("Last 7 days")
-            HStack(spacing: 12) {
-                StatTile(value: model.checkedCount, label: "Checked", symbol: "envelope.open", color: .accentColor)
-                StatTile(value: model.caughtCount, label: "Caught", symbol: "xmark.bin", color: .red)
-                StatTile(value: model.keptCount, label: "Kept", symbol: "checkmark.circle", color: .green)
-                StatTile(value: model.problemCount, label: "Not checked", symbol: "exclamationmark.triangle", color: .yellow)
+        Card(padding: 0) {
+            HStack(spacing: 0) {
+                Stat(value: model.checkedCount, label: "Checked", color: .primary)
+                statDivider
+                Stat(value: model.caughtCount, label: "Caught", color: .red)
+                statDivider
+                Stat(value: model.keptCount, label: "Kept", color: .green)
+                statDivider
+                Stat(value: model.problemCount, label: "Not checked", color: model.problemCount > 0 ? .orange : .primary)
             }
         }
     }
 
+    private var statDivider: some View {
+        Rectangle().fill(Theme.hairline).frame(width: 1).padding(.vertical, 14)
+    }
+
     private var recent: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                SectionTitle("Recent")
-                Spacer()
-                if !model.entries.isEmpty {
-                    Button("Show All") { model.page = .activity }
-                        .buttonStyle(.link)
+        Card(padding: 0) {
+            if model.entries.isEmpty {
+                VStack(spacing: 6) {
+                    Image(systemName: "tray").font(.title).foregroundStyle(.tertiary)
+                    Text("Decisions appear here as mail arrives.").foregroundStyle(.secondary)
                 }
-            }
-            Card(padding: 0) {
-                if model.entries.isEmpty {
-                    Text("Decisions appear here as mail arrives.")
-                        .foregroundStyle(.secondary)
-                        .padding(16)
-                } else {
-                    VStack(spacing: 0) {
-                        ForEach(Array(model.entries.prefix(5).enumerated()), id: \.element.id) { index, entry in
-                            if index > 0 { Divider().padding(.leading, 56) }
-                            ActivityRow(entry: entry)
-                                .padding(.horizontal, 14)
-                                .padding(.vertical, 9)
-                        }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 28)
+            } else {
+                VStack(spacing: 0) {
+                    ForEach(Array(model.entries.prefix(5).enumerated()), id: \.element.id) { index, entry in
+                        if index > 0 { RowDivider(inset: 60) }
+                        ActivityRow(entry: entry)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 11)
                     }
+                    RowDivider(inset: 0)
+                    Button("Show All Activity") { model.page = .activity }
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.tint)
+                        .padding(.vertical, 11)
                 }
             }
         }
     }
 }
 
-struct StatTile: View {
+struct Stat: View {
     let value: Int
     let label: LocalizedStringKey
-    let symbol: String
     let color: Color
 
     var body: some View {
-        Card(padding: 14) {
-            VStack(alignment: .leading, spacing: 8) {
-                Image(systemName: symbol)
-                    .font(.title3)
-                    .foregroundStyle(color)
-                Text(value, format: .number)
-                    .font(.system(size: 28, weight: .semibold, design: .rounded))
-                    .contentTransition(.numericText())
-                Text(label)
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-            }
+        VStack(spacing: 2) {
+            Text(value, format: .number)
+                .font(.system(size: 32, weight: .semibold, design: .serif))
+                .foregroundStyle(color)
+                .contentTransition(.numericText())
+            Text(label).font(.callout).foregroundStyle(.secondary)
         }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
     }
 }
 
@@ -184,10 +193,10 @@ struct ActivityRow: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            IconBadge(symbol: entry.symbol, color: entry.color)
+            IconBadge(symbol: entry.symbol, color: entry.color, size: 32)
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline) {
-                    Text(entry.senderName).fontWeight(.medium).lineLimit(1)
+                    Text(entry.senderName).fontWeight(.semibold).lineLimit(1)
                     Spacer()
                     Text(entry.date, format: .relative(presentation: .named))
                         .font(.callout)
@@ -200,21 +209,5 @@ struct ActivityRow: View {
                     .lineLimit(1)
             }
         }
-    }
-}
-
-/// A small rounded label with a symbol, used for status.
-struct StatusChip: View {
-    let text: LocalizedStringKey
-    let symbol: String
-    let color: Color
-
-    var body: some View {
-        Label(text, systemImage: symbol)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(color)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 3)
-            .background(color.opacity(0.13), in: Capsule())
     }
 }

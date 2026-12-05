@@ -6,30 +6,52 @@ struct RulesView: View {
 
     var body: some View {
         @Bindable var model = model
-        PageScroll {
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle("When mail is spam or phishing")
-                HStack(spacing: 10) {
+        PageScroll(title: "Rules", subtitle: "What counts as unwanted, and what happens to it.") {
+            Group_(title: "When mail is unwanted") {
+                HStack(spacing: 12) {
                     ChoiceCard(title: "Move it to Junk", detail: "It leaves your Inbox on every device.", symbol: "xmark.bin.fill",
                                isSelected: model.settings.mode == .moveToJunk) { model.settings.mode = .moveToJunk }
                     ChoiceCard(title: "Watch only", detail: "It gets an orange flag and nothing moves.", symbol: "flag.fill",
                                isSelected: model.settings.mode == .watchOnly) { model.settings.mode = .watchOnly }
                 }
+            }
+
+            Group_(title: "What to catch") {
+                Card(padding: 0) {
+                    VStack(spacing: 0) {
+                        caughtRow("Spam", "Bulk junk, pills, gambling, fake giveaways.", "xmark.bin.fill")
+                        RowDivider(inset: 60)
+                        caughtRow("Scams", "Fake invoices, job offers, blackmail, crypto schemes.", "exclamationmark.octagon.fill")
+                        RowDivider(inset: 60)
+                        caughtRow("Phishing", "Fake sign-in, delivery and payment notices.", "exclamationmark.shield.fill")
+                        RowDivider(inset: 60)
+                        HStack(spacing: 12) {
+                            IconBadge(symbol: "megaphone.fill", color: .accentColor, size: 30)
+                            SettingRowBody(title: "Cold pitches", detail: "Sales, SEO, guest-post and outreach mail from strangers.")
+                            Spacer()
+                            Toggle("Cold pitches", isOn: $model.settings.catchColdPitches)
+                                .labelsHidden()
+                                .toggleStyle(.switch)
+                        }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 12)
+                    }
+                }
                 Text("No model is perfect, so look in Junk now and then.")
                     .font(.callout)
                     .foregroundStyle(.secondary)
+                    .padding(.leading, 4)
             }
 
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle("Your own rules", subtitle: "Plain sentences that tell the model what you count as spam.")
-                Card(padding: 10) {
+            Group_(title: "Your own rules", subtitle: "Plain sentences that tell the model what you count as unwanted.") {
+                Card(padding: 12) {
                     TextEditor(text: $model.settings.customInstructions)
                         .font(.body)
                         .scrollContentBackground(.hidden)
-                        .frame(minHeight: 80)
+                        .frame(minHeight: 84)
                         .overlay(alignment: .topLeading) {
                             if model.settings.customInstructions.isEmpty {
-                                Text("Recruiter outreach is spam. Anything from my bank is legitimate.")
+                                Text("Recruiter outreach is unwanted. Anything from my bank is legitimate.")
                                     .foregroundStyle(.tertiary)
                                     .padding(.leading, 5)
                                     .allowsHitTesting(false)
@@ -38,28 +60,56 @@ struct RulesView: View {
                 }
             }
 
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle("Senders", subtitle: "These skip the model. An address wins over its domain.")
+            Group_(title: "Senders", subtitle: "These skip the model. An address wins over its domain.") {
                 HStack(alignment: .top, spacing: 12) {
                     SenderListEditor(title: "Never Spam", symbol: "checkmark.circle.fill", color: .green, entries: $model.settings.neverSpam)
                     SenderListEditor(title: "Always Spam", symbol: "xmark.circle.fill", color: .red, entries: $model.settings.alwaysSpam)
                 }
             }
 
-            VStack(alignment: .leading, spacing: 10) {
-                SectionTitle("What the model sees")
-                Card {
-                    VStack(alignment: .leading, spacing: 12) {
-                        Toggle("Send the message text", isOn: $model.settings.sendBody)
+            Group_(title: "What the model sees") {
+                Card(padding: 0) {
+                    VStack(spacing: 0) {
+                        SettingRow(title: "Send the message text",
+                                   detail: "The sender, subject and a few headers are always sent. Without the text the model misses more.",
+                                   isOn: $model.settings.sendBody)
                         if model.settings.sendBody {
-                            Stepper("Up to \(model.settings.maxBodyCharacters) characters", value: $model.settings.maxBodyCharacters, in: 500...20000, step: 500)
+                            RowDivider()
+                            HStack {
+                                Text("Up to \(model.settings.maxBodyCharacters) characters")
+                                Spacer()
+                                Stepper("Text length", value: $model.settings.maxBodyCharacters, in: 500...20000, step: 500)
+                                    .labelsHidden()
+                            }
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 12)
                         }
-                        Text("The sender, recipients, subject and a few headers are always sent. With the text off, the model judges on those alone and misses more.")
-                            .font(.callout)
-                            .foregroundStyle(.secondary)
                     }
                 }
             }
+        }
+    }
+
+    private func caughtRow(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ symbol: String) -> some View {
+        HStack(spacing: 12) {
+            IconBadge(symbol: symbol, color: .red, size: 30)
+            SettingRowBody(title: title, detail: detail)
+            Spacer()
+            Text("Always").font(.callout).foregroundStyle(.secondary)
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
+    }
+}
+
+struct SettingRowBody: View {
+    let title: LocalizedStringKey
+    let detail: LocalizedStringKey
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(title)
+            Text(detail).font(.callout).foregroundStyle(.secondary)
         }
     }
 }
@@ -73,10 +123,10 @@ struct SenderListEditor: View {
     @State private var draft = ""
 
     var body: some View {
-        Card(padding: 12) {
-            VStack(alignment: .leading, spacing: 8) {
+        Card(padding: 14) {
+            VStack(alignment: .leading, spacing: 10) {
                 Label(title, systemImage: symbol)
-                    .fontWeight(.medium)
+                    .font(.headline)
                     .foregroundStyle(color)
                 if entries.isEmpty {
                     Text("No senders yet.").font(.callout).foregroundStyle(.tertiary)
@@ -85,19 +135,27 @@ struct SenderListEditor: View {
                     HStack {
                         Text(entry).lineLimit(1).truncationMode(.middle)
                         Spacer()
-                        Button("Remove \(entry)", systemImage: "minus.circle") {
+                        Button("Remove \(entry)", systemImage: "minus.circle.fill") {
                             entries.removeAll { $0 == entry }
                         }
                         .labelStyle(.iconOnly)
-                        .buttonStyle(.borderless)
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.tertiary)
                     }
                 }
-                HStack {
+                HStack(spacing: 8) {
                     TextField("Address or domain", text: $draft, prompt: Text(verbatim: "Address or domain"))
                         .labelsHidden()
-                        .textFieldStyle(.roundedBorder)
+                        .textFieldStyle(.plain)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(Theme.inset, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
                         .onSubmit(add)
-                    Button("Add", action: add)
+                    Button("Add", systemImage: "plus.circle.fill", action: add)
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.plain)
+                        .font(.title2)
+                        .foregroundStyle(.tint)
                         .disabled(draft.trimmingCharacters(in: .whitespaces).isEmpty)
                 }
             }

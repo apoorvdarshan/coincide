@@ -1,0 +1,7 @@
+From: HDFC Bank <alerts@hdfcbank.net>
+To: sam@example.com
+Subject: OTP for your transaction
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Your OTP is 482913 for a transaction of INR 1,250.00 at AMAZON. Valid for 10 minutes. Do not share this OTP with anyone.

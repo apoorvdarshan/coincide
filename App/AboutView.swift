@@ -11,14 +11,14 @@ struct AboutView: View {
     }
 
     var body: some View {
-        PageScroll {
+        PageScroll(title: "About") {
             Card(padding: 20) {
                 HStack(spacing: 16) {
                     Image(nsImage: NSApp.applicationIconImage)
                         .resizable()
                         .frame(width: 72, height: 72)
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("Coincide").font(.title2.weight(.semibold))
+                        Text("Coincide").font(Theme.title(24))
                         Text("An open-source spam filter for Apple Mail.")
                         Text(version).font(.callout).foregroundStyle(.secondary).textSelection(.enabled)
                     }
@@ -49,8 +49,7 @@ struct AboutView: View {
     }
 
     private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder rows: () -> Content) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            SectionTitle(title)
+        Group_(title: title) {
             Card(padding: 0) {
                 VStack(spacing: 0) {
                     _VariadicDividers { rows() }
@@ -67,7 +66,7 @@ private struct _VariadicDividers<Content: View>: View {
     var body: some View {
         Group(subviews: content) { subviews in
             ForEach(Array(subviews.enumerated()), id: \.offset) { index, row in
-                if index > 0 { Divider().padding(.leading, 52) }
+                if index > 0 { RowDivider(inset: 58) }
                 row
             }
         }
@@ -97,8 +96,8 @@ struct LinkRow: View {
                 Spacer()
                 Image(systemName: "arrow.up.right").foregroundStyle(.tertiary)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 11)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

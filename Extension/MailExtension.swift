@@ -24,7 +24,7 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
     /// Mail fetches these before calling us. They tell a model a lot about bulk and forged mail.
     var requiredHeaders: [String] {
         ["reply-to", "return-path", "authentication-results", "received-spf", "list-unsubscribe",
-         "precedence", "x-spam-status", "x-spam-flag", "x-mailer", "message-id"]
+         "precedence", "x-spam-status", "x-spam-flag", "x-mailer", "message-id", "in-reply-to", "references"]
     }
 
     func decideAction(for message: MEMessage, completionHandler: @escaping (MEMessageActionDecision?) -> Void) {

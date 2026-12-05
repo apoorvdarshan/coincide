@@ -26,7 +26,13 @@ public struct EmailMessage: Sendable, Equatable {
 
 public enum VerdictKind: String, Codable, Sendable, CaseIterable {
     case legitimate
+    /// Bulk junk.
     case spam
+    /// An unsolicited sales or outreach message from a stranger.
+    case coldPitch = "cold_pitch"
+    /// An attempt to trick the person out of money or data.
+    case scam
+    /// Impersonation to steal sign-in details or deliver something malicious.
     case phishing
 }
 

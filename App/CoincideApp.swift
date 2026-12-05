@@ -23,16 +23,24 @@ struct CoincideApp: App {
 }
 
 /// Keeps Coincide running quietly: no window when macOS opens it at login, it stays alive when its window is closed,
-/// and it stays out of the Dock unless the person asks for a Dock icon.
+/// and it leaves the Dock when the window closes unless the person asks it to stay.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private var launchedAtLogin = false
 
-    static func applyDockSetting() {
-        let wanted: NSApplication.ActivationPolicy = UserDefaults.standard.bool(forKey: "showInDock") ? .regular : .accessory
+    /// The Dock icon shows while the window is open. With the window closed it shows only if the person asked for that.
+    static func applyDockSetting(closing: NSWindow? = nil) {
+        let open = NSApp.windows.contains { isMain($0) && $0.isVisible && $0 !== closing }
+        let wanted: NSApplication.ActivationPolicy = open || UserDefaults.standard.bool(forKey: "showInDock") ? .regular : .accessory
         guard NSApp.activationPolicy() != wanted else { return }
         NSApp.setActivationPolicy(wanted)
         // Changing the policy can send the window behind other apps.
-        if NSApp.windows.contains(where: { isMain($0) && $0.isVisible }) { NSApp.activate() }
+        if open { NSApp.activate() }
+    }
+
+    @objc private func windowChanged(_ notification: Notification) {
+        guard let window = notification.object as? NSWindow, Self.isMain(window) else { return }
+        let closing = notification.name == NSWindow.willCloseNotification ? window : nil
+        DispatchQueue.main.async { Self.applyDockSetting(closing: closing) }
     }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
@@ -44,6 +52,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.applyDockSetting()
         Appearance.applySaved()
+        let center = NotificationCenter.default
+        center.addObserver(self, selector: #selector(windowChanged), name: NSWindow.willCloseNotification, object: nil)
+        center.addObserver(self, selector: #selector(windowChanged), name: NSWindow.didBecomeKeyNotification, object: nil)
         if launchedAtLogin {
             DispatchQueue.main.async {
                 for window in NSApp.windows where Self.isMain(window) { window.close() }
@@ -141,15 +152,17 @@ struct RootView: View {
                     }
                 }
                 Section("Settings") {
-                    ForEach([Page.model, .rules, .general, .test]) { page in
+                    ForEach([Page.model, .rules, .general]) { page in
                         sidebarRow(page)
                     }
                 }
                 Section {
+                    sidebarRow(.test)
                     sidebarRow(.about)
                 }
             }
-            .navigationSplitViewColumnWidth(min: 180, ideal: 200, max: 240)
+            .navigationSplitViewColumnWidth(min: 190, ideal: 210, max: 250)
+            .safeAreaInset(edge: .top) { SidebarBrand() }
             .safeAreaInset(edge: .bottom) { SidebarStatus() }
         } detail: {
             Group {
@@ -163,7 +176,9 @@ struct RootView: View {
                 case .about: AboutView()
                 }
             }
-            .navigationTitle(model.page.title)
+            .navigationTitle("")
+            .toolbarBackground(.hidden, for: .windowToolbar)
+            .background(Theme.paper)
         }
         .task {
             // Keeps Activity and the extension status current while the window is open.
@@ -178,6 +193,22 @@ struct RootView: View {
         Label(page.title, systemImage: page.symbol)
             .badge(page == .activity ? model.problemCount : 0)
             .tag(page)
+    }
+}
+
+/// The app's mark and name at the top of the sidebar.
+struct SidebarBrand: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: 30, height: 30)
+            Text("Coincide").font(Theme.title(19))
+            Spacer()
+        }
+        .padding(.horizontal, 14)
+        .padding(.top, 2)
+        .padding(.bottom, 8)
     }
 }
 

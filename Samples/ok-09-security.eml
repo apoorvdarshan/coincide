@@ -1,0 +1,7 @@
+From: Google <no-reply@accounts.google.com>
+To: sam@example.com
+Subject: Security alert: new sign-in on Mac
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+We noticed a new sign-in to your Google Account on a Mac device. If this was you, you don't need to do anything. Check activity: https://myaccount.google.com/notifications
