@@ -3,6 +3,7 @@ import SwiftUI
 struct AboutView: View {
     static let repository = "https://github.com/apoorvdarshan/coincide"
     static let website = "https://coincide.dev"
+    static let productHunt = "https://www.producthunt.com/posts/coincide-2"
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -31,6 +32,7 @@ struct AboutView: View {
                 LinkRow(title: "Source code on GitHub", detail: "apoorvdarshan/coincide", symbol: "chevron.left.forwardslash.chevron.right", url: Self.repository)
                 LinkRow(title: "Report a bug", detail: "Opens a new GitHub issue", symbol: "ladybug", url: Self.repository + "/issues/new")
                 LinkRow(title: "Releases", detail: "New versions and what changed", symbol: "shippingbox", url: Self.repository + "/releases")
+                LinkRow(title: "Product Hunt", detail: "Upvote or leave a review", symbol: "arrowtriangle.up", url: Self.productHunt)
             }
 
             section("Follow") {

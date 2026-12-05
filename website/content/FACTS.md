@@ -79,3 +79,4 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 - Plain, direct, second person. Short sentences. No hype words (revolutionary, seamless, powerful, cutting-edge, game-changing, unleash). No em dashes. No emoji. No invented statistics, testimonials or user counts.
 - Never invent menu names, settings or steps. Only use what is on this sheet.
 - UK/US spelling: US.
+- Product Hunt: https://www.producthunt.com/posts/coincide-2 (launch day 5 December 2026).

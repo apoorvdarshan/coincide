@@ -116,7 +116,7 @@ def page(path, title, description, body, schema="", crumbs=None):
     <a href="/security">Security</a><a href="{REPO}/issues/new">Report a bug</a></nav>
   <nav aria-label="More"><strong>More</strong>
     <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
-    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+    <a href="https://www.producthunt.com/posts/coincide-2">Product Hunt</a><a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
 </div></footer>
 </body>
 </html>
@@ -331,7 +331,7 @@ home = f"""
 
 <section class="closing"><div class="wrap"><div class="box">
   <h2>Take your Inbox back.</h2>
-  <div class="actions"><a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a><a class="btn" href="{REPO}">{icon("github")}Star it on GitHub</a></div>
+  <div class="actions"><a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a><a class="btn" href="{REPO}">{icon("github")}Star it on GitHub</a><a class="btn" href="https://www.producthunt.com/posts/coincide-2">Upvote on Product Hunt</a></div>
 </div></div></section>
 """
 

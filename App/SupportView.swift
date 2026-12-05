@@ -10,6 +10,7 @@ struct SupportView: View {
 
             LinkSection(title: "Free ways to help") {
                 LinkRow(title: "Star it on GitHub", detail: "Helps other people find it", symbol: "star", url: AboutView.repository)
+                LinkRow(title: "Upvote on Product Hunt", detail: "Or leave a review there", symbol: "arrowtriangle.up", url: AboutView.productHunt)
                 LinkRow(title: "Report a bug or ask for a feature", detail: "Opens a new GitHub issue", symbol: "ladybug", url: AboutView.repository + "/issues/new")
             }
 
