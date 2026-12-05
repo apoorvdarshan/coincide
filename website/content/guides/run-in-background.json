@@ -1,0 +1,43 @@
+{
+  "title": "Run Coincide in the background - Coincide",
+  "description": "How Coincide starts at login, when its Dock icon shows, the optional menu bar icon, and what has to be running for mail to be filtered.",
+  "h1": "Run Coincide in the background",
+  "lede": "Coincide is meant to stay out of your way. It opens at login without a window, and you only need to look at it when you want to check a decision or change a setting.",
+  "sections": [
+    {
+      "h2": "What has to be running",
+      "html": "<p>Two things matter here, and they are different.</p><ul><li><strong>Mail.</strong> Filtering happens inside Mail, through the Coincide extension. Mail calls it as each new Inbox message downloads. Mail must be running on the Mac for any message to be checked.</li><li><strong>The Coincide app.</strong> If your model is one of the command-line tools (Claude Code, Codex or OpenCode), the Coincide app must be running. The app runs the tool for the extension through a token-guarded connection on 127.0.0.1.</li></ul><p>Leaving Coincide set to open at login covers the second point without any effort from you.</p>"
+    },
+    {
+      "h2": "Open at login",
+      "html": "<p>Open at login is on by default. When you sign in to your Mac, Coincide starts in the background. No window opens.</p><p>To change it:</p><ol><li>Open Coincide.</li><li>Go to the General page.</li><li>Turn open at login on or off.</li></ol><p>If you use a command-line tool as your model or your fallback, leave this on.</p>"
+    },
+    {
+      "h2": "The Dock icon",
+      "html": "<p>The Dock icon shows while the Coincide window is open. Close the window and the icon leaves the Dock. This keeps the Dock clear for an app you rarely need to look at.</p><p>To see the window again, open Coincide from Applications.</p>"
+    },
+    {
+      "h2": "The menu bar icon",
+      "html": "<p>The menu bar icon is optional. Turn it on or off on the General page. Whether it shows is up to you.</p>"
+    },
+    {
+      "h2": "Other settings on the General page",
+      "html": "<ul><li><strong>Appearance.</strong> System, Light or Dark.</li><li><strong>Automatic updates.</strong> On by default. The app updates itself from its GitHub releases. A download is checked against a SHA-256 checksum, must be signed by the same Developer ID and accepted by Gatekeeper, and is swapped in after the app quits. See <a href=\"/guides/update\">the update guide</a>.</li></ul>"
+    },
+    {
+      "h2": "Sleep and other devices",
+      "html": "<p>Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered. This is a Mail limit, not specific to Coincide.</p><p>Mail on iPhone and iPad has no extensions, so the Mac does the filtering for all your devices. <a href=\"/guides/iphone-and-ipad\">This guide</a> explains what you see on them.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to keep the Coincide window open?",
+      "a": "No. Coincide starts in the background at login, and the Dock icon only shows while the window is open. Mail has to be running for mail to be checked."
+    },
+    {
+      "q": "How do I pause filtering without quitting anything?",
+      "a": "Use the on/off switch on the Overview page."
+    }
+  ],
+  "related": ["guides/turn-on-in-mail", "guides/iphone-and-ipad", "guides/update", "models/claude-code"]
+}

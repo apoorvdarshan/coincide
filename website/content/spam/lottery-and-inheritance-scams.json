@@ -1,0 +1,30 @@
+{
+  "title": "Lottery and inheritance scam emails explained",
+  "description": "Lottery wins and inheritance emails promise a fortune after a small fee. See the signs, what to do, and how Coincide treats them.",
+  "h1": "Lottery and inheritance scams",
+  "lede": "A prize from a lottery you never entered, or millions left by a stranger who shares your surname. The oldest scam in email is still in use.",
+  "sections": [
+    {
+      "h2": "What these emails are",
+      "html": "<p>These are advance-fee scams. The story changes but the shape does not: a large sum is waiting for you, and a small payment is needed first to release it.</p><p>In the lottery version, your email address was \"selected\" in a draw. In the inheritance version, a lawyer or bank officer has found an unclaimed estate and proposes to name you as next of kin. Other versions involve a dying donor, a frozen government fund or a compensation payout.</p><p>After you reply, fees appear one after another: a tax, a transfer charge, a certificate. Each is said to be the last. The sender also collects whatever personal details and documents you hand over.</p><p>A typical opening: <em>\"I am a barrister writing about an unclaimed estate of $8.5 million left by a late client who bears your surname.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>You won something you never entered.</li><li>A stranger offers you a share of a very large sum.</li><li>It asks you to keep the matter confidential.</li><li>It asks for your full name, address, phone number and a copy of an identity document.</li><li>A fee has to be paid before the money can be released.</li><li>A lawyer, bank officer or official writes from a free personal mail address.</li><li>You are told to reply to a different address than the one that sent the message.</li><li>The message is addressed to \"Dear beneficiary\" or \"Dear winner\", not to you by name.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not reply, even out of curiosity. A reply puts your address on a list of people who answer.</li><li>Do not send personal details or documents.</li><li>Do not pay any fee to receive a prize or an inheritance.</li><li>If you have already been in contact, stop. Do not respond to later offers to \"recover\" your losses for a fee, which are the same scam again.</li><li>If you sent money or bank details, contact your bank through its official channels.</li><li>Report the message as junk in your mail app.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles them",
+      "html": "<p>Advance-fee stories, inheritance stories and lottery wins are all named in Coincide's <strong>scam</strong> verdict. Scams are always caught. With the default setting the message is moved to Junk, and in Watch Only mode it is flagged orange and left where it is.</p><p>Two of the facts Coincide checks in code fit this scam closely, and both are given to the model:</p><ul><li>Whether the mail was sent from a free personal mail address.</li><li>Whether the Reply-To is on a different domain than the sender.</li></ul><p>It also passes along SPF, DKIM and DMARC results and where any links lead.</p><p>Coincide is built to catch these, but no model is perfect, and scammers rewrite their stories constantly. If one gets through, add the sender to Always Spam from Activity and see <a href=\"/guides/missed-spam\">what to do about missed spam</a>.</p>"
+    }
+  ],
+  "related": [
+    "features/scam-detection",
+    "spam/crypto-giveaways",
+    "spam/gift-card-scams",
+    "guides/missed-spam"
+  ]
+}

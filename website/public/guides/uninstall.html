@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to uninstall Coincide - Coincide</title>
+<meta name="description" content="Remove Coincide from your Mac: quit it, turn it off in Mail, delete the app, and optionally remove its settings and history.">
+<link rel="canonical" href="https://coincide.dev/guides/uninstall">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="How to uninstall Coincide - Coincide">
+<meta property="og:description" content="Remove Coincide from your Mac: quit it, turn it off in Mail, delete the app, and optionally remove its settings and history.">
+<meta property="og:url" content="https://coincide.dev/guides/uninstall">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to cancel an account or subscription?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide is free and has no account. If you pay a model provider for an API key or a plan, that is between you and that provider."}}, {"@type": "Question", "name": "Will uninstalling move mail back out of Junk?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mail that was moved stays where it is. Move anything you want back to the Inbox yourself."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://coincide.dev/guides"},{"@type":"ListItem","position":3,"name":"Uninstall Coincide","item":"https://coincide.dev/guides/uninstall"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a></nav>
+<h1>Uninstall Coincide</h1>
+
+<p class="lede">Removing Coincide takes a few minutes. Your email is not affected. Coincide never deletes mail, and nothing it did has to be undone before you remove it.</p>
+<h2>Before you remove it</h2><p>If you only want filtering to stop for a while, you do not need to uninstall. Use the on/off switch on the Overview page, or switch to Watch Only on the Rules page, where unwanted mail is flagged orange and nothing is moved.</p><p>If a problem is the reason you are leaving, the guides for <a href="/guides/rescue-mail-from-junk">wanted mail in Junk</a> and <a href="/guides/missed-spam">missed spam</a> may fix it faster.</p><h2>Remove the app</h2><ol><li>Quit Coincide.</li><li>Open Mail and choose Mail &gt; Settings &gt; Extensions. Turn Coincide off.</li><li>Move Coincide from your Applications folder to the Trash.</li></ol><p>That is all it takes if you installed by downloading the app. Once the extension is off, Mail stops calling Coincide and new mail is no longer checked.</p><h2>If you installed with Homebrew or npm</h2><p>Do steps 1 and 2 above, then use the same tool you installed with in place of step 3.</p><p>Homebrew:</p><pre><code>brew uninstall --cask coincide</code></pre><p>npm:</p><pre><code>coincide-mail uninstall</code></pre><h2>Remove settings and history</h2><p>Deleting the app does not delete its data. Your settings and history stay on the Mac until they are removed. That includes any API keys you entered, which Coincide keeps in a file only your user account can read.</p><p>With Homebrew, this command removes the app together with its settings and history:</p><pre><code>brew uninstall --zap --cask coincide</code></pre><p>Coincide has no account and no server of its own, so there is nothing to delete anywhere else. If you used a hosted service with your own API key, that key belongs to your account with that service. Manage or revoke it there if you no longer need it.</p><h2>What happens to your mail</h2><ul><li>Messages Coincide moved to Junk stay in Junk. Look through the Junk mailbox one more time if you want to be sure nothing wanted is in there.</li><li>Messages in your Inbox stay in your Inbox.</li><li>Nothing was deleted, because Coincide does not delete mail.</li><li>New mail is no longer checked by Coincide, on the Mac or on your other devices.</li></ul><p>If you change your mind later, <a href="/guides/install">install it again</a> and select it under Mail &gt; Settings &gt; Extensions.</p>
+<h2>Questions</h2><details><summary>Do I have to cancel an account or subscription?</summary><p>No. Coincide is free and has no account. If you pay a model provider for an API key or a plan, that is between you and that provider.</p></details><details><summary>Will uninstalling move mail back out of Junk?</summary><p>No. Mail that was moved stays where it is. Move anything you want back to the Inbox yourself.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/install"><span class="eyebrow">Guides</span><h3>Install Coincide</h3><p>Three ways to install Coincide: download the app, use Homebrew, or use npm. Then turn it on in Apple Mail.</p></a><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a><a class="card link" href="/guides/update"><span class="eyebrow">Guides</span><h3>Update Coincide</h3><p>Coincide updates itself by default. You can also update with Homebrew, npm, or a fresh download.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

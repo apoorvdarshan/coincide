@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coincide vs Apple Mail's junk filter</title>
+<meta name="description" content="How Coincide differs from the junk filter built into Mail on the Mac, how the two work together, and when the built-in filter is all you need.">
+<link rel="canonical" href="https://coincide.dev/compare/apple-mail-junk-filter">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Coincide vs Apple Mail's junk filter">
+<meta property="og:description" content="How Coincide differs from the junk filter built into Mail on the Mac, how the two work together, and when the built-in filter is all you need.">
+<meta property="og:url" content="https://coincide.dev/compare/apple-mail-junk-filter">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide replace Mail's junk filter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide works alongside it. Your mail provider and Mail's own filter keep working as before."}}, {"@type": "Question", "name": "Does Coincide learn when I mark a message as junk?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide does not learn from your corrections automatically. You steer it with your own rules and the Never Spam and Always Spam lists."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://coincide.dev/compare"},{"@type":"ListItem","position":3,"name":"Coincide and Apple Mail's junk filter","item":"https://coincide.dev/compare/apple-mail-junk-filter"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/compare">Compare</a></nav>
+<h1>Coincide and Apple Mail's junk filter</h1>
+
+<p class="lede">Mail on the Mac already has a junk filter. Coincide does not replace it. It adds a second check that reads each new message with a language model you choose.</p>
+<h2>What Mail's own filter does</h2><p>The junk filter is built into Mail on the Mac. It is free and there is nothing to install. You set it under <strong>Mail &gt; Settings &gt; Junk Mail</strong>.</p><p>It learns when you mark messages as junk or not junk. It can mark junk and leave it in the Inbox, or move it to the Junk mailbox. Your mail provider also filters on its servers before Mail sees the mail.</p><p>Details about Apple Mail's junk filter are from its own public pages as of December 2026 and may have changed.</p><h2>What Coincide adds</h2><p>Coincide is a free, open-source Mac app that contains a Mail extension. Mail calls the extension as each new Inbox message downloads. A language model you choose decides what the message is, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.</p><ul><li><strong>Five verdicts.</strong> Legitimate, cold pitch, spam, scam and phishing, each with a one-sentence reason you can read on the Activity page.</li><li><strong>Cold pitches.</strong> Unsolicited sales and outreach from strangers can be caught, or you can switch that off.</li><li><strong>Your own rules.</strong> You write rules in plain sentences and keep Never Spam and Always Spam lists.</li><li><strong>Facts checked in code.</strong> Coincide checks things such as SPF, DKIM and DMARC results and where links lead, and gives them to the model. See <a href="/features/checked-facts">checked facts</a>.</li></ul><p>Coincide does not learn from your corrections automatically. You steer it with your rules and sender lists.</p><h2>Side by side</h2><table><thead><tr><th></th><th>Apple Mail's junk filter</th><th>Coincide</th></tr></thead><tbody><tr><td>Price</td><td>Free, built into Mail</td><td>Free, open source</td></tr><tr><td>Install</td><td>Nothing to install</td><td>Install the app, then select it under Mail &gt; Settings &gt; Extensions</td></tr><tr><td>Where you set it</td><td>Mail &gt; Settings &gt; Junk Mail</td><td>The Coincide app</td></tr><tr><td>How you steer it</td><td>It learns when you mark messages as junk or not junk</td><td>Your own rules and sender lists; it does not learn from corrections automatically</td></tr><tr><td>What it does with junk</td><td>Marks it and leaves it in the Inbox, or moves it to the Junk mailbox</td><td>Moves it to the account's Junk mailbox, or flags it orange in Watch Only mode</td></tr><tr><td>What decides</td><td>Mail's built-in filter</td><td>A language model you choose</td></tr><tr><td>Requires</td><td>Mail on the Mac</td><td>macOS 26 or later</td></tr></tbody></table><h2>When the built-in filter is the better pick</h2><p>Stay with Mail's own filter, and nothing else, if any of these describe you:</p><ul><li>Little unwanted mail reaches your Inbox. Your provider and Mail are already doing the job.</li><li>You do not want to install anything or choose a model.</li><li>Your Mac runs a version of macOS older than 26. Coincide will not run there.</li><li>You like a filter that learns from the messages you mark, with no rules to write.</li><li>You want something long established. Coincide was first released in December 2026 and is newer and less proven.</li></ul><h2>Using both</h2><p>Coincide works alongside Mail's junk filter, not instead of it. Your provider filters first on its servers, and Mail's filter stays where you set it. Coincide is one more check on new Inbox messages.</p><p>If you want to see what Coincide would do before it moves anything, start in <a href="/features/watch-only">Watch Only</a> mode. It flags unwanted mail orange and leaves it in the Inbox. No model is perfect, so look in Junk now and then whichever filters you use.</p>
+<h2>Questions</h2><details><summary>Does Coincide replace Mail's junk filter?</summary><p>No. Coincide works alongside it. Your mail provider and Mail's own filter keep working as before.</p></details><details><summary>Does Coincide learn when I mark a message as junk?</summary><p>No. Coincide does not learn from your corrections automatically. You steer it with your own rules and the Never Spam and Always Spam lists.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a><a class="card link" href="/guides/first-week"><span class="eyebrow">Guides</span><h3>Your first week with Coincide</h3><p>A careful way to start: run in Watch Only, read the reasons in Activity, adjust rules, then let Coincide move mail to Junk.</p></a><a class="card link" href="/guides/turn-on-in-mail"><span class="eyebrow">Guides</span><h3>Turn on Coincide in Mail</h3><p>Enable the Coincide extension in Mail's settings and confirm the app shows Linked to Mail.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

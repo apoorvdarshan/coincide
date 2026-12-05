@@ -1,0 +1,39 @@
+{
+  "title": "Write your own spam rules in plain sentences - Coincide",
+  "description": "Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.",
+  "h1": "Your own rules, in plain sentences",
+  "lede": "Coincide's verdicts fit most mailboxes, but only you know what is wanted in yours. On the Rules page you can say so in ordinary sentences.",
+  "sections": [
+    {
+      "h2": "Rules without syntax",
+      "html": "<p>Traditional mail rules are built from conditions: if the subject contains this, if the sender ends with that. They match exact words and miss everything worded differently.</p><p>Coincide's rules are sentences, because a language model reads them. You describe what you mean and the model applies it when it judges each message. A rule can describe a kind of mail, which no keyword condition can do.</p>"
+    },
+    {
+      "h2": "Examples",
+      "html": "<p>These are illustrations of the idea. Write yours to fit your own mail.</p><ul><li><em>I run a podcast. Guest pitches are welcome, sponsorship offers are not.</em></li><li><em>I am hiring a designer this month. Keep mail from designers sending portfolios.</em></li><li><em>Mail about my open-source project is always wanted, even from strangers.</em></li><li><em>I never buy mailing lists. Treat any offer of leads or contact lists as unwanted.</em></li></ul><p>Rules work in both directions. They can keep mail the model would otherwise catch, or catch mail it would otherwise keep.</p>"
+    },
+    {
+      "h2": "Rules or sender lists?",
+      "html": "<p>The Rules page has two ways to steer Coincide, and they suit different problems.</p><table><thead><tr><th>Use</th><th>When</th></tr></thead><tbody><tr><td>Your own rules</td><td>You care about a kind of mail, whoever sends it.</td></tr><tr><td><a href=\"/features/sender-lists\">Never Spam and Always Spam</a></td><td>You care about a specific address or domain, whatever it sends.</td></tr></tbody></table><p>If one company keeps writing, list it. If a whole category keeps arriving from new senders each time, write a rule.</p>"
+    },
+    {
+      "h2": "Coincide does not learn on its own",
+      "html": "<p>Moving a message out of Junk by hand does not teach Coincide anything. It does not learn from your corrections automatically. Rules and sender lists are how you steer it, which means you can always see exactly what it has been told.</p><p>When you spot a wrong decision on the <a href=\"/features/activity-log\">Activity page</a>, read the one-sentence reason. It often shows what the model misunderstood, and that tells you what your rule should say.</p>"
+    },
+    {
+      "h2": "Try a rule before trusting it",
+      "html": "<p>Two tools let you check a rule safely:</p><ul><li>The <a href=\"/features/test-an-email\">Test page</a> gives a verdict on a message you paste or an .eml file you open. Nothing is moved.</li><li><a href=\"/features/watch-only\">Watch Only mode</a> flags unwanted mail orange and moves nothing while you see how the rule behaves on new mail.</li></ul><p>A rule is guidance to a model, and no model is perfect. Keep looking in Junk now and then. The guide to <a href=\"/guides/write-rules\">writing good rules</a> goes further.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a rule let phishing through?",
+      "a": "Spam, scams and phishing are always caught and cannot be switched off. Rules are for describing what you want kept or caught in your own mail."
+    },
+    {
+      "q": "Do rules use regular expressions or keywords?",
+      "a": "No. You write plain sentences and the model you chose reads them when it judges each message."
+    }
+  ],
+  "related": ["guides/write-rules", "features/sender-lists", "features/test-an-email", "features/cold-pitch-blocker"]
+}

@@ -1,0 +1,43 @@
+{
+  "title": "How to update Coincide - Coincide",
+  "description": "Coincide updates itself by default. You can also update with Homebrew, npm, or a fresh download.",
+  "h1": "Update Coincide",
+  "lede": "Most people never need to do anything. Automatic updates are on by default. If you installed with Homebrew or npm, or switched automatic updates off, use the steps below.",
+  "sections": [
+    {
+      "h2": "Automatic updates in the app",
+      "html": "<p>The app updates itself from its GitHub releases. To check the setting:</p><ol><li>Open Coincide.</li><li>Go to the General page.</li><li>Make sure automatic updates is on. It is on by default.</li></ol><p>A new version is swapped in after the app quits, so you are not interrupted while it is running.</p>"
+    },
+    {
+      "h2": "How an update is verified",
+      "html": "<p>Before a downloaded update is used, it has to pass three checks:</p><ul><li>It is checked against a SHA-256 checksum.</li><li>It must be signed by the same Developer ID as the app you already have.</li><li>It must be accepted by Gatekeeper.</li></ul><p>A download that fails any of these is not installed. Since version 0.1.2, the app finds out about new versions through coincide.dev first, so checking does not fail on networks where GitHub limits requests. The download itself still comes from GitHub and is verified the same way. More detail is on <a href=\"/features/automatic-updates\">the automatic updates page</a>.</p>"
+    },
+    {
+      "h2": "Update with Homebrew",
+      "html": "<p>If you installed with Homebrew, use Homebrew's standard upgrade command:</p><pre><code>brew upgrade --cask coincide</code></pre><p>This command is part of Homebrew, not Coincide. It replaces the app in Applications with the newest version in the tap you installed from, <code>apoorvdarshan/tap</code>.</p>"
+    },
+    {
+      "h2": "Update with npm",
+      "html": "<p>If you installed with npm, run:</p><pre><code>coincide-mail update</code></pre><p>This is one of the three commands the <code>coincide-mail</code> package gives you. Like the first install, it downloads the signed app, checks its checksum and copies it to Applications.</p>"
+    },
+    {
+      "h2": "Update by downloading again",
+      "html": "<ol><li>Quit Coincide.</li><li>Download the latest <a href=\"https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg\">Coincide.dmg</a>.</li><li>Open it and drag Coincide to Applications, replacing the old copy.</li><li>Open Coincide.</li></ol><p>Your settings, API keys and history stay on the Mac, so they are still there after you replace the app.</p>"
+    },
+    {
+      "h2": "After updating",
+      "html": "<p>Open the Overview page and confirm it still shows \"Linked to Mail\". If it does not, choose Mail &gt; Settings &gt; Extensions in Mail and select Coincide again, or follow <a href=\"/guides/not-linked-to-mail\">the linking guide</a>.</p><p>To see what changed in each version, read <a href=\"/changelog\">the changelog</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I turn automatic updates off?",
+      "a": "Yes. The setting is on the General page. It is on by default."
+    },
+    {
+      "q": "Where do updates come from?",
+      "a": "From Coincide's GitHub releases. Each download is checked against a SHA-256 checksum, must be signed by the same Developer ID and must be accepted by Gatekeeper."
+    }
+  ],
+  "related": ["features/automatic-updates", "changelog", "guides/install", "security"]
+}

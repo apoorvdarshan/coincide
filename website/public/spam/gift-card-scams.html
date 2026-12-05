@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift card scam emails: the &quot;quick favor&quot; trick</title>
+<meta name="description" content="Gift card scams pose as your boss or a friend and ask for card codes. Learn the signs, what to do, and how Coincide handles them.">
+<link rel="canonical" href="https://coincide.dev/spam/gift-card-scams">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Gift card scam emails: the &quot;quick favor&quot; trick">
+<meta property="og:description" content="Gift card scams pose as your boss or a friend and ask for card codes. Learn the signs, what to do, and how Coincide handles them.">
+<meta property="og:url" content="https://coincide.dev/spam/gift-card-scams">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do scammers ask for gift cards?", "acceptedAnswer": {"@type": "Answer", "text": "The codes can be spent or resold right away, and they are very hard to trace or reverse once shared."}}, {"@type": "Question", "name": "The email really looks like my boss. How do I check?", "acceptedAnswer": {"@type": "Answer", "text": "Look at the full address, not the display name, and confirm by a channel you already use with them, such as a call or in person."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Gift card scams","item":"https://coincide.dev/spam/gift-card-scams"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Gift card scams</h1>
+
+<p class="lede">Your manager is stuck in a meeting and needs you to buy gift cards right now. Except it is not your manager.</p>
+<h2>What a gift card scam is</h2><p>The sender pretends to be someone you know and would help without question: a boss, a colleague, a relative, a teacher, a community leader. The message asks for a small favor, then for gift cards, then for photos of the codes on the back.</p><p>Gift card codes work like cash. Once the codes are sent, the value is spent within minutes and is very hard to get back. That, and the fact that buying a few cards does not look unusual, is why scammers ask for them.</p><p>These emails often start with no request at all, just a short line to get a reply. A typical opening: <em>"Are you available? I need a quick favor and can't talk on the phone right now."</em></p><h2>Signs to look for</h2><ul><li>The display name is someone you know, but the address behind it is not theirs.</li><li>The address is on a free personal mail service, even though the person would normally write from work.</li><li>The first message is short and vague, and only asks whether you are free.</li><li>The sender says they cannot take a call.</li><li>It asks you to keep it quiet, often as a "surprise" for staff or clients.</li><li>It asks for gift cards and for the codes to be photographed and sent.</li><li>It promises to pay you back later.</li><li>Replies go to a different address than the visible one.</li></ul><h2>What to do if you get one</h2><ul><li>Do not reply to the email.</li><li>Check with the real person another way, such as a phone number you already have or by speaking to them directly.</li><li>Do not buy the cards. If you already did, do not send the codes.</li><li>If you sent codes, contact the card's issuer through its official site straight away. Sometimes unspent value can be frozen.</li><li>Tell colleagues or family, since the same message has probably gone to them too.</li><li>Report the message as junk in your mail app.</li></ul><h2>How Coincide handles gift card scams</h2><p>Gift-card requests are named in Coincide's <strong>scam</strong> verdict, which is always caught. By default the message is moved to the Junk mailbox of the account it came into.</p><p>This scam relies on a borrowed name, so header facts carry a lot of weight. Coincide checks these in code and gives them to the model:</p><ul><li>Whether the mail was sent from a free personal mail address.</li><li>Whether the Reply-To is on a different domain than the sender.</li><li>SPF, DKIM and DMARC results, which can show a forged sender.</li><li>Whether the message is a real reply inside an existing thread, or a "Re:" that replies to nothing.</li></ul><h2>A known hard case</h2><p>The opening email can be one short line with no mention of gift cards. That gives any filter very little to go on. Coincide is built to catch these, and the header facts above help, but no model is perfect, and a first message may reach your Inbox.</p><p>You can add to what Coincide knows. Write a rule of your own in a plain sentence, for example that your manager only ever writes from your company's domain. If a message is caught late in a thread, add the sender to Always Spam from Activity.</p>
+<h2>Questions</h2><details><summary>Why do scammers ask for gift cards?</summary><p>The codes can be spent or resold right away, and they are very hard to trace or reverse once shared.</p></details><details><summary>The email really looks like my boss. How do I check?</summary><p>Look at the full address, not the display name, and confirm by a channel you already use with them, such as a call or in person.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/scam-detection"><span class="eyebrow">Features</span><h3>Catch scam email before you read it</h3><p>Coincide gives scam email its own verdict: fake invoices, advance-fee stories, gift-card requests, blackmail and more, moved to Junk with a reason.</p></a><a class="card link" href="/features/custom-rules"><span class="eyebrow">Features</span><h3>Your own rules, in plain sentences</h3><p>Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.</p></a><a class="card link" href="/spam/fake-invoices"><span class="eyebrow">Spam types</span><h3>Fake invoice emails</h3><p>Fake invoices and payment requests try to get you to pay or call. See the signs, what to do, and how Coincide treats them as scams.</p></a><a class="card link" href="/use-cases/small-teams"><span class="eyebrow">Use cases</span><h3>Coincide for small teams</h3><p>Using Coincide in a small team: what each Mac needs, how shared mailboxes behave, and the invoice and impersonation mail it is built to catch.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank phishing emails: fake alerts from your bank</title>
+<meta name="description" content="Fake bank alerts ask you to verify a payment or unlock your account. See the signs, what to do, and how Coincide handles them.">
+<link rel="canonical" href="https://coincide.dev/spam/bank-phishing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Bank phishing emails: fake alerts from your bank">
+<meta property="og:description" content="Fake bank alerts ask you to verify a payment or unlock your account. See the signs, what to do, and how Coincide handles them.">
+<meta property="og:url" content="https://coincide.dev/spam/bank-phishing">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will Coincide move real emails from my bank?", "acceptedAnswer": {"@type": "Answer", "text": "It is built to keep them: account and security notices from services you use count as legitimate. No model is perfect, so you can add your bank's domain to Never Spam."}}, {"@type": "Question", "name": "Is my bank mail sent somewhere?", "acceptedAnswer": {"@type": "Answer", "text": "That depends on the model you choose. With Apple Intelligence, nothing leaves the Mac. With a hosted service, what happens to the mail there is governed by that service."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Bank phishing emails","item":"https://coincide.dev/spam/bank-phishing"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Bank phishing emails</h1>
+
+<p class="lede">A message from &quot;your bank&quot; about a blocked card or a payment you did not make. The alarm is the point.</p>
+<h2>What bank phishing is</h2><p>A bank phishing email copies the look of a bank, a card issuer or a payment service. It reports an unusual sign-in, a payment that failed, a transfer waiting for approval, or a card that has been blocked, and asks you to confirm your details.</p><p>The link goes to a copy of the bank's sign-in page. The sender is after your online banking sign-in, your card number and security code, and above all the one-time code your bank sends you, because that code is what approves a payment or a new device. Some versions give a phone number where a fake "fraud team" asks for the same things.</p><p>A typical subject: <em>"Unusual activity on your account: confirm your details to avoid suspension"</em></p><h2>Signs to look for</h2><ul><li>It asks for your full password, PIN, card security code or a one-time code. Banks do not ask for these by email.</li><li>It reports a payment you did not make and offers a link to cancel it.</li><li>The bank's name is in the display name, with an address on an unrelated domain.</li><li>The link goes to a domain that is not your bank's, or uses look-alike characters.</li><li>The greeting is "Dear customer", with no part of your account number.</li><li>It gives a deadline before the account is frozen.</li><li>It is from a bank you do not have an account with.</li><li>It asks you to move money to a "safe account".</li></ul><h2>What to do if you get one</h2><ul><li>Do not click the link and do not reply.</li><li>Do not call any number in the email. Use the number printed on your card or shown in your banking app.</li><li>Check your account by opening your banking app or typing your bank's address yourself.</li><li>Never read out or type a one-time code because an email or a caller asked for it.</li><li>If you entered any details, contact your bank straight away through those official channels.</li><li>Report the message as junk or phishing in your mail app. Most banks also explain on their real site how to send them suspicious emails.</li></ul><p>This is general safety guidance, not financial advice.</p><h2>How Coincide handles bank phishing</h2><p>An email that pretends to be a real company to steal a password, a code or card details is <strong>phishing</strong> in Coincide's verdicts, and fake sign-in and payment-failed notices are named there. Phishing is always caught and, by default, moved to Junk.</p><p>Coincide checks these facts in code and gives them to the model:</p><ul><li>A well-known brand name in the sender's display name while the address is on an unrelated domain.</li><li>SPF, DKIM and DMARC results: failures, or all three passing.</li><li>Where links lead and whether that differs from the sender's site, plus raw-number addresses and look-alike characters.</li><li>A Reply-To on a different domain than the sender.</li></ul><h2>Real mail from your bank</h2><p>Account and security notices from services you use are <strong>legitimate</strong>, and a bank you really use is one of them. You can add your bank's domain to Never Spam so its mail always stays in the Inbox. Do that with the domain from a message you know is real.</p><p>Bank mail is sensitive, so think about <a href="/guides/keep-mail-private">which model reads it</a>. With Apple Intelligence or a local model, mail stays on your Mac or local network. Coincide is built to catch bank phishing, but no model is perfect, so treat any bank email that asks you to act as unverified until you have checked in the app.</p>
+<h2>Questions</h2><details><summary>Will Coincide move real emails from my bank?</summary><p>It is built to keep them: account and security notices from services you use count as legitimate. No model is perfect, so you can add your bank's domain to Never Spam.</p></details><details><summary>Is my bank mail sent somewhere?</summary><p>That depends on the model you choose. With Apple Intelligence, nothing leaves the Mac. With a hosted service, what happens to the mail there is governed by that service.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/spam/account-suspended-phishing"><span class="eyebrow">Spam types</span><h3>Account suspended phishing</h3><p>&quot;Your account has been suspended&quot; emails push you to a fake sign-in page. Learn the signs and how Coincide checks the sender and links.</p></a><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a><a class="card link" href="/features/sender-lists"><span class="eyebrow">Features</span><h3>Never Spam and Always Spam</h3><p>Coincide's Never Spam and Always Spam lists take addresses or whole domains. An address wins over its domain. Add senders from the Activity page.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

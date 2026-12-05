@@ -1,0 +1,34 @@
+{
+  "title": "Account suspended phishing emails: how to spot them",
+  "description": "\"Your account has been suspended\" emails push you to a fake sign-in page. Learn the signs and how Coincide checks the sender and links.",
+  "h1": "Account suspended phishing",
+  "lede": "\"We have limited your account. Verify your identity to restore access.\" Fear of being locked out is a reliable way to get a click.",
+  "sections": [
+    {
+      "h2": "What this phishing looks like",
+      "html": "<p>The email claims to be from a service you might use: a shop, a streaming service, a payment app, a social network, your email provider. It says the account has been suspended, restricted or flagged for unusual activity, and that you must verify it.</p><p>The button leads to a copy of the service's sign-in page. Whatever you type there goes to the sender: the password first, then often a card number \"to confirm your identity\", and sometimes the one-time code sent to your phone, which lets them sign in as you straight away.</p><p>A typical subject: <em>\"Action required: your account has been suspended due to unusual activity\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>A threat to close or delete the account within a short time.</li><li>A button to \"verify\", \"restore\" or \"unlock\" that goes to a domain that is not the service's.</li><li>The service's name in the display name, with an address on an unrelated domain.</li><li>A greeting with your email address or \"Dear user\" in place of your name.</li><li>A request to confirm a password, card number or identity document.</li><li>A web address with look-alike characters, extra words, or numbers where a name should be.</li><li>You do not have an account with the service at all.</li><li>Small errors in the logo, the layout or the wording.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not click the button and do not reply.</li><li>Open the service's app, or type its address into your browser yourself, and sign in there. If there is a real problem, it will be shown in your account.</li><li>If you typed your password into the linked page, change it right away on the real site, and on any other site where you used the same one.</li><li>Turn on two-step sign-in where the service offers it.</li><li>If you entered card details, contact your card issuer through its official channels.</li><li>Report the message as junk or phishing in your mail app.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles it",
+      "html": "<p>Account-suspended notices are named in Coincide's <strong>phishing</strong> verdict, together with fake sign-in and payment-failed notices. Phishing is always caught. By default the message is moved to that account's Junk mailbox.</p><p>The model is not left to judge by wording alone. Coincide checks facts in code and gives them to it: a well-known brand name in the display name while the address is on an unrelated domain, where the links lead and whether that differs from the sender's site, raw-number addresses and look-alike characters in links, and the SPF, DKIM and DMARC results.</p>"
+    },
+    {
+      "h2": "Telling real notices from fake ones",
+      "html": "<p>Services do send real account and security notices, and Coincide counts those from services you use as <strong>legitimate</strong>. The checks cut both ways: when SPF, DKIM and DMARC all pass and the links lead to the sender's own site, that is given to the model too.</p><p>No model is perfect. A real notice can be moved, and a good fake can stay. If you would rather review before anything moves, <a href=\"/features/watch-only\">Watch Only mode</a> flags unwanted mail orange and leaves it in place. Either way, sign in from the app or a typed address, never from the email.</p>"
+    }
+  ],
+  "related": [
+    "features/phishing-protection",
+    "spam/password-expiry-phishing",
+    "spam/bank-phishing",
+    "features/watch-only"
+  ]
+}

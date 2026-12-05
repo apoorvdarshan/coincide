@@ -1,0 +1,43 @@
+{
+  "title": "Fallback model: a second opinion on failure - Coincide",
+  "description": "Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.",
+  "h1": "A fallback model for when the first one fails",
+  "lede": "Models fail. A service has an outage, a plan runs out, a local server is not running. A fallback model is a second model Coincide asks when that happens.",
+  "sections": [
+    {
+      "h2": "When the fallback is asked",
+      "html": "<p>Coincide asks the fallback model in three cases:</p><ul><li>The first model fails.</li><li>The first model is over its limit.</li><li>The first model times out.</li></ul><p>In every other case the first model's verdict stands and the fallback is not involved. It is a backup, not a second vote on every message.</p>"
+    },
+    {
+      "h2": "Why it matters",
+      "html": "<p>Coincide never guesses. If the model fails, times out or gives an unreadable answer, the message stays in the Inbox and nothing is moved. That is the safe choice, because a wanted email is never sent to Junk on a failed answer. The cost is that unwanted mail gets through while the model is down.</p><p>A fallback closes most of that gap. Without one, an outage means unfiltered mail until the model is back. With one, the second model keeps sorting. If both fail, the message stays in the Inbox as before.</p>"
+    },
+    {
+      "h2": "Pairings that make sense",
+      "html": "<p>A good fallback fails for different reasons than the first model. Some examples:</p><ul><li><strong>Hosted first, local second.</strong> If your API key hits its limit or the network is down, <a href=\"/models/apple-intelligence\">Apple Intelligence</a> or a local model through <a href=\"/models/ollama\">Ollama</a> can take over without any network.</li><li><strong>Command-line tool first, something else second.</strong> Claude Code, Codex and OpenCode use their own sign-in and plan, and need the Coincide app running. A fallback covers the times the plan's limit is reached.</li><li><strong>Two hosted services.</strong> An outage at one provider rarely matches an outage at another.</li></ul><p>Coincide does not recommend specific model names. <a href=\"/guides/choose-a-model\">Choosing a model</a> covers the trade-offs.</p>"
+    },
+    {
+      "h2": "Think about where mail goes",
+      "html": "<p>The fallback receives the same things the first model does: sender, recipients, subject, a few delivery headers, the code-checked facts and, unless you switched it off under Rules, the first part of the message text.</p><p>So if you chose a local model to keep mail on the Mac, a hosted fallback would send some messages off it. With a hosted service, what happens to the mail there is governed by that service. If privacy is the reason for your setup, pick a fallback that is also local, or go without one.</p>"
+    },
+    {
+      "h2": "Apple Intelligence and Not Checked",
+      "html": "<p>Apple Intelligence declines some kinds of mail. Those messages stay in the Inbox and show as Not Checked. The <a href=\"/guides/not-checked\">Not Checked guide</a> explains what that status means and what you can do about it.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is every message checked by both models?",
+      "a": "No. The fallback is asked only when the first model fails, is over its limit or times out."
+    },
+    {
+      "q": "What happens if the fallback fails too?",
+      "a": "The message stays in the Inbox. Coincide moves nothing on a failed answer."
+    },
+    {
+      "q": "Do I need a fallback?",
+      "a": "No. It is optional. Without one, a message the model could not judge simply stays in the Inbox."
+    }
+  ],
+  "related": ["guides/choose-a-model", "guides/not-checked", "models/apple-intelligence", "models/ollama"]
+}

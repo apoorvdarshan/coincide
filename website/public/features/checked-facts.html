@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The facts Coincide checks before asking the model</title>
+<meta name="description" content="Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.">
+<link rel="canonical" href="https://coincide.dev/features/checked-facts">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="The facts Coincide checks before asking the model">
+<meta property="og:description" content="Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.">
+<meta property="og:url" content="https://coincide.dev/features/checked-facts">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does a failed SPF or DKIM check send a message to Junk automatically?", "acceptedAnswer": {"@type": "Answer", "text": "No. The checked facts are given to the model, which returns the verdict. Coincide's code then moves the message only if the verdict says it is unwanted."}}, {"@type": "Question", "name": "Do these checks still run if I switch off sending message text?", "acceptedAnswer": {"@type": "Answer", "text": "The code-checked facts are part of what the model receives. Switching off message text under Rules stops the first part of the message text from being sent."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"Facts checked in code, then given to the model","item":"https://coincide.dev/features/checked-facts"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>Facts checked in code, then given to the model</h1>
+
+<p class="lede">Language models are good at reading intent and poor at comparing domain names character by character. Coincide does the exact checks in code and hands the model the results.</p>
+<h2>Why check in code</h2><p>Some questions about an email have exact answers. Does the link go to the sender's site? Did DKIM pass? Is this a reply to something? Code answers these the same way every time.</p><p>So Coincide splits the work. Its code establishes the facts. The model you chose reads those facts alongside the message and decides what the message is. The model is never asked to work out by itself whether two domains match.</p><h2>Who sent it</h2><ul><li><strong>Brand name, unrelated domain.</strong> A well-known brand name in the sender's display name while the address is on an unrelated domain. This is the classic mark of impersonation.</li><li><strong>Free personal mail address.</strong> Whether the message was sent from a free personal mail address. Normal for a friend, odd for a bank.</li><li><strong>Reply-To on another domain.</strong> Whether a reply would go to a different domain than the one the message came from.</li><li><strong>SPF, DKIM and DMARC.</strong> These are the records a mail server uses to show a message really came from its domain. Coincide reports failures, and also reports when all three pass.</li></ul><h2>Where the links go</h2><p>Coincide looks at where links lead and whether that differs from the sender's site. It also notes two tricks used to disguise a destination:</p><ul><li>Raw-number addresses in place of a site name.</li><li>Look-alike characters, where a letter is swapped for one from another alphabet that looks the same.</li></ul><p>These matter most for <a href="/features/phishing-protection">phishing</a>, where the whole message exists to get one link opened.</p><h2>What kind of message it is</h2><ul><li><strong>Real reply or fake "Re:".</strong> Coincide tells apart a real reply inside an existing thread from a subject that starts with "Re:" but is not a reply to anything. Sales follow-ups and scams fake the prefix to look like a conversation. Real replies in a conversation count as legitimate.</li><li><strong>Unsubscribe header.</strong> Its presence means bulk mail. That is not a verdict by itself, since newsletters you signed up for are bulk mail too.</li></ul><h2>Facts are evidence, not verdicts</h2><p>No single fact moves a message. A small business may write from a free address. A real newsletter may link to another site. The facts are given to the model, and the model weighs them with everything else it receives: sender, recipients, subject, a few delivery headers and, unless you switched it off under Rules, the first part of the message text.</p><p>The verdict comes back with a one-sentence reason, which you can read on the <a href="/features/activity-log">Activity page</a>.</p><h2>See the checks on a real message</h2><p>The <a href="/features/test-an-email">Test page</a> takes a message's raw source or an .eml file and shows the verdict without moving anything. Use the raw source, because most of these facts live in headers you do not see when reading the message.</p>
+<h2>Questions</h2><details><summary>Does a failed SPF or DKIM check send a message to Junk automatically?</summary><p>No. The checked facts are given to the model, which returns the verdict. Coincide's code then moves the message only if the verdict says it is unwanted.</p></details><details><summary>Do these checks still run if I switch off sending message text?</summary><p>The code-checked facts are part of what the model receives. Switching off message text under Rules stops the first part of the message text from being sent.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a><a class="card link" href="/blog/how-coincide-decides"><span class="eyebrow">Blog</span><h3>How Coincide decides</h3><p>A walk through the pipeline: Mail hands over a message, sender lists, facts checked in code, the model's verdict, and the action.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

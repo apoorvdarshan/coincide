@@ -1,0 +1,34 @@
+{
+  "title": "Guest post and backlink request emails explained",
+  "description": "Guest post, link insertion and backlink requests: what the sender wants, how to recognize them, and how Coincide filters them.",
+  "h1": "Guest post and backlink requests",
+  "lede": "Strangers offering to write for your blog, or asking you to add a link to an old article, are rarely doing you a favor.",
+  "sections": [
+    {
+      "h2": "What these emails are",
+      "html": "<p>A guest post request asks to publish an article on your site. A backlink or link insertion request asks you to add a link to an article you already published. Both are sent in bulk to site owners.</p><p>What the sender wants is the link. A link from your site to theirs, or to a client's, is worth something to them in search results. The article is the wrapper. Many senders are paid per link placed, and the pages they promote are often gambling, loans or other sites that struggle to earn links honestly.</p><p>A typical opening: <em>\"I love your blog and would like to contribute a free, high-quality article your readers will enjoy.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>It praises your blog without naming a single post, or names one clearly picked by a script.</li><li>It offers \"free\" content and then mentions one or two links that must stay in the text.</li><li>It asks for your price for a sponsored post or a \"do-follow\" link.</li><li>It points out a broken link on your page and offers its own page as the replacement.</li><li>The suggested topics have little to do with what your site covers.</li><li>The sender writes from a free personal mail address and names no company.</li><li>It is followed by reminders asking if you saw the first message.</li></ul>"
+    },
+    {
+      "h2": "What to do with one",
+      "html": "<ul><li>You can ignore it. A reply, even a refusal, usually brings a price negotiation or more reminders.</li><li>Do not open attached articles from strangers.</li><li>Do not add a link to a page you have not read and would not recommend to a reader.</li><li>If you accept contributions, publish your terms on your own site and ask people to use that route.</li><li>Block senders who keep coming back.</li></ul><p>Selling links can also get a site penalized in search results, so weigh that before accepting money for one.</p>"
+    },
+    {
+      "h2": "How Coincide handles them",
+      "html": "<p>Coincide's <strong>cold pitch</strong> verdict names backlink and guest-post requests directly. With the default Move to Junk setting, they are moved to that account's Junk mailbox as they download.</p><p>Coincide checks some facts in code before asking the model, and gives them to it. For this kind of mail the useful ones are whether the sender used a free personal mail address, whether the Reply-To is on a different domain than the sender, and whether a subject starting with \"Re:\" is a real reply or a reminder dressed up as one.</p>"
+    },
+    {
+      "h2": "If you want these emails",
+      "html": "<p>Some site owners take paid posts and want the requests. In that case, switch cold pitches off under Rules. Spam, scams and phishing are always caught regardless.</p><p>A middle path is to keep cold pitches on and tune them with your own rules in plain sentences, for example saying that guest post offers about your own subject are welcome. You can also put a regular contributor's address in Never Spam.</p><p>Coincide is built to catch these requests but no model is perfect, so look in Junk now and then for anything that should not be there.</p>"
+    }
+  ],
+  "related": [
+    "spam/seo-pitches",
+    "spam/sponsorship-pitches",
+    "features/cold-pitch-blocker",
+    "features/custom-rules"
+  ]
+}

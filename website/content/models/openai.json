@@ -1,0 +1,44 @@
+{
+  "title": "Use an OpenAI API key with Coincide for Apple Mail",
+  "description": "Use your own OpenAI API key as the model behind Coincide. How to connect it, where mail goes, and what it costs.",
+  "h1": "Use OpenAI with Coincide",
+  "lede": "Bring your own OpenAI API key and Coincide asks an OpenAI model about each new message in your Inbox.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>OpenAI is one of the hosted services Coincide supports directly. You supply an API key from your own OpenAI account, and Coincide sends each new Inbox message to the model you chose. The model returns one of five verdicts with a one-sentence reason. Coincide's own code then tells Mail what to do. The model has no tools and cannot act on your mail.</p><p>An API key is separate from a chat subscription. If you want to use a subscription plan instead of a key, see <a href=\"/models/codex\">Codex</a>.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Create an API key in your OpenAI account.</li><li>In Coincide, open the Model page and choose OpenAI.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><p>That request goes from your Mac straight to OpenAI. Coincide has no server in between. What OpenAI does with the content is governed by OpenAI, so read its API terms and data settings before you connect a mailbox you care about.</p><p>Your key is stored on the Mac in a file only your user account can read. It is not sent anywhere except to the service it belongs to.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Coincide is free. OpenAI bills your account for what you use, so the cost follows how much mail you get, the model you pick, and how much message text you allow Coincide to send. Check OpenAI's current pricing and limits, since Coincide does not track them.</p><p>Coincide has not measured OpenAI's speed, so there is no figure to quote. If a request fails, times out, or your account is over its limit, the message stays in the Inbox, or goes to your <a href=\"/features/fallback-model\">fallback model</a> if you set one.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>An OpenAI key is a reasonable choice if you already have an OpenAI account for other work and are comfortable with a hosted service reading the start of your mail. It does not depend on your Mac's hardware, so it works the same on an Intel Mac.</p><p>If you would rather keep mail on the Mac, look at <a href=\"/models/apple-intelligence\">Apple Intelligence</a> or a local server.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does my ChatGPT subscription cover this?",
+      "a": "Coincide's OpenAI option uses an API key from your OpenAI account. Check with OpenAI how API use is billed. To use a subscription sign-in instead, Coincide can run the Codex command-line tool."
+    },
+    {
+      "q": "Where is my OpenAI key stored?",
+      "a": "On your Mac, in a file only your user account can read. It is not in the Keychain."
+    }
+  ],
+  "related": [
+    "models/codex",
+    "models/openai-compatible",
+    "features/fallback-model",
+    "guides/choose-a-model"
+  ]
+}

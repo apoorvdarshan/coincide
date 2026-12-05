@@ -1,0 +1,44 @@
+{
+  "title": "Delivery phishing emails: fake parcel notices",
+  "description": "Fake delivery notices ask for a small fee or your details to release a parcel. See the signs and how Coincide checks the links.",
+  "h1": "Delivery phishing emails",
+  "lede": "A parcel is waiting, but there is a small problem with the address or an unpaid fee. Almost everyone is expecting a parcel, so the trick works.",
+  "sections": [
+    {
+      "h2": "What delivery phishing is",
+      "html": "<p>A delivery phishing email pretends to come from a courier or postal service. It says a parcel could not be delivered and gives a link to reschedule, confirm your address or pay a small charge.</p><p>The fee is tiny on purpose. The sender does not want the fee. The page behind the link collects your card number, security code, name and address, and sometimes a one-time code from your bank. Other versions use the link or an attached \"shipping label\" to install malware.</p><p>A typical subject: <em>\"Your package is on hold: confirm your address and pay the $1.99 redelivery fee\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>A small unpaid fee, customs charge or redelivery cost.</li><li>A link to a domain that is not the courier's own.</li><li>Urgency: the parcel will be returned in 24 or 48 hours.</li><li>A tracking number that does not match anything you ordered, or none at all.</li><li>It does not say what the parcel is or who sent it.</li><li>The courier's name is in the display name, but the address is on an unrelated domain.</li><li>The greeting is \"Dear customer\".</li><li>The link text shows one address and the link goes to another.</li><li>An attachment you are told to print or open.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not click the link and do not open the attachment.</li><li>Do not reply.</li><li>If you are expecting something, go to the shop where you ordered, or type the courier's address yourself, and enter the tracking number from your original order confirmation.</li><li>Do not pay a fee through a link in an email.</li><li>If you entered card details, contact your card issuer through its official channels.</li><li>Report the message as junk or phishing in your mail app. Many couriers also have a page for reporting fakes, which you can find on their real site.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles delivery phishing",
+      "html": "<p>Delivery-failed notices are named in Coincide's <strong>phishing</strong> verdict: mail that pretends to be a real company to steal card details or get a link or attachment opened. Phishing is always caught, and by default the message is moved to Junk.</p><p>This is a case where the facts Coincide checks in code do much of the work. Before the model is asked, Coincide looks at:</p><ul><li>Whether a well-known brand name is in the sender's display name while the address is on an unrelated domain.</li><li>Where the links lead, and whether that differs from the sender's site.</li><li>Whether links use raw-number addresses or look-alike characters.</li><li>Whether SPF, DKIM and DMARC failed, or all three passed.</li></ul><p>These are given to the model with the message. The model returns a verdict, and Coincide's code does the moving. Read more in <a href=\"/features/phishing-protection\">phishing protection</a>.</p>"
+    },
+    {
+      "h2": "Real delivery notices",
+      "html": "<p>Real shipping updates from shops and couriers you use are <strong>legitimate</strong> mail. If one lands in Junk, move it back and add the sender to Never Spam.</p><p>Coincide is built to catch fake delivery notices, but no model is perfect. When you are waiting on a parcel, check Junk, and track it from the shop's site instead of from an email.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is the fee so small?",
+      "a": "A small amount lowers your guard. The aim is the card details you type in, not the fee itself."
+    },
+    {
+      "q": "Does Coincide look at the links?",
+      "a": "Coincide checks where the links in a message lead and whether that differs from the sender's site, and gives that fact to the model."
+    }
+  ],
+  "related": [
+    "features/phishing-protection",
+    "features/checked-facts",
+    "spam/account-suspended-phishing",
+    "spam/bank-phishing"
+  ]
+}

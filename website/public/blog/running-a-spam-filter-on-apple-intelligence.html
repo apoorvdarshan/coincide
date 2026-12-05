@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running a spam filter on Apple Intelligence</title>
+<meta name="description" content="What the on-device model is like as a spam filter: free and private, with a character limit, some declined mail, and a need for a fallback.">
+<link rel="canonical" href="https://coincide.dev/blog/running-a-spam-filter-on-apple-intelligence">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Running a spam filter on Apple Intelligence">
+<meta property="og:description" content="What the on-device model is like as a spam filter: free and private, with a character limit, some declined mail, and a need for a fallback.">
+<meta property="og:url" content="https://coincide.dev/blog/running-a-spam-filter-on-apple-intelligence">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Running a spam filter on Apple Intelligence", "datePublished": "2026-12-05", "author": {"@type": "Person", "name": "Apoorv Darshan", "url": "https://apoorvdarshan.com"}, "mainEntityOfPage": "https://coincide.dev/blog/running-a-spam-filter-on-apple-intelligence"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://coincide.dev/blog"},{"@type":"ListItem","position":3,"name":"Running a spam filter on Apple Intelligence","item":"https://coincide.dev/blog/running-a-spam-filter-on-apple-intelligence"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/blog">Blog</a></nav>
+<h1>Running a spam filter on Apple Intelligence</h1>
+<p class="updated">December 5, 2026 · Apoorv Darshan</p>
+<p class="lede">One of the models Coincide can use is Apple Intelligence, the one that runs on the Mac. Here is what I found using it to sort mail, including the parts that are awkward.</p>
+<h2>Why I wanted an on-device option</h2><p>A spam filter reads every new message in your Inbox. If the model is on someone else's server, every one of those messages goes there. For plenty of people that is fine, and Coincide supports hosted services with your own API key. But I wanted at least one choice where the answer to "where does my mail go" is "nowhere".</p><p>Apple Intelligence gives that. It runs on the Mac. It is free. There is no key to enter. Nothing leaves the Mac. It needs Apple silicon and Apple Intelligence turned on in System Settings.</p><h2>The limit: about 3,000 characters</h2><p>The first thing to know is that Apple Intelligence reads about the first 3,000 characters of a message. A long newsletter or a long thread is judged on its beginning.</p><p>This is less of a problem than it sounds, because the model is not given the text alone. Coincide checks a set of facts in code first and passes them along: whether the display name uses a brand while the address is on an unrelated domain, whether Reply-To points somewhere else, the SPF, DKIM and DMARC results, where the links lead, whether a "Re:" subject is a real reply, and whether there is an unsubscribe header. Those facts are worked out by code, not by the model, so they do not depend on how much text the model reads.</p><h2>It declines some mail</h2><p>The second thing is that the on-device model declines some kinds of mail. It gives no verdict on them.</p><p>I had to decide what Coincide does then, and the answer is the same as for any failure: the message stays in the Inbox. It shows as Not Checked. Nothing is moved on a failed answer. I would rather leave a piece of junk where you can see it than move a real email on a guess.</p><p>It does mean that with Apple Intelligence alone, some mail goes unjudged.</p><h2>Speed</h2><p>I measured Apple Intelligence at about 1 to 5 seconds a message on an M4 Mac. That is the only machine I have numbers for, so I will not guess at others.</p><p>For a spam filter this is fine. The work happens as mail downloads, and a message that takes a few seconds to judge is still judged soon after it arrives.</p><h2>A small test</h2><p>I made up a test set of 20 emails, 11 unwanted and 9 wanted, and Apple Intelligence sorted all of them correctly.</p><p>I want to be careful with that. It is a small test, with made-up messages. It is not an accuracy rate, and I am not going to turn it into a percentage. It told me the on-device model can do this job on that set. It does not tell you how it will do on your mail. The honest way to find out is to run it in Watch Only for a while, where unwanted mail is flagged orange and nothing is moved, and read the reasons in Activity.</p><h2>Use a fallback</h2><p>The setup I would suggest for Apple Intelligence is to pair it with a fallback model. A fallback is a second model that is asked when the first fails, is over its limit, or times out. The on-device model handles what it can, and the mail it will not judge gets a second look.</p><p>If you want everything to stay on the Mac, make the fallback a local model through Ollama or LM Studio. If you choose a hosted service as the fallback, know that the messages that fall through are sent to that service.</p><p>No model is perfect, this one included. Look in Junk now and then. The details of the setup are on <a href="/models/apple-intelligence">the Apple Intelligence page</a> and in <a href="/features/fallback-model">the fallback model page</a>.</p>
+
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/apple-intelligence"><span class="eyebrow">Models</span><h3>Use Apple Intelligence with Coincide</h3><p>Use Apple Intelligence as the model behind Coincide. Free, no key, and no mail leaves your Mac.</p></a><a class="card link" href="/features/fallback-model"><span class="eyebrow">Features</span><h3>A fallback model for when the first one fails</h3><p>Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.</p></a><a class="card link" href="/guides/not-checked"><span class="eyebrow">Guides</span><h3>What &quot;Not Checked&quot; means</h3><p>Not Checked marks mail the model gave no verdict on. The message stays in your Inbox. Here is why it happens and how to reduce it.</p></a><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

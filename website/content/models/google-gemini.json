@@ -1,0 +1,44 @@
+{
+  "title": "Use a Google Gemini API key with Coincide",
+  "description": "Connect your own Google Gemini API key to Coincide and let a Gemini model sort unwanted mail in Apple Mail.",
+  "h1": "Use Google Gemini with Coincide",
+  "lede": "Paste a Gemini API key and Coincide uses one of Google's Gemini models to decide what each new message is.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>Gemini is Google's family of models. Coincide supports the Gemini API as one of its own-key options. You provide a key from your Google account, choose a model, and Coincide asks it about each new Inbox message.</p><p>Before asking, Coincide checks several facts in code and gives them to the model: whether a known brand name sits on an unrelated domain, whether SPF, DKIM and DMARC passed, where links really lead, and more. The model does not have to work those out from raw headers. See <a href=\"/features/checked-facts\">the checked facts</a>.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Create a Gemini API key in your Google account.</li><li>In Coincide, open the Model page and choose Google Gemini.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>The request goes from your Mac to Google's Gemini service. Coincide has no server of its own in the path, no account and no analytics.</p><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><p>What Google does with that content is governed by Google's terms for the Gemini API. Check the terms that apply to your key before you connect a mailbox.</p><p>Using Gemini does not require a Gmail account, and a Gmail account does not require Gemini. The model you choose and the mail accounts you filter are independent. Coincide works on every account in Apple Mail whichever model you pick.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Coincide is free. Whether and how much Google charges depends on your key, the model and your usage. Check Google's current pricing and limits. Coincide does not track them and makes no claim about them.</p><p>Hosted services limit how many requests you can make. If your key is over its limit when a message arrives, that request fails and the message stays in the Inbox. A <a href=\"/features/fallback-model\">fallback model</a> is asked when the first is over its limit, fails or times out. Coincide has not measured Gemini's speed.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Gemini fits if you already have a Google API key for other projects and want a hosted model that does not depend on your Mac's hardware. If you are deciding between hosted services, the differences that matter are each provider's price, limits and data terms, and those are for you to compare. <a href=\"/guides/choose-a-model\">Which model to pick</a> covers the trade-offs between hosted, local and on-device options.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need Gmail to use Gemini with Coincide?",
+      "a": "No. The model and your mail accounts are separate. A Gemini key can sort mail from any account in Apple Mail."
+    },
+    {
+      "q": "Which Gemini model should I pick?",
+      "a": "Coincide does not recommend specific model names. Click Connect to see what your key offers, pick one, and try it on the Test page."
+    }
+  ],
+  "related": [
+    "features/checked-facts",
+    "accounts/gmail",
+    "features/test-an-email",
+    "guides/choose-a-model"
+  ]
+}

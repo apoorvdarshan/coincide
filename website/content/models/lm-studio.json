@@ -1,0 +1,48 @@
+{
+  "title": "Use LM Studio to filter Apple Mail spam - Coincide",
+  "description": "Connect Coincide to a model running in LM Studio. No key needed, and mail stays on your Mac.",
+  "h1": "Use LM Studio with Coincide",
+  "lede": "LM Studio is a desktop app for running models locally. Start its local server and Coincide can use whatever model you have loaded.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>LM Studio can serve the model you have loaded through an OpenAI-compatible server on your Mac. Coincide treats that server as its model: each new Inbox message goes to it, and a verdict with a one-sentence reason comes back.</p><p>If you like choosing and comparing models in a window instead of a terminal, LM Studio is the local option that fits.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>In LM Studio, load a model and start its local server.</li><li>In Coincide, open the Model page and choose LM Studio.</li><li>Keep the default address, <code>http://localhost:1234/v1</code>, unless you changed it in LM Studio.</li><li>Enter the model name as LM Studio shows it.</li></ol><p>No key is needed. Coincide does not recommend specific models. Try one, then check its decisions.</p>"
+    },
+    {
+      "h2": "Keep the server running",
+      "html": "<p>Mail hands a message to Coincide when it downloads it, and Coincide asks the model right then. If LM Studio is closed or its server is stopped, the request fails. Coincide is built for that case: on a failed answer nothing is moved and the message stays in the Inbox.</p><p>If you do not want gaps when LM Studio is closed, set a <a href=\"/features/fallback-model\">fallback model</a>. It is asked when the first model fails, is over its limit, or times out. Apple Intelligence is a fallback that also keeps mail on the Mac.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>It stays on your Mac, or on your local network if you point Coincide at LM Studio on another machine. Plain <code>http</code> is accepted only for this Mac and <code>.local</code> names. Anything else must be <code>https</code>.</p><p>The model receives the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text up to the length you set. Attachments are never sent.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Free of provider charges. You pay in memory and processing on your own Mac while the model is loaded.</p><p>How fast it answers depends on the model and your hardware. Coincide has not measured LM Studio, so there is no number to quote. Use the <a href=\"/features/test-an-email\">Test page</a> with a few real messages to see how long your setup takes and whether the verdicts make sense.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Choose LM Studio if you already use it, want to compare several local models on your own mail, or want mail kept off hosted services. If you would prefer not to keep another app running, Apple Intelligence needs no server at all.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which model should I load in LM Studio?",
+      "a": "Coincide does not recommend specific model names. Pick one your Mac runs well, test it on the Test page, and watch Activity for a few days."
+    },
+    {
+      "q": "Does any mail leave my Mac with LM Studio?",
+      "a": "No, as long as the server is on your Mac. If it is on another machine, mail goes to that machine on your local network."
+    }
+  ],
+  "related": [
+    "models/ollama",
+    "models/apple-intelligence",
+    "features/fallback-model",
+    "features/test-an-email"
+  ]
+}

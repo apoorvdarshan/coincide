@@ -1,0 +1,39 @@
+{
+  "title": "Turn on Coincide in Apple Mail - Coincide",
+  "description": "Enable the Coincide extension in Mail's settings and confirm the app shows Linked to Mail.",
+  "h1": "Turn on Coincide in Mail",
+  "lede": "Coincide works through a Mail extension. Until you select it in Mail's settings, no message is checked. This takes about a minute.",
+  "sections": [
+    {
+      "h2": "Enable the extension",
+      "html": "<ol><li>Make sure Coincide is in your Applications folder. If it is not, <a href=\"/guides/install\">install it first</a>.</li><li>Open Mail.</li><li>Choose Mail &gt; Settings &gt; Extensions.</li><li>Select Coincide in the list.</li></ol><p>That is the whole setup on the Mail side. You do not add accounts or passwords in Coincide. It works with every account set up in Apple Mail, because Mail itself does the moving. That covers iCloud, Gmail, Exchange and other IMAP accounts alike.</p>"
+    },
+    {
+      "h2": "Check the linked status",
+      "html": "<ol><li>Open the Coincide app.</li><li>Go to the Overview page.</li><li>Look for \"Linked to Mail\".</li></ol><p>The Overview page shows this status once the extension is on. The app asks macOS whether the extension is enabled, so the status reflects what Mail is set to, not a guess.</p><p>The same page has the on/off switch for Coincide, counts for the last 7 days, and your recent decisions.</p>"
+    },
+    {
+      "h2": "What happens once it is on",
+      "html": "<p>Mail calls the extension as each new Inbox message downloads. The model you chose decides whether the message is legitimate, a cold pitch, spam, a scam, or phishing, and gives a one-sentence reason. For unwanted mail, Coincide tells Mail to move it to that account's Junk mailbox.</p><p>Two things to know:</p><ul><li>Mail must be running on the Mac. The extension only runs inside Mail.</li><li>Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered. This is a limit of Mail, not something specific to Coincide.</li></ul>"
+    },
+    {
+      "h2": "Next steps",
+      "html": "<ol><li>Open the Model page and choose a model. See <a href=\"/guides/choose-a-model\">how to choose a model</a>.</li><li>Decide whether to start in Watch Only. On the Rules page you can pick Move to Junk, which is the default, or Watch Only, which flags unwanted mail orange and moves nothing.</li><li>Open the Test page, paste a message's raw source or open an .eml file, and see what verdict it gets. Nothing is moved from the Test page.</li></ol><p>If you want a slower start, follow <a href=\"/guides/first-week\">the first week guide</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Coincide is not in the Extensions list. What now?",
+      "a": "Check that the app is in Applications and that your Mac runs macOS 26 or later. The troubleshooting guide for not linked to Mail covers the rest."
+    },
+    {
+      "q": "Do I have to turn it on for each account?",
+      "a": "No. The extension is turned on once in Mail, and it works with every account set up in Apple Mail."
+    },
+    {
+      "q": "Can I pause Coincide without removing it?",
+      "a": "Yes. The Overview page has an on/off switch. You can also deselect Coincide under Mail > Settings > Extensions."
+    }
+  ],
+  "related": ["guides/install", "guides/not-linked-to-mail", "guides/choose-a-model", "guides/first-week"]
+}

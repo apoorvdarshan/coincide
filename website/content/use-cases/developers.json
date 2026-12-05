@@ -1,0 +1,43 @@
+{
+  "title": "A spam filter for developers using Apple Mail - Coincide",
+  "description": "Coincide for developers: use Claude Code, Codex, OpenCode, Ollama or your own API key as the model, install with Homebrew or npm, read the source.",
+  "h1": "Coincide for developers",
+  "lede": "If you already have a model on your machine or a coding tool you are signed in to, Coincide can use it to sort your mail. The source is public if you want to see how.",
+  "sections": [
+    {
+      "h2": "The mail developers get",
+      "html": "<p>A public commit address, a package page or a personal site brings a particular mix: app development and outsourcing offers, backlink and guest-post requests for your blog, mass recruiter mail, and phishing dressed as account notices from the services you deploy on.</p><p>It also brings mail you want from strangers. Coincide counts users of your own product writing with a bug or a question as legitimate. Account and security notices from services you use are legitimate too.</p>"
+    },
+    {
+      "h2": "Use the tools you already have",
+      "html": "<p>Coincide does not ship a model. You pick one:</p><ul><li><strong>Command-line tools.</strong> <a href=\"/models/claude-code\">Claude Code</a>, Codex and OpenCode, if installed and signed in. There is no key to enter. They use their own sign-in and plan. Expect several seconds a message, and the Coincide app must be running.</li><li><strong>Local servers.</strong> <a href=\"/models/ollama\">Ollama</a> at <code>http://localhost:11434/v1</code> and LM Studio at <code>http://localhost:1234/v1</code>, through their OpenAI-compatible servers. No key needed.</li><li><strong>Your own API key.</strong> OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any <a href=\"/models/openai-compatible\">OpenAI-compatible server address</a>. A Connect button loads the service's model list, or you type the model name.</li><li><strong>Apple Intelligence.</strong> On the Mac, free, no key.</li></ul><p>You can set a second one as a <a href=\"/features/fallback-model\">fallback</a> for when the first fails, is over its limit or times out.</p>"
+    },
+    {
+      "h2": "How the command-line tools are contained",
+      "html": "<p>Handing email to a coding agent deserves a second look, so here is what Coincide does. The app runs the tool on behalf of the Mail extension through a token-guarded connection on 127.0.0.1. Claude Code runs with no tools. Codex runs in a read-only sandbox. OpenCode runs without permission to approve anything. All of them run in an empty folder.</p><p>Email text is treated as untrusted data, and the model only returns a verdict. Coincide's code does the moving. The <a href=\"/security\">security page</a> has the full picture.</p>"
+    },
+    {
+      "h2": "Install from the terminal",
+      "html": "<pre><code>brew install --cask apoorvdarshan/tap/coincide</code></pre><p>or</p><pre><code>npm install -g coincide-mail</code></pre><p>The npm package downloads the same signed app, checks its checksum and copies it to Applications. It adds the commands <code>coincide-mail</code>, <code>coincide-mail update</code> and <code>coincide-mail uninstall</code>. After installing, turn the extension on in Mail. See <a href=\"/guides/turn-on-in-mail\">turning it on in Mail</a>.</p>"
+    },
+    {
+      "h2": "Read it, build it",
+      "html": "<p>The source is at <a href=\"https://github.com/apoorvdarshan/coincide\">github.com/apoorvdarshan/coincide</a>. Building needs Xcode 26 or later and no provisioning profile. The README has the steps.</p><p>Two design points you may care about. The app is not sandboxed, so it can ask macOS whether the extension is on and run command-line tools. The Mail extension, the only part that reads mail, is sandboxed. Plain http is accepted only for this Mac and .local names. Every other server address must be https.</p>"
+    },
+    {
+      "h2": "Debugging a verdict",
+      "html": "<p>The Test page takes a message's raw source or an .eml file and shows the verdict without moving anything. The Activity page keeps the most recent 500 decisions, each with a one-sentence reason.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an API key to use Claude Code, Codex or OpenCode with Coincide?",
+      "a": "No. If the tool is installed and signed in, Coincide uses it with its own sign-in and plan. The Coincide app needs to be running."
+    },
+    {
+      "q": "Which model name should I use?",
+      "a": "Coincide does not recommend specific model names. You type or pick the model, and the Connect button loads the service's list."
+    }
+  ],
+  "related": ["models/claude-code", "models/ollama", "guides/build-from-source", "security"]
+}

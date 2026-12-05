@@ -1,0 +1,44 @@
+{
+  "title": "Use an Anthropic API key with Coincide for Apple Mail",
+  "description": "Connect your own Anthropic API key so a Claude model sorts spam, scams and phishing in Apple Mail.",
+  "h1": "Use Anthropic with Coincide",
+  "lede": "With an Anthropic API key, Coincide asks a Claude model to judge each new message that reaches your Inbox.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>Anthropic makes the Claude models. Coincide supports Anthropic's API directly: you paste a key from your Anthropic account and choose a Claude model. For every new Inbox message, the model returns a verdict (legitimate, cold pitch, spam, scam or phishing) and a one-sentence reason that you can read later in Activity.</p><p>There are two ways to use Claude with Coincide. This page covers the API key. The other is <a href=\"/models/claude-code\">Claude Code</a>, which uses that tool's own sign-in and plan instead of a key.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Create an API key in your Anthropic account.</li><li>In Coincide, open the Model page and choose Anthropic.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p>"
+    },
+    {
+      "h2": "Key or Claude Code?",
+      "html": "<table><thead><tr><th></th><th>Anthropic API key</th><th>Claude Code</th></tr></thead><tbody><tr><td>What you enter</td><td>A key, then a model</td><td>Nothing. The tool must be installed and signed in</td></tr><tr><td>What you pay</td><td>Anthropic, for API use</td><td>The tool's own plan</td></tr><tr><td>Extra requirement</td><td>None beyond the key</td><td>The Coincide app must be running</td></tr><tr><td>Speed</td><td>Not measured</td><td>Several seconds a message</td></tr></tbody></table><p>Either way, the message content goes to Anthropic, and what happens to it there is governed by Anthropic. The model receives the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code, and the first part of the text up to the length you set. Attachments are never sent.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Coincide costs nothing. Anthropic charges your account for API use. How much depends on the volume of your mail, the model you choose, and the amount of message text you send. Check Anthropic's pricing and limits yourself, as they change and Coincide does not quote them.</p><p>Coincide has no measured speed for the Anthropic API. If a request fails, times out or returns something unreadable, the message stays in the Inbox and nothing is moved.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Use an Anthropic key if you already build with the Anthropic API, or if you want a hosted Claude model without the extra seconds a command-line tool adds. Use Claude Code instead if you already pay for a plan that includes it and would rather not manage a key.</p><p>Whichever you choose, run in <a href=\"/features/watch-only\">Watch Only</a> mode first if you want to see verdicts before anything moves.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is Coincide made by Anthropic?",
+      "a": "No. Coincide is an independent open-source app and is not affiliated with Anthropic or any other model provider."
+    },
+    {
+      "q": "Can the model act on my mail?",
+      "a": "No. The model only returns a verdict. It has no tools. Coincide's code tells Mail to move the message, and email text is treated as untrusted data."
+    }
+  ],
+  "related": [
+    "models/claude-code",
+    "features/watch-only",
+    "security",
+    "guides/choose-a-model"
+  ]
+}

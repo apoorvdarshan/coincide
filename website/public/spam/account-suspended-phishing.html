@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account suspended phishing emails: how to spot them</title>
+<meta name="description" content="&quot;Your account has been suspended&quot; emails push you to a fake sign-in page. Learn the signs and how Coincide checks the sender and links.">
+<link rel="canonical" href="https://coincide.dev/spam/account-suspended-phishing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Account suspended phishing emails: how to spot them">
+<meta property="og:description" content="&quot;Your account has been suspended&quot; emails push you to a fake sign-in page. Learn the signs and how Coincide checks the sender and links.">
+<meta property="og:url" content="https://coincide.dev/spam/account-suspended-phishing">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Account suspended phishing","item":"https://coincide.dev/spam/account-suspended-phishing"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Account suspended phishing</h1>
+
+<p class="lede">&quot;We have limited your account. Verify your identity to restore access.&quot; Fear of being locked out is a reliable way to get a click.</p>
+<h2>What this phishing looks like</h2><p>The email claims to be from a service you might use: a shop, a streaming service, a payment app, a social network, your email provider. It says the account has been suspended, restricted or flagged for unusual activity, and that you must verify it.</p><p>The button leads to a copy of the service's sign-in page. Whatever you type there goes to the sender: the password first, then often a card number "to confirm your identity", and sometimes the one-time code sent to your phone, which lets them sign in as you straight away.</p><p>A typical subject: <em>"Action required: your account has been suspended due to unusual activity"</em></p><h2>Signs to look for</h2><ul><li>A threat to close or delete the account within a short time.</li><li>A button to "verify", "restore" or "unlock" that goes to a domain that is not the service's.</li><li>The service's name in the display name, with an address on an unrelated domain.</li><li>A greeting with your email address or "Dear user" in place of your name.</li><li>A request to confirm a password, card number or identity document.</li><li>A web address with look-alike characters, extra words, or numbers where a name should be.</li><li>You do not have an account with the service at all.</li><li>Small errors in the logo, the layout or the wording.</li></ul><h2>What to do if you get one</h2><ul><li>Do not click the button and do not reply.</li><li>Open the service's app, or type its address into your browser yourself, and sign in there. If there is a real problem, it will be shown in your account.</li><li>If you typed your password into the linked page, change it right away on the real site, and on any other site where you used the same one.</li><li>Turn on two-step sign-in where the service offers it.</li><li>If you entered card details, contact your card issuer through its official channels.</li><li>Report the message as junk or phishing in your mail app.</li></ul><h2>How Coincide handles it</h2><p>Account-suspended notices are named in Coincide's <strong>phishing</strong> verdict, together with fake sign-in and payment-failed notices. Phishing is always caught. By default the message is moved to that account's Junk mailbox.</p><p>The model is not left to judge by wording alone. Coincide checks facts in code and gives them to it: a well-known brand name in the display name while the address is on an unrelated domain, where the links lead and whether that differs from the sender's site, raw-number addresses and look-alike characters in links, and the SPF, DKIM and DMARC results.</p><h2>Telling real notices from fake ones</h2><p>Services do send real account and security notices, and Coincide counts those from services you use as <strong>legitimate</strong>. The checks cut both ways: when SPF, DKIM and DMARC all pass and the links lead to the sender's own site, that is given to the model too.</p><p>No model is perfect. A real notice can be moved, and a good fake can stay. If you would rather review before anything moves, <a href="/features/watch-only">Watch Only mode</a> flags unwanted mail orange and leaves it in place. Either way, sign in from the app or a typed address, never from the email.</p>
+
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/spam/password-expiry-phishing"><span class="eyebrow">Spam types</span><h3>Password expiry phishing</h3><p>&quot;Your password expires today&quot; emails pose as IT or your mail provider. See the signs, what to do, and how Coincide handles them.</p></a><a class="card link" href="/spam/bank-phishing"><span class="eyebrow">Spam types</span><h3>Bank phishing emails</h3><p>Fake bank alerts ask you to verify a payment or unlock your account. See the signs, what to do, and how Coincide handles them.</p></a><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

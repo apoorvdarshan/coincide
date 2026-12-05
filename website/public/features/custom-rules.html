@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write your own spam rules in plain sentences - Coincide</title>
+<meta name="description" content="Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.">
+<link rel="canonical" href="https://coincide.dev/features/custom-rules">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Write your own spam rules in plain sentences - Coincide">
+<meta property="og:description" content="Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.">
+<meta property="og:url" content="https://coincide.dev/features/custom-rules">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can a rule let phishing through?", "acceptedAnswer": {"@type": "Answer", "text": "Spam, scams and phishing are always caught and cannot be switched off. Rules are for describing what you want kept or caught in your own mail."}}, {"@type": "Question", "name": "Do rules use regular expressions or keywords?", "acceptedAnswer": {"@type": "Answer", "text": "No. You write plain sentences and the model you chose reads them when it judges each message."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"Your own rules, in plain sentences","item":"https://coincide.dev/features/custom-rules"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>Your own rules, in plain sentences</h1>
+
+<p class="lede">Coincide's verdicts fit most mailboxes, but only you know what is wanted in yours. On the Rules page you can say so in ordinary sentences.</p>
+<h2>Rules without syntax</h2><p>Traditional mail rules are built from conditions: if the subject contains this, if the sender ends with that. They match exact words and miss everything worded differently.</p><p>Coincide's rules are sentences, because a language model reads them. You describe what you mean and the model applies it when it judges each message. A rule can describe a kind of mail, which no keyword condition can do.</p><h2>Examples</h2><p>These are illustrations of the idea. Write yours to fit your own mail.</p><ul><li><em>I run a podcast. Guest pitches are welcome, sponsorship offers are not.</em></li><li><em>I am hiring a designer this month. Keep mail from designers sending portfolios.</em></li><li><em>Mail about my open-source project is always wanted, even from strangers.</em></li><li><em>I never buy mailing lists. Treat any offer of leads or contact lists as unwanted.</em></li></ul><p>Rules work in both directions. They can keep mail the model would otherwise catch, or catch mail it would otherwise keep.</p><h2>Rules or sender lists?</h2><p>The Rules page has two ways to steer Coincide, and they suit different problems.</p><table><thead><tr><th>Use</th><th>When</th></tr></thead><tbody><tr><td>Your own rules</td><td>You care about a kind of mail, whoever sends it.</td></tr><tr><td><a href="/features/sender-lists">Never Spam and Always Spam</a></td><td>You care about a specific address or domain, whatever it sends.</td></tr></tbody></table><p>If one company keeps writing, list it. If a whole category keeps arriving from new senders each time, write a rule.</p><h2>Coincide does not learn on its own</h2><p>Moving a message out of Junk by hand does not teach Coincide anything. It does not learn from your corrections automatically. Rules and sender lists are how you steer it, which means you can always see exactly what it has been told.</p><p>When you spot a wrong decision on the <a href="/features/activity-log">Activity page</a>, read the one-sentence reason. It often shows what the model misunderstood, and that tells you what your rule should say.</p><h2>Try a rule before trusting it</h2><p>Two tools let you check a rule safely:</p><ul><li>The <a href="/features/test-an-email">Test page</a> gives a verdict on a message you paste or an .eml file you open. Nothing is moved.</li><li><a href="/features/watch-only">Watch Only mode</a> flags unwanted mail orange and moves nothing while you see how the rule behaves on new mail.</li></ul><p>A rule is guidance to a model, and no model is perfect. Keep looking in Junk now and then. The guide to <a href="/guides/write-rules">writing good rules</a> goes further.</p>
+<h2>Questions</h2><details><summary>Can a rule let phishing through?</summary><p>Spam, scams and phishing are always caught and cannot be switched off. Rules are for describing what you want kept or caught in your own mail.</p></details><details><summary>Do rules use regular expressions or keywords?</summary><p>No. You write plain sentences and the model you chose reads them when it judges each message.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/write-rules"><span class="eyebrow">Guides</span><h3>Write good rules</h3><p>Write plain-sentence rules that tell Coincide how to treat your mail, and know when a sender list is the better fix.</p></a><a class="card link" href="/features/sender-lists"><span class="eyebrow">Features</span><h3>Never Spam and Always Spam</h3><p>Coincide's Never Spam and Always Spam lists take addresses or whole domains. An address wins over its domain. Add senders from the Activity page.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a><a class="card link" href="/features/cold-pitch-blocker"><span class="eyebrow">Features</span><h3>Block cold pitches, or let them through</h3><p>Coincide moves unsolicited sales and outreach email to Junk: lead generation, SEO, guest posts, mass recruiter mail. One switch turns it off.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

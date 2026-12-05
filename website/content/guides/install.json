@@ -1,0 +1,43 @@
+{
+  "title": "How to install Coincide on your Mac - Coincide",
+  "description": "Three ways to install Coincide: download the app, use Homebrew, or use npm. Then turn it on in Apple Mail.",
+  "h1": "Install Coincide",
+  "lede": "There are three ways to get Coincide onto your Mac. All three give you the same signed app. Pick the one that fits how you already manage software.",
+  "sections": [
+    {
+      "h2": "Before you start",
+      "html": "<p>Coincide is a Mac app that contains a Mail extension. Check these first:</p><ul><li>Your Mac runs macOS 26 or later.</li><li>You use Apple Mail on that Mac, with at least one account set up.</li></ul><p>The app is universal, so it runs on Apple silicon and Intel Macs. It is signed with a Developer ID and notarized by Apple. Coincide is free, and you do not create an account to use it.</p>"
+    },
+    {
+      "h2": "Option 1: download the app",
+      "html": "<ol><li>Download <a href=\"https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg\">Coincide.dmg</a>.</li><li>Open the downloaded file.</li><li>Drag Coincide to your Applications folder.</li><li>Open Coincide from Applications.</li></ol><p>This is the simplest route if you do not use a package manager. The app keeps itself up to date after that, because automatic updates are on by default.</p>"
+    },
+    {
+      "h2": "Option 2: Homebrew",
+      "html": "<p>If you use Homebrew, run this in Terminal:</p><pre><code>brew install --cask apoorvdarshan/tap/coincide</code></pre><p>Homebrew downloads the app and puts it in Applications. Open Coincide from there when it finishes. The cask comes from the <code>apoorvdarshan/tap</code> tap, which the command above names in full, so there is no separate step to add it.</p>"
+    },
+    {
+      "h2": "Option 3: npm",
+      "html": "<p>If you have Node and npm, run:</p><pre><code>npm install -g coincide-mail</code></pre><p>The installer downloads the same signed app, checks its checksum, and copies it to Applications. It also gives you three commands:</p><ul><li><code>coincide-mail</code></li><li><code>coincide-mail update</code> to get the newest version</li><li><code>coincide-mail uninstall</code> to remove the app</li></ul>"
+    },
+    {
+      "h2": "After installing: turn it on in Mail",
+      "html": "<p>Installing the app does not start filtering. Mail has to be told to use the extension.</p><ol><li>Open Mail.</li><li>Choose Mail &gt; Settings &gt; Extensions.</li><li>Select Coincide.</li><li>Open Coincide and look at the Overview page. It shows \"Linked to Mail\" once the extension is on.</li></ol><p>Then open the Model page and choose the model that will read your mail. If you are not sure which one, read <a href=\"/guides/choose-a-model\">how to choose a model</a>. If the status does not change to linked, see <a href=\"/guides/not-linked-to-mail\">the troubleshooting guide</a>.</p><p>From then on, Mail calls Coincide as each new Inbox message downloads. Mail needs to be running on the Mac for that to happen.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which install method should I use?",
+      "a": "They all install the same signed app. Use the download if you have no package manager, Homebrew if you already manage apps with it, and npm if you prefer that."
+    },
+    {
+      "q": "Does Coincide run on an Intel Mac?",
+      "a": "Yes. The app is universal and runs on Apple silicon and Intel Macs with macOS 26 or later. The Apple Intelligence model needs Apple silicon, but the other model choices do not."
+    },
+    {
+      "q": "Do I need to enter my email password?",
+      "a": "No. Mail does the moving, so Coincide never needs an account password."
+    }
+  ],
+  "related": ["guides/turn-on-in-mail", "guides/choose-a-model", "guides/first-week", "guides/update"]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Blackmail emails: \"I recorded you\" scams explained",
+  "description": "Blackmail emails claim to have recorded you and demand payment. See why they are bluffs, what to do, and how Coincide handles them.",
+  "h1": "Blackmail emails",
+  "lede": "The message says someone hacked your computer, recorded you through the camera and will send the video to everyone you know unless you pay.",
+  "sections": [
+    {
+      "h2": "What a blackmail email is",
+      "html": "<p>This is a mass-mailed threat, often called sextortion. The writer claims to have installed software on your device, recorded you in private and copied your contacts. Payment is demanded, usually in cryptocurrency, within a day or two.</p><p>The same text goes out to a very large number of addresses. The sender has no recording and wants one thing: for a few frightened people to pay. To seem convincing, the message may include a password you once used, taken from an old data leak, or may appear to be sent from your own address.</p><p>A typical opening: <em>\"I have had full access to your device for several months, and I recorded you.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>It gives no proof: no file, no screenshot, nothing only a real intruder would know.</li><li>It quotes an old password as its only evidence.</li><li>It appears to come from your own email address. The From line of an email is easy to fake.</li><li>Payment is demanded in cryptocurrency, to a wallet address in the message.</li><li>There is a deadline of 24 to 72 hours.</li><li>It warns you not to tell anyone or contact the police.</li><li>The wording is generic and could apply to anybody.</li><li>Letters are swapped for look-alike characters or the text is an image, to get past filters.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not pay. Paying does not end it and marks you as someone who pays.</li><li>Do not reply.</li><li>Do not open any attachment or link offered as \"proof\".</li><li>If the message shows a password you still use anywhere, change it on those accounts now, and turn on two-step sign-in where you can.</li><li>Report the message as junk in your mail app, then delete it.</li><li>If a threat names real, specific details about you, or you are being threatened by someone you actually know, that is a different situation. Tell someone you trust and report it to your local authorities.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles blackmail emails",
+      "html": "<p>Blackmail of the \"I recorded you\" kind is named in Coincide's <strong>scam</strong> verdict. Scams are always caught, and with the default setting they are moved to Junk as they download, so you may never see the message at all.</p><p>Coincide checks some facts in code first and gives them to the model. For these emails, the relevant ones are the SPF, DKIM and DMARC results, which help when a message pretends to come from your own address, a free personal mail address as the sender, and look-alike characters.</p>"
+    },
+    {
+      "h2": "Limits to know about",
+      "html": "<p>If you use Apple Intelligence as your model, it declines some kinds of mail. Those messages stay in the Inbox and show as Not Checked. See <a href=\"/guides/not-checked\">what Not Checked means</a> if that happens. A fallback model can be asked when the first one fails.</p><p>Coincide is built to catch blackmail emails, but no model is perfect. If one reaches your Inbox, the advice above still applies: it is a bluff sent to many people at once.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "The email came from my own address. Was I hacked?",
+      "a": "Not necessarily. The From line of an email can be faked. If you are worried, change your password and check your account's recent sign-ins on the provider's own site."
+    },
+    {
+      "q": "It shows a real password of mine. What now?",
+      "a": "The password most likely came from an old data leak. Stop using it everywhere and change it on any account that still has it."
+    }
+  ],
+  "related": [
+    "features/scam-detection",
+    "guides/not-checked",
+    "spam/crypto-giveaways",
+    "features/fallback-model"
+  ]
+}

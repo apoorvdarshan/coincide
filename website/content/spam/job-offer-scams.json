@@ -1,0 +1,34 @@
+{
+  "title": "Job offer scam emails: signs of a fake job",
+  "description": "Fake job offers ask for fees, personal details or help moving money. See the signs, what to do, and how Coincide handles them.",
+  "h1": "Job offer scams",
+  "lede": "A well-paid remote job, no interview, start on Monday. The job does not exist.",
+  "sections": [
+    {
+      "h2": "What a job offer scam is",
+      "html": "<p>A job offer scam is an email offering work you did not apply for, or a reply to a real application that is not really from the employer. The role is described as easy, flexible and overpaid.</p><p>The sender wants one of several things. Some ask for a fee for training, equipment or a background check. Some collect identity documents and bank details \"for payroll\". Some send a check or a transfer and ask you to forward part of it, which leaves you owing the money when the first payment is reversed, and can mean you are moving stolen money for someone else.</p><p>A typical opening: <em>\"Our hiring team reviewed your profile and you have been selected for a remote assistant position paying $45 an hour.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>You never applied, and it does not say where it found you.</li><li>There is no interview, or the interview is only by text chat.</li><li>The pay is far above normal for the work described.</li><li>It asks you to pay for something before you start.</li><li>It asks for identity documents or bank details before any contract.</li><li>The work involves receiving money or parcels and passing them on.</li><li>A company recruiter writes from a free personal mail address.</li><li>It moves the conversation to a messaging app right away.</li><li>A real company is named, but the address is on a domain that is not that company's.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not reply and do not send documents.</li><li>Do not pay any fee to get a job.</li><li>Do not deposit a check or accept a transfer and send money on.</li><li>If a real company is named, find its careers page yourself and check whether the role is listed, or contact the company through that page.</li><li>If you already sent bank details, contact your bank through its official channels.</li><li>Report the message as junk in your mail app, and to the job board if that is where your details came from.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles job offer scams",
+      "html": "<p>Fake job offers are named in Coincide's <strong>scam</strong> verdict. Scams are always caught and, by default, moved to that account's Junk mailbox.</p><p>Three kinds of job mail look alike on the surface, and Coincide treats them differently:</p><ul><li>A fake job offer is a <strong>scam</strong>.</li><li>Mass recruiter mail about a real role is a <strong>cold pitch</strong>, which you can switch off under Rules. See <a href=\"/spam/recruiter-spam\">recruiter spam</a>.</li><li>An employer replying to your own job application is <strong>legitimate</strong>.</li></ul><p>To help the model tell them apart, Coincide checks in code whether the sender used a free personal mail address, whether a well-known brand name sits in the display name while the address is on an unrelated domain, whether the Reply-To is on a different domain, and whether the message is a real reply inside an existing thread or only has a \"Re:\" subject.</p>"
+    },
+    {
+      "h2": "While you are applying",
+      "html": "<p>Coincide is built to catch fake offers and keep real replies, but no model is perfect. During a job search, look in Junk often, and add employers you have applied to in the Never Spam list if you want to be sure. The reason for each decision is in Activity.</p>"
+    }
+  ],
+  "related": [
+    "spam/recruiter-spam",
+    "use-cases/job-seekers",
+    "features/scam-detection",
+    "features/sender-lists"
+  ]
+}

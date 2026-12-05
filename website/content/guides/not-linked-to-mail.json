@@ -1,0 +1,39 @@
+{
+  "title": "Coincide is not linked to Mail: fixes - Coincide",
+  "description": "What to check when Coincide is missing from Mail's Extensions list or the app does not show Linked to Mail.",
+  "h1": "Coincide is not linked to Mail",
+  "lede": "Coincide only filters mail once its extension is selected in Mail. If the Overview page does not show \"Linked to Mail\", go through these checks in order.",
+  "sections": [
+    {
+      "h2": "What linked means",
+      "html": "<p>Coincide is a Mac app that contains a Mail extension. The app is where you pick a model and set rules. The extension is the part that Mail calls as each new Inbox message downloads.</p><p>The app asks macOS whether the extension is on, and the Overview page shows \"Linked to Mail\" when it is. If that status is missing, Mail is not calling Coincide and no message is being checked.</p>"
+    },
+    {
+      "h2": "Check 1: select Coincide in Mail",
+      "html": "<ol><li>Open Mail.</li><li>Choose Mail &gt; Settings &gt; Extensions.</li><li>Find Coincide in the list and select it.</li><li>Go back to the Coincide app and look at the Overview page.</li></ol><p>This is the most common cause. Installing the app does not turn the extension on. You have to select it once.</p>"
+    },
+    {
+      "h2": "Check 2: Coincide is not in the list",
+      "html": "<p>If Coincide does not appear under Extensions, check the basics:</p><ul><li><strong>macOS version.</strong> Coincide requires macOS 26 or later.</li><li><strong>Where the app is.</strong> Coincide should be in your Applications folder. If you opened it from the downloaded disk image or from Downloads, drag it to Applications and open it from there.</li><li><strong>Whether the app has been opened.</strong> Open Coincide once from Applications, then look at the Extensions list in Mail again.</li></ul><p>If it is still missing, install it again using one of the methods in <a href=\"/guides/install\">the install guide</a>. All three give you the same signed and notarized app.</p>"
+    },
+    {
+      "h2": "Check 3: it is linked but nothing is filtered",
+      "html": "<p>If Overview shows \"Linked to Mail\" and mail is still not being checked, look at these:</p><ul><li><strong>The on/off switch.</strong> It is on the Overview page. Make sure Coincide is on.</li><li><strong>Watch Only.</strong> In Watch Only, unwanted mail is flagged orange and nothing is moved. Check the Rules page if you expected mail to go to Junk.</li><li><strong>The model.</strong> If the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Open the Test page and try a message to see whether the model answers.</li><li><strong>Mail has to be running.</strong> Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered.</li><li><strong>Command-line tools.</strong> If your model is Claude Code, Codex or OpenCode, the Coincide app must be running.</li></ul><p>The Activity page shows every decision with its reason. If new mail is arriving and Activity stays empty, the extension is not being called.</p>"
+    },
+    {
+      "h2": "Still stuck",
+      "html": "<p>Coincide is open source, and the place to report a problem is <a href=\"https://github.com/apoorvdarshan/coincide\">the repository on GitHub</a>. Say which macOS version you run, how you installed the app, and what the Overview page shows. Do not paste private email into a public report.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need to link each mail account?",
+      "a": "No. You select the extension once in Mail. It then works with every account set up in Apple Mail."
+    },
+    {
+      "q": "Does Coincide need my email password to link?",
+      "a": "No. Mail does the moving, so Coincide never needs an account password."
+    }
+  ],
+  "related": ["guides/turn-on-in-mail", "guides/install", "guides/missed-spam", "guides/run-in-background"]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use LM Studio to filter Apple Mail spam - Coincide</title>
+<meta name="description" content="Connect Coincide to a model running in LM Studio. No key needed, and mail stays on your Mac.">
+<link rel="canonical" href="https://coincide.dev/models/lm-studio">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use LM Studio to filter Apple Mail spam - Coincide">
+<meta property="og:description" content="Connect Coincide to a model running in LM Studio. No key needed, and mail stays on your Mac.">
+<meta property="og:url" content="https://coincide.dev/models/lm-studio">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which model should I load in LM Studio?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide does not recommend specific model names. Pick one your Mac runs well, test it on the Test page, and watch Activity for a few days."}}, {"@type": "Question", "name": "Does any mail leave my Mac with LM Studio?", "acceptedAnswer": {"@type": "Answer", "text": "No, as long as the server is on your Mac. If it is on another machine, mail goes to that machine on your local network."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use LM Studio with Coincide","item":"https://coincide.dev/models/lm-studio"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use LM Studio with Coincide</h1>
+
+<p class="lede">LM Studio is a desktop app for running models locally. Start its local server and Coincide can use whatever model you have loaded.</p>
+<h2>What it is in Coincide</h2><p>LM Studio can serve the model you have loaded through an OpenAI-compatible server on your Mac. Coincide treats that server as its model: each new Inbox message goes to it, and a verdict with a one-sentence reason comes back.</p><p>If you like choosing and comparing models in a window instead of a terminal, LM Studio is the local option that fits.</p><h2>Set it up</h2><ol><li>In LM Studio, load a model and start its local server.</li><li>In Coincide, open the Model page and choose LM Studio.</li><li>Keep the default address, <code>http://localhost:1234/v1</code>, unless you changed it in LM Studio.</li><li>Enter the model name as LM Studio shows it.</li></ol><p>No key is needed. Coincide does not recommend specific models. Try one, then check its decisions.</p><h2>Keep the server running</h2><p>Mail hands a message to Coincide when it downloads it, and Coincide asks the model right then. If LM Studio is closed or its server is stopped, the request fails. Coincide is built for that case: on a failed answer nothing is moved and the message stays in the Inbox.</p><p>If you do not want gaps when LM Studio is closed, set a <a href="/features/fallback-model">fallback model</a>. It is asked when the first model fails, is over its limit, or times out. Apple Intelligence is a fallback that also keeps mail on the Mac.</p><h2>Where your mail goes</h2><p>It stays on your Mac, or on your local network if you point Coincide at LM Studio on another machine. Plain <code>http</code> is accepted only for this Mac and <code>.local</code> names. Anything else must be <code>https</code>.</p><p>The model receives the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text up to the length you set. Attachments are never sent.</p><h2>Cost and speed</h2><p>Free of provider charges. You pay in memory and processing on your own Mac while the model is loaded.</p><p>How fast it answers depends on the model and your hardware. Coincide has not measured LM Studio, so there is no number to quote. Use the <a href="/features/test-an-email">Test page</a> with a few real messages to see how long your setup takes and whether the verdicts make sense.</p><h2>When it is a good choice</h2><p>Choose LM Studio if you already use it, want to compare several local models on your own mail, or want mail kept off hosted services. If you would prefer not to keep another app running, Apple Intelligence needs no server at all.</p>
+<h2>Questions</h2><details><summary>Which model should I load in LM Studio?</summary><p>Coincide does not recommend specific model names. Pick one your Mac runs well, test it on the Test page, and watch Activity for a few days.</p></details><details><summary>Does any mail leave my Mac with LM Studio?</summary><p>No, as long as the server is on your Mac. If it is on another machine, mail goes to that machine on your local network.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/ollama"><span class="eyebrow">Models</span><h3>Use Ollama with Coincide</h3><p>Run Coincide on a local model through Ollama. No key, and your mail stays on your Mac or local network.</p></a><a class="card link" href="/models/apple-intelligence"><span class="eyebrow">Models</span><h3>Use Apple Intelligence with Coincide</h3><p>Use Apple Intelligence as the model behind Coincide. Free, no key, and no mail leaves your Mac.</p></a><a class="card link" href="/features/fallback-model"><span class="eyebrow">Features</span><h3>A fallback model for when the first one fails</h3><p>Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

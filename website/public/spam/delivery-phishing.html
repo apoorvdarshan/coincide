@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery phishing emails: fake parcel notices</title>
+<meta name="description" content="Fake delivery notices ask for a small fee or your details to release a parcel. See the signs and how Coincide checks the links.">
+<link rel="canonical" href="https://coincide.dev/spam/delivery-phishing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Delivery phishing emails: fake parcel notices">
+<meta property="og:description" content="Fake delivery notices ask for a small fee or your details to release a parcel. See the signs and how Coincide checks the links.">
+<meta property="og:url" content="https://coincide.dev/spam/delivery-phishing">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why is the fee so small?", "acceptedAnswer": {"@type": "Answer", "text": "A small amount lowers your guard. The aim is the card details you type in, not the fee itself."}}, {"@type": "Question", "name": "Does Coincide look at the links?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide checks where the links in a message lead and whether that differs from the sender's site, and gives that fact to the model."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Delivery phishing emails","item":"https://coincide.dev/spam/delivery-phishing"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Delivery phishing emails</h1>
+
+<p class="lede">A parcel is waiting, but there is a small problem with the address or an unpaid fee. Almost everyone is expecting a parcel, so the trick works.</p>
+<h2>What delivery phishing is</h2><p>A delivery phishing email pretends to come from a courier or postal service. It says a parcel could not be delivered and gives a link to reschedule, confirm your address or pay a small charge.</p><p>The fee is tiny on purpose. The sender does not want the fee. The page behind the link collects your card number, security code, name and address, and sometimes a one-time code from your bank. Other versions use the link or an attached "shipping label" to install malware.</p><p>A typical subject: <em>"Your package is on hold: confirm your address and pay the $1.99 redelivery fee"</em></p><h2>Signs to look for</h2><ul><li>A small unpaid fee, customs charge or redelivery cost.</li><li>A link to a domain that is not the courier's own.</li><li>Urgency: the parcel will be returned in 24 or 48 hours.</li><li>A tracking number that does not match anything you ordered, or none at all.</li><li>It does not say what the parcel is or who sent it.</li><li>The courier's name is in the display name, but the address is on an unrelated domain.</li><li>The greeting is "Dear customer".</li><li>The link text shows one address and the link goes to another.</li><li>An attachment you are told to print or open.</li></ul><h2>What to do if you get one</h2><ul><li>Do not click the link and do not open the attachment.</li><li>Do not reply.</li><li>If you are expecting something, go to the shop where you ordered, or type the courier's address yourself, and enter the tracking number from your original order confirmation.</li><li>Do not pay a fee through a link in an email.</li><li>If you entered card details, contact your card issuer through its official channels.</li><li>Report the message as junk or phishing in your mail app. Many couriers also have a page for reporting fakes, which you can find on their real site.</li></ul><h2>How Coincide handles delivery phishing</h2><p>Delivery-failed notices are named in Coincide's <strong>phishing</strong> verdict: mail that pretends to be a real company to steal card details or get a link or attachment opened. Phishing is always caught, and by default the message is moved to Junk.</p><p>This is a case where the facts Coincide checks in code do much of the work. Before the model is asked, Coincide looks at:</p><ul><li>Whether a well-known brand name is in the sender's display name while the address is on an unrelated domain.</li><li>Where the links lead, and whether that differs from the sender's site.</li><li>Whether links use raw-number addresses or look-alike characters.</li><li>Whether SPF, DKIM and DMARC failed, or all three passed.</li></ul><p>These are given to the model with the message. The model returns a verdict, and Coincide's code does the moving. Read more in <a href="/features/phishing-protection">phishing protection</a>.</p><h2>Real delivery notices</h2><p>Real shipping updates from shops and couriers you use are <strong>legitimate</strong> mail. If one lands in Junk, move it back and add the sender to Never Spam.</p><p>Coincide is built to catch fake delivery notices, but no model is perfect. When you are waiting on a parcel, check Junk, and track it from the shop's site instead of from an email.</p>
+<h2>Questions</h2><details><summary>Why is the fee so small?</summary><p>A small amount lowers your guard. The aim is the card details you type in, not the fee itself.</p></details><details><summary>Does Coincide look at the links?</summary><p>Coincide checks where the links in a message lead and whether that differs from the sender's site, and gives that fact to the model.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/spam/account-suspended-phishing"><span class="eyebrow">Spam types</span><h3>Account suspended phishing</h3><p>&quot;Your account has been suspended&quot; emails push you to a fake sign-in page. Learn the signs and how Coincide checks the sender and links.</p></a><a class="card link" href="/spam/bank-phishing"><span class="eyebrow">Spam types</span><h3>Bank phishing emails</h3><p>Fake bank alerts ask you to verify a payment or unlock your account. See the signs, what to do, and how Coincide handles them.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

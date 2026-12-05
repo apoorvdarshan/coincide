@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use an OpenAI API key with Coincide for Apple Mail</title>
+<meta name="description" content="Use your own OpenAI API key as the model behind Coincide. How to connect it, where mail goes, and what it costs.">
+<link rel="canonical" href="https://coincide.dev/models/openai">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use an OpenAI API key with Coincide for Apple Mail">
+<meta property="og:description" content="Use your own OpenAI API key as the model behind Coincide. How to connect it, where mail goes, and what it costs.">
+<meta property="og:url" content="https://coincide.dev/models/openai">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my ChatGPT subscription cover this?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide's OpenAI option uses an API key from your OpenAI account. Check with OpenAI how API use is billed. To use a subscription sign-in instead, Coincide can run the Codex command-line tool."}}, {"@type": "Question", "name": "Where is my OpenAI key stored?", "acceptedAnswer": {"@type": "Answer", "text": "On your Mac, in a file only your user account can read. It is not in the Keychain."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use OpenAI with Coincide","item":"https://coincide.dev/models/openai"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use OpenAI with Coincide</h1>
+
+<p class="lede">Bring your own OpenAI API key and Coincide asks an OpenAI model about each new message in your Inbox.</p>
+<h2>What it is in Coincide</h2><p>OpenAI is one of the hosted services Coincide supports directly. You supply an API key from your own OpenAI account, and Coincide sends each new Inbox message to the model you chose. The model returns one of five verdicts with a one-sentence reason. Coincide's own code then tells Mail what to do. The model has no tools and cannot act on your mail.</p><p>An API key is separate from a chat subscription. If you want to use a subscription plan instead of a key, see <a href="/models/codex">Codex</a>.</p><h2>Set it up</h2><ol><li>Create an API key in your OpenAI account.</li><li>In Coincide, open the Model page and choose OpenAI.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p><h2>Where your mail goes</h2><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><p>That request goes from your Mac straight to OpenAI. Coincide has no server in between. What OpenAI does with the content is governed by OpenAI, so read its API terms and data settings before you connect a mailbox you care about.</p><p>Your key is stored on the Mac in a file only your user account can read. It is not sent anywhere except to the service it belongs to.</p><h2>Cost and speed</h2><p>Coincide is free. OpenAI bills your account for what you use, so the cost follows how much mail you get, the model you pick, and how much message text you allow Coincide to send. Check OpenAI's current pricing and limits, since Coincide does not track them.</p><p>Coincide has not measured OpenAI's speed, so there is no figure to quote. If a request fails, times out, or your account is over its limit, the message stays in the Inbox, or goes to your <a href="/features/fallback-model">fallback model</a> if you set one.</p><h2>When it is a good choice</h2><p>An OpenAI key is a reasonable choice if you already have an OpenAI account for other work and are comfortable with a hosted service reading the start of your mail. It does not depend on your Mac's hardware, so it works the same on an Intel Mac.</p><p>If you would rather keep mail on the Mac, look at <a href="/models/apple-intelligence">Apple Intelligence</a> or a local server.</p>
+<h2>Questions</h2><details><summary>Does my ChatGPT subscription cover this?</summary><p>Coincide's OpenAI option uses an API key from your OpenAI account. Check with OpenAI how API use is billed. To use a subscription sign-in instead, Coincide can run the Codex command-line tool.</p></details><details><summary>Where is my OpenAI key stored?</summary><p>On your Mac, in a file only your user account can read. It is not in the Keychain.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/codex"><span class="eyebrow">Models</span><h3>Use Codex with Coincide</h3><p>Coincide can run the Codex command-line tool, using its own sign-in and plan, to sort spam in Apple Mail.</p></a><a class="card link" href="/models/openai-compatible"><span class="eyebrow">Models</span><h3>Use any OpenAI-compatible server with Coincide</h3><p>Point Coincide at any OpenAI-compatible server address: a self-hosted model, a company gateway, or another provider.</p></a><a class="card link" href="/features/fallback-model"><span class="eyebrow">Features</span><h3>A fallback model for when the first one fails</h3><p>Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.</p></a><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

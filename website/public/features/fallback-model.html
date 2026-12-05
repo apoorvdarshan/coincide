@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fallback model: a second opinion on failure - Coincide</title>
+<meta name="description" content="Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.">
+<link rel="canonical" href="https://coincide.dev/features/fallback-model">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Fallback model: a second opinion on failure - Coincide">
+<meta property="og:description" content="Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.">
+<meta property="og:url" content="https://coincide.dev/features/fallback-model">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is every message checked by both models?", "acceptedAnswer": {"@type": "Answer", "text": "No. The fallback is asked only when the first model fails, is over its limit or times out."}}, {"@type": "Question", "name": "What happens if the fallback fails too?", "acceptedAnswer": {"@type": "Answer", "text": "The message stays in the Inbox. Coincide moves nothing on a failed answer."}}, {"@type": "Question", "name": "Do I need a fallback?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is optional. Without one, a message the model could not judge simply stays in the Inbox."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"A fallback model for when the first one fails","item":"https://coincide.dev/features/fallback-model"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>A fallback model for when the first one fails</h1>
+
+<p class="lede">Models fail. A service has an outage, a plan runs out, a local server is not running. A fallback model is a second model Coincide asks when that happens.</p>
+<h2>When the fallback is asked</h2><p>Coincide asks the fallback model in three cases:</p><ul><li>The first model fails.</li><li>The first model is over its limit.</li><li>The first model times out.</li></ul><p>In every other case the first model's verdict stands and the fallback is not involved. It is a backup, not a second vote on every message.</p><h2>Why it matters</h2><p>Coincide never guesses. If the model fails, times out or gives an unreadable answer, the message stays in the Inbox and nothing is moved. That is the safe choice, because a wanted email is never sent to Junk on a failed answer. The cost is that unwanted mail gets through while the model is down.</p><p>A fallback closes most of that gap. Without one, an outage means unfiltered mail until the model is back. With one, the second model keeps sorting. If both fail, the message stays in the Inbox as before.</p><h2>Pairings that make sense</h2><p>A good fallback fails for different reasons than the first model. Some examples:</p><ul><li><strong>Hosted first, local second.</strong> If your API key hits its limit or the network is down, <a href="/models/apple-intelligence">Apple Intelligence</a> or a local model through <a href="/models/ollama">Ollama</a> can take over without any network.</li><li><strong>Command-line tool first, something else second.</strong> Claude Code, Codex and OpenCode use their own sign-in and plan, and need the Coincide app running. A fallback covers the times the plan's limit is reached.</li><li><strong>Two hosted services.</strong> An outage at one provider rarely matches an outage at another.</li></ul><p>Coincide does not recommend specific model names. <a href="/guides/choose-a-model">Choosing a model</a> covers the trade-offs.</p><h2>Think about where mail goes</h2><p>The fallback receives the same things the first model does: sender, recipients, subject, a few delivery headers, the code-checked facts and, unless you switched it off under Rules, the first part of the message text.</p><p>So if you chose a local model to keep mail on the Mac, a hosted fallback would send some messages off it. With a hosted service, what happens to the mail there is governed by that service. If privacy is the reason for your setup, pick a fallback that is also local, or go without one.</p><h2>Apple Intelligence and Not Checked</h2><p>Apple Intelligence declines some kinds of mail. Those messages stay in the Inbox and show as Not Checked. The <a href="/guides/not-checked">Not Checked guide</a> explains what that status means and what you can do about it.</p>
+<h2>Questions</h2><details><summary>Is every message checked by both models?</summary><p>No. The fallback is asked only when the first model fails, is over its limit or times out.</p></details><details><summary>What happens if the fallback fails too?</summary><p>The message stays in the Inbox. Coincide moves nothing on a failed answer.</p></details><details><summary>Do I need a fallback?</summary><p>No. It is optional. Without one, a message the model could not judge simply stays in the Inbox.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a><a class="card link" href="/guides/not-checked"><span class="eyebrow">Guides</span><h3>What &quot;Not Checked&quot; means</h3><p>Not Checked marks mail the model gave no verdict on. The message stays in your Inbox. Here is why it happens and how to reduce it.</p></a><a class="card link" href="/models/apple-intelligence"><span class="eyebrow">Models</span><h3>Use Apple Intelligence with Coincide</h3><p>Use Apple Intelligence as the model behind Coincide. Free, no key, and no mail leaves your Mac.</p></a><a class="card link" href="/models/ollama"><span class="eyebrow">Models</span><h3>Use Ollama with Coincide</h3><p>Run Coincide on a local model through Ollama. No key, and your mail stays on your Mac or local network.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

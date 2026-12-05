@@ -1,0 +1,44 @@
+{
+  "title": "Unwanted newsletters you never signed up for",
+  "description": "Newsletters and promotions you never asked for: where they come from, when to unsubscribe, and how Coincide tells them from wanted ones.",
+  "h1": "Unwanted newsletters",
+  "lede": "Marketing mail from a company you have never heard of, addressed to you as a valued subscriber.",
+  "sections": [
+    {
+      "h2": "What this mail is",
+      "html": "<p>An unwanted newsletter is bulk promotional mail you did not ask for. Your address may have been bought as part of a list, scraped from a website, taken from a business card or a conference attendee list, or added because you once bought something or made a single enquiry.</p><p>The sender wants opens, clicks and sales. Most of it is harmless and simply crowds out the mail you care about. It differs from a newsletter you chose and have grown tired of, which is still mail you signed up for and can leave.</p><p>A typical subject: <em>\"This week's top deals, picked for our valued subscribers\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>You do not recognize the sender and have never used its product.</li><li>It thanks you for subscribing when you did not.</li><li>It arrives at an address you never give out, such as a general contact address on your site.</li><li>It is clearly bulk mail: a designed layout, an unsubscribe link, a postal address in the footer.</li><li>The subject has nothing to do with your work or interests.</li><li>Several different \"brands\" send near-identical layouts, which suggests one list being shared.</li><li>It comes daily or more.</li><li>There is no working way to unsubscribe.</li></ul>"
+    },
+    {
+      "h2": "What to do with one",
+      "html": "<ul><li>If the sender is a real, recognizable business, the unsubscribe link is usually safe and is the cleanest way to stop the mail.</li><li>If the sender looks disreputable, or the mail is plainly junk, do not click anything. Clicking can confirm that your address is read. Mark it as junk.</li><li>Do not reply asking to be removed.</li><li>For a newsletter you did sign up for, unsubscribe properly. Marking wanted senders as junk is a blunt tool.</li><li>Use a separate address for sign-ups and purchases if you want to keep your main one quiet.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles newsletters",
+      "html": "<p>Coincide draws the line at whether you asked for it. Newsletters you never signed up for fall under the <strong>spam</strong> verdict and are moved to Junk by default. Newsletters and promotions you plausibly signed up for are <strong>legitimate</strong> and stay in the Inbox.</p><p>One fact Coincide checks in code is whether a message has an unsubscribe header, which means it is bulk mail. That tells the model what kind of message it is looking at. It does not make the message spam: wanted newsletters have the same header. The model also gets the SPF, DKIM and DMARC results and whether the links lead to the sender's own site.</p><p>Coincide cannot see what you signed up for. It judges what is plausible from the message, which is why the lists and rules below matter.</p>"
+    },
+    {
+      "h2": "Steering it yourself",
+      "html": "<p>Coincide does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk, or flags it orange in Watch Only mode. It also does not learn from your corrections automatically.</p><p>You steer it in three ways:</p><ul><li>Add a newsletter you want to Never Spam, by address or by domain.</li><li>Add a persistent sender to Always Spam. An address wins over its domain.</li><li>Write a rule of your own in a plain sentence, for example naming topics you subscribe to.</li></ul><p>No model is perfect, and newsletters are a matter of taste. Check Junk now and then, and use Activity to see the reason for each decision.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide unsubscribe me from newsletters?",
+      "a": "No. It does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk."
+    },
+    {
+      "q": "Will newsletters I like be moved?",
+      "a": "Newsletters you plausibly signed up for count as legitimate. If one is moved, add its address or domain to Never Spam."
+    }
+  ],
+  "related": [
+    "features/spam-filter",
+    "features/sender-lists",
+    "guides/rescue-mail-from-junk",
+    "features/custom-rules"
+  ]
+}

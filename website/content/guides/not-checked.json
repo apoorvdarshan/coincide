@@ -1,0 +1,43 @@
+{
+  "title": "What Not Checked means in Coincide - Coincide",
+  "description": "Not Checked marks mail the model gave no verdict on. The message stays in your Inbox. Here is why it happens and how to reduce it.",
+  "h1": "What \"Not Checked\" means",
+  "lede": "Not Checked means the model did not give a verdict on a message, so Coincide left it alone. The message is in your Inbox, untouched.",
+  "sections": [
+    {
+      "h2": "Why a message is Not Checked",
+      "html": "<p>The usual cause is Apple Intelligence. The on-device model declines some kinds of mail. When it does, there is no verdict to act on, so the message stays in the Inbox and shows as Not Checked.</p><p>This follows from a rule Coincide applies to every model: if the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Nothing is moved on a failed answer. Leaving a spam message in the Inbox is a small cost. Moving a real email to Junk because of an error is a larger one.</p>"
+    },
+    {
+      "h2": "It is not a verdict",
+      "html": "<p>Not Checked does not mean the message is safe, and it does not mean it is spam. It means nobody judged it. Read those messages yourself with the same care you would give any unfiltered mail, especially if they ask for a password, a code, a payment or a gift card.</p><p>You can see which messages were affected on the Activity page, which lists every decision with its reason.</p>"
+    },
+    {
+      "h2": "Fix 1: add a fallback model",
+      "html": "<p>A fallback model is a second model that is asked when the first fails, is over its limit, or times out. With one set, a message that Apple Intelligence will not judge gets a second chance at a verdict.</p><p>What you can use as a fallback:</p><ul><li><strong>A local model</strong> through Ollama or LM Studio. No key needed, and mail stays on the Mac or your local network.</li><li><strong>A hosted service</strong> with your own API key: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server address.</li><li><strong>A command-line tool</strong>: Claude Code, Codex or OpenCode, if installed and signed in.</li></ul><p>Keep privacy in mind. If your first model is on the Mac and your fallback is a hosted service, the messages that fall through are sent to that service. See <a href=\"/guides/keep-mail-private\">the private setup guide</a>.</p>"
+    },
+    {
+      "h2": "Fix 2: change the main model",
+      "html": "<p>If a large share of your mail is Not Checked, a fallback may not be enough. Pick a different main model on the Model page. <a href=\"/guides/choose-a-model\">The model guide</a> lists the trade-offs of each kind.</p>"
+    },
+    {
+      "h2": "Fix 3: check one message on the Test page",
+      "html": "<ol><li>Open the Test page.</li><li>Paste the raw source of a message that was Not Checked, or open it as an .eml file.</li><li>See whether your current setup now returns a verdict.</li></ol><p>Nothing is moved from the Test page. It is a quick way to confirm that a new fallback or a new model handles the kind of mail that was being declined.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a Not Checked message moved to Junk?",
+      "a": "No. It stays in your Inbox. Coincide moves nothing without a verdict."
+    },
+    {
+      "q": "Why does Apple Intelligence decline some mail?",
+      "a": "The on-device model declines some kinds of mail. Coincide cannot change that, which is why it offers a fallback model."
+    },
+    {
+      "q": "Does a long email cause Not Checked?",
+      "a": "Length alone is handled differently. Apple Intelligence reads about the first 3,000 characters of a message and judges it on that."
+    }
+  ],
+  "related": ["features/fallback-model", "models/apple-intelligence", "guides/missed-spam", "guides/choose-a-model"]
+}

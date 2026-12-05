@@ -1,0 +1,43 @@
+{
+  "title": "AI spam filter for Apple Mail on the Mac - Coincide",
+  "description": "How Coincide catches bulk spam in Apple Mail: what counts as spam, what stays in your Inbox, and what happens when the model cannot answer.",
+  "h1": "A spam filter for Apple Mail that reads the message",
+  "lede": "Coincide is a free, open-source Mac app with a Mail extension. A language model you choose reads each new Inbox message, and bulk junk goes to that account's Junk mailbox.",
+  "sections": [
+    {
+      "h2": "What Coincide calls spam",
+      "html": "<p>Coincide gives every message one of five verdicts: legitimate, cold pitch, spam, scam or phishing. The spam verdict is for bulk junk that is annoying but is not trying to steal from you:</p><ul><li>Pills, gambling and adult mail</li><li>Crypto promotions</li><li>Fake giveaways</li><li>Newsletters you never signed up for</li></ul><p>Mail that tries to trick you out of money is a <a href=\"/features/scam-detection\">scam</a>, and mail that pretends to be a real company to steal a password or card is <a href=\"/features/phishing-protection\">phishing</a>. Those have their own verdicts. Spam, scam and phishing are always caught. Only cold pitches can be switched off.</p>"
+    },
+    {
+      "h2": "How a message gets sorted",
+      "html": "<p>Mail calls the Coincide extension as each new Inbox message downloads. Before the model is asked anything, Coincide's code checks a set of <a href=\"/features/checked-facts\">facts about the message</a>, such as whether it carries an unsubscribe header, which means bulk mail, and whether SPF, DKIM and DMARC passed. The model receives those facts along with the sender, recipients, subject, a few delivery headers and the first part of the message text.</p><p>The model returns a verdict and a one-sentence reason. If the verdict is spam, Coincide tells Mail to move the message to that account's Junk mailbox. Mail does the moving, so Coincide works with every account set up in Apple Mail and never needs an account password.</p>"
+    },
+    {
+      "h2": "What stays in your Inbox",
+      "html": "<p>Bulk mail is not automatically spam. Newsletters and promotions you plausibly signed up for count as legitimate. So do receipts, account and security notices from services you use, personal mail and replies in a conversation.</p><p>If a newsletter you want keeps landing in Junk, add its address or domain to <a href=\"/features/sender-lists\">Never Spam</a>. If one you do not want keeps getting through, add it to Always Spam. Coincide does not unsubscribe you from anything and does not delete mail. It only moves messages to Junk.</p>"
+    },
+    {
+      "h2": "When the model cannot answer",
+      "html": "<p>If the model fails, times out or gives an answer Coincide cannot read, the message stays in the Inbox. Nothing is moved on a failed answer. You can set a <a href=\"/features/fallback-model\">fallback model</a> to be asked when the first one fails.</p><p>No model is perfect, so look in Junk now and then. The <a href=\"/features/activity-log\">Activity page</a> lists every decision with its reason, which makes a wrong call easy to find.</p>"
+    },
+    {
+      "h2": "What you need",
+      "html": "<p>Coincide requires macOS 26 or later and runs on Apple silicon and Intel Macs. Filtering happens on the Mac, and Mail must be running there. For IMAP, iCloud, Gmail and Exchange accounts the move happens on the mail server, so your other devices show the message in Junk too. See <a href=\"/guides/install\">the install guide</a> to get started.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide delete spam?",
+      "a": "No. It tells Mail to move unwanted mail to that account's Junk mailbox. It does not delete mail, unsubscribe you or reply to senders."
+    },
+    {
+      "q": "Will it move newsletters I signed up for?",
+      "a": "Newsletters and promotions you plausibly signed up for count as legitimate. If one is moved by mistake, add the sender to Never Spam."
+    },
+    {
+      "q": "Does it work on my iPhone?",
+      "a": "There is no iPhone or iPad app, because Mail there has no extensions. Filtering happens on the Mac. For server-based accounts, the message shows in Junk on your other devices too."
+    }
+  ],
+  "related": ["features/scam-detection", "features/phishing-protection", "features/checked-facts", "guides/install"]
+}

@@ -1,0 +1,48 @@
+{
+  "title": "Use Codex as the model for Coincide in Apple Mail",
+  "description": "Coincide can run the Codex command-line tool, using its own sign-in and plan, to sort spam in Apple Mail.",
+  "h1": "Use Codex with Coincide",
+  "lede": "Coincide can use the Codex command-line tool on your Mac as its model. It uses the sign-in Codex already has, so there is no key to paste.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>Codex is OpenAI's command-line coding tool. Coincide can borrow it for a much smaller job: reading the details of one email and answering with a verdict. Legitimate, cold pitch, spam, scam or phishing, plus a one-sentence reason.</p><p>If you would rather use an API key and choose the model yourself, see the <a href=\"/models/openai\">OpenAI</a> page. The Codex option uses the tool's own sign-in and plan instead.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Install Codex on your Mac and sign in to it, following its own instructions.</li><li>Open Coincide, go to the Model page and choose Codex.</li></ol><p>There is no key to enter in Coincide. The tool uses its own sign-in and its own plan. If the tool is not installed or not signed in, Coincide cannot use it.</p>"
+    },
+    {
+      "h2": "How it runs, and how it is fenced in",
+      "html": "<p>When Mail offers a new message, Coincide's Mail extension asks the Coincide app to run Codex. The extension is sandboxed and cannot run programs itself. The app listens only on <code>127.0.0.1</code>, your own Mac, and requires a token, so other software cannot use that connection casually.</p><p>Coincide runs Codex in a read-only sandbox and in an empty folder. It cannot change files, and there is nothing in the folder to read. The message text is passed as untrusted data, and the only thing Coincide accepts back is a verdict. Moving mail is done by Coincide's code, never by the tool.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>Codex sends the request to OpenAI under your sign-in. What OpenAI does with it is governed by OpenAI and by your plan's terms. The request holds the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text, up to the length you set (4,000 characters by default). You can switch message text off under Rules. Attachments are never sent.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Coincide is free. Codex use falls under the tool's own plan. Mail filtering adds to your use of that plan, so check its limits with OpenAI.</p><p>Expect several seconds a message. In one test, command-line tools took 4 to 8 seconds. If the tool fails or times out, the message stays in the Inbox and nothing is moved.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Pick Codex if it is already installed and signed in on your Mac and you would like your mail sorted without setting up API billing. Because it needs the Coincide app running, leave open at login switched on. It is on by default and starts the app in the background. See <a href=\"/guides/run-in-background\">running in the background</a>.</p><p>If a few seconds of delay per message bothers you, a model reached by key or one on the Mac avoids starting a tool for every message.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I enter an OpenAI key to use Codex?",
+      "a": "No. Codex uses its own sign-in and plan. Choose Codex on the Model page."
+    },
+    {
+      "q": "What happens if I quit the Coincide app?",
+      "a": "Command-line tools need the app running. Without it the request fails and the message stays in the Inbox, unless a fallback model answers."
+    }
+  ],
+  "related": [
+    "models/openai",
+    "guides/run-in-background",
+    "security",
+    "models/claude-code"
+  ]
+}

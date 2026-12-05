@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unwanted newsletters you never signed up for</title>
+<meta name="description" content="Newsletters and promotions you never asked for: where they come from, when to unsubscribe, and how Coincide tells them from wanted ones.">
+<link rel="canonical" href="https://coincide.dev/spam/unwanted-newsletters">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Unwanted newsletters you never signed up for">
+<meta property="og:description" content="Newsletters and promotions you never asked for: where they come from, when to unsubscribe, and how Coincide tells them from wanted ones.">
+<meta property="og:url" content="https://coincide.dev/spam/unwanted-newsletters">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide unsubscribe me from newsletters?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk."}}, {"@type": "Question", "name": "Will newsletters I like be moved?", "acceptedAnswer": {"@type": "Answer", "text": "Newsletters you plausibly signed up for count as legitimate. If one is moved, add its address or domain to Never Spam."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Unwanted newsletters","item":"https://coincide.dev/spam/unwanted-newsletters"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Unwanted newsletters</h1>
+
+<p class="lede">Marketing mail from a company you have never heard of, addressed to you as a valued subscriber.</p>
+<h2>What this mail is</h2><p>An unwanted newsletter is bulk promotional mail you did not ask for. Your address may have been bought as part of a list, scraped from a website, taken from a business card or a conference attendee list, or added because you once bought something or made a single enquiry.</p><p>The sender wants opens, clicks and sales. Most of it is harmless and simply crowds out the mail you care about. It differs from a newsletter you chose and have grown tired of, which is still mail you signed up for and can leave.</p><p>A typical subject: <em>"This week's top deals, picked for our valued subscribers"</em></p><h2>Signs to look for</h2><ul><li>You do not recognize the sender and have never used its product.</li><li>It thanks you for subscribing when you did not.</li><li>It arrives at an address you never give out, such as a general contact address on your site.</li><li>It is clearly bulk mail: a designed layout, an unsubscribe link, a postal address in the footer.</li><li>The subject has nothing to do with your work or interests.</li><li>Several different "brands" send near-identical layouts, which suggests one list being shared.</li><li>It comes daily or more.</li><li>There is no working way to unsubscribe.</li></ul><h2>What to do with one</h2><ul><li>If the sender is a real, recognizable business, the unsubscribe link is usually safe and is the cleanest way to stop the mail.</li><li>If the sender looks disreputable, or the mail is plainly junk, do not click anything. Clicking can confirm that your address is read. Mark it as junk.</li><li>Do not reply asking to be removed.</li><li>For a newsletter you did sign up for, unsubscribe properly. Marking wanted senders as junk is a blunt tool.</li><li>Use a separate address for sign-ups and purchases if you want to keep your main one quiet.</li></ul><h2>How Coincide handles newsletters</h2><p>Coincide draws the line at whether you asked for it. Newsletters you never signed up for fall under the <strong>spam</strong> verdict and are moved to Junk by default. Newsletters and promotions you plausibly signed up for are <strong>legitimate</strong> and stay in the Inbox.</p><p>One fact Coincide checks in code is whether a message has an unsubscribe header, which means it is bulk mail. That tells the model what kind of message it is looking at. It does not make the message spam: wanted newsletters have the same header. The model also gets the SPF, DKIM and DMARC results and whether the links lead to the sender's own site.</p><p>Coincide cannot see what you signed up for. It judges what is plausible from the message, which is why the lists and rules below matter.</p><h2>Steering it yourself</h2><p>Coincide does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk, or flags it orange in Watch Only mode. It also does not learn from your corrections automatically.</p><p>You steer it in three ways:</p><ul><li>Add a newsletter you want to Never Spam, by address or by domain.</li><li>Add a persistent sender to Always Spam. An address wins over its domain.</li><li>Write a rule of your own in a plain sentence, for example naming topics you subscribe to.</li></ul><p>No model is perfect, and newsletters are a matter of taste. Check Junk now and then, and use Activity to see the reason for each decision.</p>
+<h2>Questions</h2><details><summary>Does Coincide unsubscribe me from newsletters?</summary><p>No. It does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk.</p></details><details><summary>Will newsletters I like be moved?</summary><p>Newsletters you plausibly signed up for count as legitimate. If one is moved, add its address or domain to Never Spam.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/spam-filter"><span class="eyebrow">Features</span><h3>A spam filter for Apple Mail that reads the message</h3><p>How Coincide catches bulk spam in Apple Mail: what counts as spam, what stays in your Inbox, and what happens when the model cannot answer.</p></a><a class="card link" href="/features/sender-lists"><span class="eyebrow">Features</span><h3>Never Spam and Always Spam</h3><p>Coincide's Never Spam and Always Spam lists take addresses or whole domains. An address wins over its domain. Add senders from the Activity page.</p></a><a class="card link" href="/guides/rescue-mail-from-junk"><span class="eyebrow">Guides</span><h3>Rescue a wanted email from Junk</h3><p>Move the message back, read why Coincide judged it that way, and stop it from happening again with Never Spam or a rule.</p></a><a class="card link" href="/features/custom-rules"><span class="eyebrow">Features</span><h3>Your own rules, in plain sentences</h3><p>Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

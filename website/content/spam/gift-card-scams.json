@@ -1,0 +1,44 @@
+{
+  "title": "Gift card scam emails: the \"quick favor\" trick",
+  "description": "Gift card scams pose as your boss or a friend and ask for card codes. Learn the signs, what to do, and how Coincide handles them.",
+  "h1": "Gift card scams",
+  "lede": "Your manager is stuck in a meeting and needs you to buy gift cards right now. Except it is not your manager.",
+  "sections": [
+    {
+      "h2": "What a gift card scam is",
+      "html": "<p>The sender pretends to be someone you know and would help without question: a boss, a colleague, a relative, a teacher, a community leader. The message asks for a small favor, then for gift cards, then for photos of the codes on the back.</p><p>Gift card codes work like cash. Once the codes are sent, the value is spent within minutes and is very hard to get back. That, and the fact that buying a few cards does not look unusual, is why scammers ask for them.</p><p>These emails often start with no request at all, just a short line to get a reply. A typical opening: <em>\"Are you available? I need a quick favor and can't talk on the phone right now.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>The display name is someone you know, but the address behind it is not theirs.</li><li>The address is on a free personal mail service, even though the person would normally write from work.</li><li>The first message is short and vague, and only asks whether you are free.</li><li>The sender says they cannot take a call.</li><li>It asks you to keep it quiet, often as a \"surprise\" for staff or clients.</li><li>It asks for gift cards and for the codes to be photographed and sent.</li><li>It promises to pay you back later.</li><li>Replies go to a different address than the visible one.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not reply to the email.</li><li>Check with the real person another way, such as a phone number you already have or by speaking to them directly.</li><li>Do not buy the cards. If you already did, do not send the codes.</li><li>If you sent codes, contact the card's issuer through its official site straight away. Sometimes unspent value can be frozen.</li><li>Tell colleagues or family, since the same message has probably gone to them too.</li><li>Report the message as junk in your mail app.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles gift card scams",
+      "html": "<p>Gift-card requests are named in Coincide's <strong>scam</strong> verdict, which is always caught. By default the message is moved to the Junk mailbox of the account it came into.</p><p>This scam relies on a borrowed name, so header facts carry a lot of weight. Coincide checks these in code and gives them to the model:</p><ul><li>Whether the mail was sent from a free personal mail address.</li><li>Whether the Reply-To is on a different domain than the sender.</li><li>SPF, DKIM and DMARC results, which can show a forged sender.</li><li>Whether the message is a real reply inside an existing thread, or a \"Re:\" that replies to nothing.</li></ul>"
+    },
+    {
+      "h2": "A known hard case",
+      "html": "<p>The opening email can be one short line with no mention of gift cards. That gives any filter very little to go on. Coincide is built to catch these, and the header facts above help, but no model is perfect, and a first message may reach your Inbox.</p><p>You can add to what Coincide knows. Write a rule of your own in a plain sentence, for example that your manager only ever writes from your company's domain. If a message is caught late in a thread, add the sender to Always Spam from Activity.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why do scammers ask for gift cards?",
+      "a": "The codes can be spent or resold right away, and they are very hard to trace or reverse once shared."
+    },
+    {
+      "q": "The email really looks like my boss. How do I check?",
+      "a": "Look at the full address, not the display name, and confirm by a channel you already use with them, such as a call or in person."
+    }
+  ],
+  "related": [
+    "features/scam-detection",
+    "features/custom-rules",
+    "spam/fake-invoices",
+    "use-cases/small-teams"
+  ]
+}

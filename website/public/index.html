@@ -17,24 +17,23 @@
 <meta name="theme-color" content="#8b1e2d">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
 {"@type":"SoftwareApplication","name":"Coincide","operatingSystem":"macOS 26 or later","applicationCategory":"UtilitiesApplication","description":"Open-source AI spam filter for Apple Mail.","url":"https://coincide.dev/","downloadUrl":"https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Apoorv Darshan","url":"https://apoorvdarshan.com"}},
 {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Coincide is free and open source. With Apple Intelligence or a local model there is nothing to pay at all. With a hosted service you pay that service for what your own key uses."}},{"@type":"Question","name":"Does my mail leave my Mac?","acceptedAnswer":{"@type":"Answer","text":"Only if you choose a model that runs somewhere else. Apple Intelligence, Ollama and LM Studio keep every message on your Mac or your network. A hosted service or a command-line tool receives each new message's sender, subject, a few headers and, unless you turn it off, its text."}},{"@type":"Question","name":"Which mail accounts does it work with?","acceptedAnswer":{"@type":"Answer","text":"Every account you have in Apple Mail: iCloud, Gmail, Outlook, Exchange, Fastmail or your own server. Mail itself does the moving, so Coincide never needs your account password."}},{"@type":"Question","name":"Does it work on iPhone?","acceptedAnswer":{"@type":"Answer","text":"Mail on iPhone has no extensions, so the filtering happens on your Mac. Once the Mac moves a message to Junk, your iPhone shows it in Junk too, because the move happens on the mail server."}},{"@type":"Question","name":"What if it gets one wrong?","acceptedAnswer":{"@type":"Answer","text":"Open Activity to see why it decided what it did, then add the sender to Never Spam with one click. You can also start in Watch Only, which flags unwanted mail and moves nothing, until you trust it."}},{"@type":"Question","name":"What happens when the model is down?","acceptedAnswer":{"@type":"Answer","text":"The message stays in your Inbox. Nothing is ever moved on a failed or unreadable answer. You can also set a fallback model that is asked when the first one fails."}},{"@type":"Question","name":"Why is the app not sandboxed?","acceptedAnswer":{"@type":"Answer","text":"So it can ask macOS whether the extension is switched on in Mail and run command-line tools for you. The Mail extension, which is the only part that reads your mail, is sandboxed."}},{"@type":"Question","name":"Which Macs does it run on?","acceptedAnswer":{"@type":"Answer","text":"Any Mac on macOS 26 or later. Apple Intelligence needs Apple silicon and has to be turned on in System Settings. The other models work without it."}}]}]}</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
-  <nav class="main" aria-label="Main">
-    <a href="/#catches">What it catches</a>
-    <a href="/#models">Models</a>
-    <a href="/#install">Install</a>
-    <a href="/#faq">FAQ</a>
-    <a href="https://github.com/apoorvdarshan/coincide">GitHub</a>
-  </nav>
-  <a class="btn primary small" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
 </div></header>
-<main>
+<main id="main">
 
 <section class="hero"><div class="wrap">
   <img class="seal" src="/icon.png" alt="Coincide" width="112" height="112">
@@ -124,6 +123,11 @@
   </div>
 </div></section>
 
+<section id="explore"><div class="wrap">
+  <div class="head"><span class="eyebrow">Learn more</span><h2>Everything, in detail.</h2></div>
+  <div class="explore"><a class="card link" href="/features"><h3>Features</h3><p>What Coincide does, one piece at a time.</p></a><a class="card link" href="/models"><h3>Models</h3><p>Every model Coincide can use, and how to set each one up.</p></a><a class="card link" href="/accounts"><h3>Mail accounts</h3><p>Using Coincide with the accounts you have in Apple Mail.</p></a><a class="card link" href="/guides"><h3>Guides</h3><p>Step-by-step help, from installing to fixing a wrong call.</p></a><a class="card link" href="/spam"><h3>Spam types</h3><p>The kinds of unwanted mail, how to spot each, and how Coincide handles it.</p></a><a class="card link" href="/compare"><h3>Compare</h3><p>How Coincide differs from other ways to filter mail on a Mac.</p></a><a class="card link" href="/use-cases"><h3>Use cases</h3><p>Who Coincide suits, and the settings that fit.</p></a><a class="card link" href="/blog"><h3>Blog</h3><p>Notes from building Coincide.</p></a></div>
+</div></section>
+
 <section id="faq"><div class="wrap narrow">
   <div class="head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
   <details><summary>Is it really free?</summary><p>Yes. Coincide is free and open source. With Apple Intelligence or a local model there is nothing to pay at all. With a hosted service you pay that service for what your own key uses.</p></details>
@@ -145,15 +149,16 @@
 
 </main>
 <footer class="site"><div class="wrap">
-  <a class="brand" href="/" style="font-size:1.05rem"><img src="/icon.png" alt="" width="26" height="26" style="width:26px;height:26px">Coincide</a>
-  <a href="/privacy">Privacy</a>
-  <a href="/terms">Terms</a>
-  <a href="https://github.com/apoorvdarshan/coincide">GitHub</a>
-  <a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a>
-  <a href="https://x.com/apoorvdarshan">X</a>
-  <a href="https://www.instagram.com/apoorvxi">Instagram</a>
-  <a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a>
-  <span class="right">Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></span>
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
 </div></footer>
 </body>
 </html>

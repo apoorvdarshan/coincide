@@ -1,0 +1,39 @@
+{
+  "title": "A spam filter for small teams on Macs - Coincide",
+  "description": "Using Coincide in a small team: what each Mac needs, how shared mailboxes behave, and the invoice and impersonation mail it is built to catch.",
+  "h1": "Coincide for small teams",
+  "lede": "Coincide is an app for one Mac, not a team service. A small team can still use it well if everyone knows how it behaves with shared mailboxes.",
+  "sections": [
+    {
+      "h2": "What a team should know first",
+      "html": "<p>Coincide has no account and no server of its own. Settings, API keys and history stay on each person's Mac. That keeps it simple and private, and it means there is nothing to manage centrally. Each person installs the app, turns on the extension in Mail and chooses a model.</p><p>It works only with Apple Mail on the Mac, on macOS 26 or later. There is no iPhone or iPad app, and no Windows or Linux version. Teammates who read mail in another app are not covered.</p>"
+    },
+    {
+      "h2": "Shared mailboxes",
+      "html": "<p>Many small teams share an address such as a support or accounts mailbox. Coincide works with every account set up in Apple Mail, and Mail does the moving. For IMAP, iCloud, Gmail and Exchange accounts the move happens on the mail server, so other devices show the message in Junk too.</p><p>In practice, a decision made on one teammate's Mac is seen by everyone who has that mailbox. Agree on a few things:</p><ul><li>Who runs Coincide on the shared mailbox. One Mac with Mail running is enough to do the filtering.</li><li>Whether cold pitches are caught. That switch, the rules and the sender lists live on each Mac, so two people can have different settings.</li><li>Who looks in the shared Junk mailbox now and then. No model is perfect.</li></ul><p>Mail offers a message to the extension when it downloads it, and mail that arrives while that Mac is asleep may not be offered.</p>"
+    },
+    {
+      "h2": "The mail that costs teams money",
+      "html": "<p>Small companies are targets for mail that pretends to come from inside or from a supplier.</p><ul><li>Fake invoices and payment requests, and gift-card requests, are <a href=\"/features/scam-detection\">scams</a>.</li><li>Mail pretending to be a colleague or a real service to steal a password or code, including fake document-shared notices, is <a href=\"/features/phishing-protection\">phishing</a>.</li></ul><p>Coincide checks for a well-known brand in the display name on an unrelated domain, mail sent from a free personal address, and a Reply-To on a different domain than the sender. Both verdicts are always caught.</p>"
+    },
+    {
+      "h2": "Choosing a model as a team",
+      "html": "<p>Company mail holds customer details, so decide together where it may go.</p><ul><li>Apple Intelligence, Ollama and LM Studio keep mail on the Mac or local network.</li><li>With a hosted service through an API key, what happens to the mail there is governed by that service. Check its terms against your own obligations.</li><li>You can switch off sending message text on the Rules page. Attachments are never sent.</li></ul><p><a href=\"/guides/keep-mail-private\">The most private setup</a> lists every option.</p>"
+    },
+    {
+      "h2": "Rolling it out",
+      "html": "<p>Have one person run it first in <a href=\"/features/watch-only\">Watch Only mode</a>, where unwanted mail is flagged orange and nothing moves. Once the decisions on the Activity page look right, share the rules and Never Spam entries that worked so others can enter the same ones. Add your customers' and suppliers' domains to Never Spam early.</p><p>If your team uses <a href=\"/accounts/exchange\">Exchange</a> or several accounts each, see the account pages for details.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there a team plan or admin console?",
+      "a": "No. Coincide is a free, open-source app with no account and no server of its own. Each Mac has its own settings."
+    },
+    {
+      "q": "Does everyone on a shared mailbox need Coincide?",
+      "a": "For server-based accounts the move to Junk happens on the mail server, so others with that mailbox see the result. The Mac doing the filtering needs Mail running."
+    }
+  ],
+  "related": ["accounts/multiple-accounts", "accounts/exchange", "guides/keep-mail-private", "features/scam-detection"]
+}

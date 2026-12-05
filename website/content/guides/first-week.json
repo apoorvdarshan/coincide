@@ -1,0 +1,39 @@
+{
+  "title": "Your first week with Coincide - Coincide",
+  "description": "A careful way to start: run in Watch Only, read the reasons in Activity, adjust rules, then let Coincide move mail to Junk.",
+  "h1": "Your first week with Coincide",
+  "lede": "No model is perfect, so it makes sense to watch what Coincide would do before you let it move mail. Here is a simple routine for the first week.",
+  "sections": [
+    {
+      "h2": "Day one: start in Watch Only",
+      "html": "<p>The default action is Move to Junk. If you would like to see the decisions first, switch to Watch Only.</p><ol><li>Open Coincide and go to the Rules page.</li><li>Choose Watch Only.</li></ol><p>In Watch Only, unwanted mail is flagged orange and nothing is moved. Everything stays in your Inbox, so a wrong decision costs you nothing.</p><p>Before real mail arrives, you can try the Test page. Paste a message's raw source or open an .eml file and see the verdict. Nothing is moved from there either.</p>"
+    },
+    {
+      "h2": "During the week: read Activity",
+      "html": "<p>The Activity page lists every decision with its reason. Each message gets one of five verdicts: legitimate, cold pitch, spam, scam, or phishing, with a one-sentence reason.</p><ol><li>Open Activity once a day.</li><li>Use search and the filters to look at the mail that was flagged.</li><li>Read the reason for anything that surprises you.</li></ol><p>The Overview page also shows counts for the last 7 days and your recent decisions, which gives you a quick picture of how much is being caught.</p>"
+    },
+    {
+      "h2": "Fix what it gets wrong",
+      "html": "<p>Coincide does not learn from your corrections automatically. You steer it yourself, in three ways:</p><ul><li><strong>Sender lists.</strong> From Activity, add a sender to Never Spam or Always Spam. The lists take addresses or domains, and an address wins over its domain.</li><li><strong>Your own rules.</strong> On the Rules page, write rules in plain sentences. See <a href=\"/guides/write-rules\">how to write rules</a>.</li><li><strong>Cold pitches.</strong> If you want unsolicited sales and outreach mail to reach you, switch off catching cold pitches on the Rules page. Spam, scams and phishing are always caught.</li></ul>"
+    },
+    {
+      "h2": "When you trust it: switch to Move to Junk",
+      "html": "<ol><li>Go to the Rules page.</li><li>Choose Move to Junk.</li></ol><p>From now on, unwanted mail goes to that account's Junk mailbox. For IMAP, iCloud, Gmail and Exchange accounts the move happens on the mail server, so your other devices show the message in Junk too.</p>"
+    },
+    {
+      "h2": "Keep looking in Junk",
+      "html": "<p>Make a habit of looking in Junk now and then. If a wanted message ends up there, follow <a href=\"/guides/rescue-mail-from-junk\">the rescue guide</a>. If spam stays in the Inbox, see <a href=\"/guides/missed-spam\">the missed spam guide</a>.</p><p>One more thing to check in the first week: mail marked Not Checked. With Apple Intelligence, some messages are declined and stay in the Inbox. <a href=\"/guides/not-checked\">This guide</a> explains what to do about them.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to use Watch Only first?",
+      "a": "No. Move to Junk is the default and you can leave it that way. Watch Only is there if you want to see the decisions before any mail is moved."
+    },
+    {
+      "q": "How far back does Activity go?",
+      "a": "Activity keeps the most recent 500 decisions, on your Mac only."
+    }
+  ],
+  "related": ["features/watch-only", "features/activity-log", "guides/write-rules", "guides/rescue-mail-from-junk"]
+}

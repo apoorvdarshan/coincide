@@ -1,0 +1,48 @@
+{
+  "title": "Use any OpenAI-compatible server with Coincide",
+  "description": "Point Coincide at any OpenAI-compatible server address: a self-hosted model, a company gateway, or another provider.",
+  "h1": "Use any OpenAI-compatible server with Coincide",
+  "lede": "If a service speaks the OpenAI API format, Coincide can use it. Enter its address, a key if it needs one, and a model name.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>Many model servers and hosted services accept requests in the same format as OpenAI's API. Coincide has an option for exactly that: any OpenAI-compatible server address. It covers providers Coincide does not list by name, a server you host yourself, or a gateway your company runs.</p><p>Ollama and LM Studio work the same way underneath, but they have their own entries with the default addresses filled in. Use <a href=\"/models/ollama\">Ollama</a> or <a href=\"/models/lm-studio\">LM Studio</a> for those.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Open the Model page in Coincide and choose the OpenAI-compatible option.</li><li>Enter the server address your service documents for its OpenAI-compatible API.</li><li>Paste the key, if the service uses one.</li><li>Click Connect to load the service's model list, then pick a model or type its name.</li></ol><p>Coincide does not recommend model names. The right name is whatever your server calls the model.</p>"
+    },
+    {
+      "h2": "The address rule",
+      "html": "<p>Coincide accepts plain <code>http</code> only for this Mac and for <code>.local</code> names. Every other address must be <code>https</code>.</p><ul><li>A server on the same Mac: <code>http</code> is fine.</li><li>A machine on your network reached by a <code>.local</code> name: <code>http</code> is fine.</li><li>Anything else, including a server on the internet or one reached by a raw network address: it needs <code>https</code>.</li></ul><p>The reason is simple. The request contains part of your mail and possibly a key, and neither should travel unencrypted beyond your own machine or local network.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>To the address you entered, and nowhere else. Coincide has no server of its own. For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><p>If the server is yours, the mail stays under your control. If it belongs to a hosted service, what happens to the mail there is governed by that service. A key you enter is stored on the Mac in a file only your user account can read.</p>"
+    },
+    {
+      "h2": "Cost, speed and reliability",
+      "html": "<p>Coincide is free. A hosted service will bill you on its own terms. Your own server costs whatever it costs you to run.</p><p>Coincide has no speed figures for servers it does not know. Servers also differ in how closely they follow the format. If the server fails, times out, or returns an answer Coincide cannot read, the message stays in the Inbox and nothing is moved. Paste a few messages into the <a href=\"/features/test-an-email\">Test page</a> first. If a verdict and reason come back there, the connection works.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Choose this option when your provider is not on Coincide's list, when you run your own model server, or when your workplace requires requests to go through its own gateway. If your provider is listed by name, use its own entry instead. There is less to type.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does Coincide refuse my http address?",
+      "a": "Plain http is accepted only for this Mac and .local names. Any other address must use https."
+    },
+    {
+      "q": "Do I have to enter a key?",
+      "a": "Only if your server needs one. Local servers such as Ollama and LM Studio need none."
+    }
+  ],
+  "related": [
+    "models/ollama",
+    "models/lm-studio",
+    "models/openrouter",
+    "features/test-an-email"
+  ]
+}

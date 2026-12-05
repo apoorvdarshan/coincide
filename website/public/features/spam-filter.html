@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI spam filter for Apple Mail on the Mac - Coincide</title>
+<meta name="description" content="How Coincide catches bulk spam in Apple Mail: what counts as spam, what stays in your Inbox, and what happens when the model cannot answer.">
+<link rel="canonical" href="https://coincide.dev/features/spam-filter">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="AI spam filter for Apple Mail on the Mac - Coincide">
+<meta property="og:description" content="How Coincide catches bulk spam in Apple Mail: what counts as spam, what stays in your Inbox, and what happens when the model cannot answer.">
+<meta property="og:url" content="https://coincide.dev/features/spam-filter">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide delete spam?", "acceptedAnswer": {"@type": "Answer", "text": "No. It tells Mail to move unwanted mail to that account's Junk mailbox. It does not delete mail, unsubscribe you or reply to senders."}}, {"@type": "Question", "name": "Will it move newsletters I signed up for?", "acceptedAnswer": {"@type": "Answer", "text": "Newsletters and promotions you plausibly signed up for count as legitimate. If one is moved by mistake, add the sender to Never Spam."}}, {"@type": "Question", "name": "Does it work on my iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "There is no iPhone or iPad app, because Mail there has no extensions. Filtering happens on the Mac. For server-based accounts, the message shows in Junk on your other devices too."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"A spam filter for Apple Mail that reads the message","item":"https://coincide.dev/features/spam-filter"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>A spam filter for Apple Mail that reads the message</h1>
+
+<p class="lede">Coincide is a free, open-source Mac app with a Mail extension. A language model you choose reads each new Inbox message, and bulk junk goes to that account's Junk mailbox.</p>
+<h2>What Coincide calls spam</h2><p>Coincide gives every message one of five verdicts: legitimate, cold pitch, spam, scam or phishing. The spam verdict is for bulk junk that is annoying but is not trying to steal from you:</p><ul><li>Pills, gambling and adult mail</li><li>Crypto promotions</li><li>Fake giveaways</li><li>Newsletters you never signed up for</li></ul><p>Mail that tries to trick you out of money is a <a href="/features/scam-detection">scam</a>, and mail that pretends to be a real company to steal a password or card is <a href="/features/phishing-protection">phishing</a>. Those have their own verdicts. Spam, scam and phishing are always caught. Only cold pitches can be switched off.</p><h2>How a message gets sorted</h2><p>Mail calls the Coincide extension as each new Inbox message downloads. Before the model is asked anything, Coincide's code checks a set of <a href="/features/checked-facts">facts about the message</a>, such as whether it carries an unsubscribe header, which means bulk mail, and whether SPF, DKIM and DMARC passed. The model receives those facts along with the sender, recipients, subject, a few delivery headers and the first part of the message text.</p><p>The model returns a verdict and a one-sentence reason. If the verdict is spam, Coincide tells Mail to move the message to that account's Junk mailbox. Mail does the moving, so Coincide works with every account set up in Apple Mail and never needs an account password.</p><h2>What stays in your Inbox</h2><p>Bulk mail is not automatically spam. Newsletters and promotions you plausibly signed up for count as legitimate. So do receipts, account and security notices from services you use, personal mail and replies in a conversation.</p><p>If a newsletter you want keeps landing in Junk, add its address or domain to <a href="/features/sender-lists">Never Spam</a>. If one you do not want keeps getting through, add it to Always Spam. Coincide does not unsubscribe you from anything and does not delete mail. It only moves messages to Junk.</p><h2>When the model cannot answer</h2><p>If the model fails, times out or gives an answer Coincide cannot read, the message stays in the Inbox. Nothing is moved on a failed answer. You can set a <a href="/features/fallback-model">fallback model</a> to be asked when the first one fails.</p><p>No model is perfect, so look in Junk now and then. The <a href="/features/activity-log">Activity page</a> lists every decision with its reason, which makes a wrong call easy to find.</p><h2>What you need</h2><p>Coincide requires macOS 26 or later and runs on Apple silicon and Intel Macs. Filtering happens on the Mac, and Mail must be running there. For IMAP, iCloud, Gmail and Exchange accounts the move happens on the mail server, so your other devices show the message in Junk too. See <a href="/guides/install">the install guide</a> to get started.</p>
+<h2>Questions</h2><details><summary>Does Coincide delete spam?</summary><p>No. It tells Mail to move unwanted mail to that account's Junk mailbox. It does not delete mail, unsubscribe you or reply to senders.</p></details><details><summary>Will it move newsletters I signed up for?</summary><p>Newsletters and promotions you plausibly signed up for count as legitimate. If one is moved by mistake, add the sender to Never Spam.</p></details><details><summary>Does it work on my iPhone?</summary><p>There is no iPhone or iPad app, because Mail there has no extensions. Filtering happens on the Mac. For server-based accounts, the message shows in Junk on your other devices too.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/scam-detection"><span class="eyebrow">Features</span><h3>Catch scam email before you read it</h3><p>Coincide gives scam email its own verdict: fake invoices, advance-fee stories, gift-card requests, blackmail and more, moved to Junk with a reason.</p></a><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/guides/install"><span class="eyebrow">Guides</span><h3>Install Coincide</h3><p>Three ways to install Coincide: download the app, use Homebrew, or use npm. Then turn it on in Apple Mail.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

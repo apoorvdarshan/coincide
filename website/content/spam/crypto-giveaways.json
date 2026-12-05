@@ -1,0 +1,34 @@
+{
+  "title": "Crypto giveaway and investment scam emails",
+  "description": "Crypto giveaways and investment emails promise free coins or sure returns. Learn the signs, what to do, and how Coincide sorts them.",
+  "h1": "Crypto giveaway and investment emails",
+  "lede": "Send a little, get double back. Claim your airdrop. Join a platform with guaranteed daily returns. None of it is what it says.",
+  "sections": [
+    {
+      "h2": "What these emails are",
+      "html": "<p>They come in three main kinds. Giveaway emails say a company or a famous person is handing out coins, and that you must send some first or connect your wallet to claim. Investment emails promote a trading platform, a bot or a new token with returns that cannot be real. Recovery emails claim there is an unclaimed balance waiting in an account in your name.</p><p>The sender wants your coins, your wallet's recovery phrase, or a deposit into a platform you will never be able to withdraw from. Crypto payments generally cannot be reversed, which is why scammers prefer them.</p><p>A typical subject: <em>\"Your wallet is eligible: claim 0.5 BTC before the event closes tonight\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>It asks you to send coins first to \"verify\" your address and receive more back.</li><li>It asks for your recovery phrase or private key. Nobody legitimate ever needs these.</li><li>It asks you to connect your wallet to a site you reached from the email.</li><li>Returns are guaranteed, or described as risk free.</li><li>A celebrity or a well-known company is named as the giver.</li><li>There is a countdown or a limited number of places.</li><li>The link uses look-alike characters or a domain close to, but not, a real one.</li><li>It mentions an account or balance you never opened.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not click the link and do not connect a wallet.</li><li>Never type a recovery phrase into a page you reached from an email.</li><li>Do not send a \"verification\" payment.</li><li>Do not reply.</li><li>If a real exchange or wallet you use is named, open its app or type its address yourself and look for notices there.</li><li>Report the message as junk in your mail app.</li></ul><p>This page describes how to recognize unwanted mail. It is not investment advice.</p>"
+    },
+    {
+      "h2": "How Coincide sorts crypto mail",
+      "html": "<p>Crypto mail can fall under three of Coincide's verdicts, depending on what it does:</p><ul><li><strong>Spam</strong> covers bulk crypto promotions and fake giveaways.</li><li><strong>Scam</strong> covers investment and crypto schemes that ask for money.</li><li><strong>Phishing</strong> covers mail that pretends to be a real company or service to steal a password or code, or to get a link opened.</li></ul><p>All three are always caught, and with the default setting all three end in the same place: that account's Junk mailbox. The difference shows in the one-sentence reason in Activity.</p>"
+    },
+    {
+      "h2": "The facts checked in code",
+      "html": "<p>Before asking the model, Coincide checks where the links in a message lead, whether that differs from the sender's site, and whether the links use raw-number addresses or look-alike characters. It also checks for a well-known brand name in the display name while the address is on an unrelated domain, and reads the SPF, DKIM and DMARC results. An unsubscribe header marks the message as bulk mail.</p><p>Coincide is built to catch these, but no model is perfect. Real notices from an exchange you use count as legitimate, so if one is misfiled, add its domain to Never Spam, and look in Junk now and then.</p>"
+    }
+  ],
+  "related": [
+    "features/scam-detection",
+    "features/spam-filter",
+    "spam/lottery-and-inheritance-scams",
+    "features/checked-facts"
+  ]
+}

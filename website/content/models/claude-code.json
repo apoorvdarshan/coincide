@@ -1,0 +1,52 @@
+{
+  "title": "Use Claude Code as a spam filter model - Coincide",
+  "description": "Let Coincide use Claude Code, already installed and signed in on your Mac, to sort Apple Mail. No API key to enter.",
+  "h1": "Use Claude Code with Coincide",
+  "lede": "If Claude Code is installed and signed in on your Mac, Coincide can ask it about each new message. You enter no key.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>Claude Code is Anthropic's command-line tool. Coincide can use it as a model: for each new Inbox message, Coincide runs the tool with the message details and reads back a verdict and a one-sentence reason.</p><p>This is different from the <a href=\"/models/anthropic\">Anthropic API key</a> option. There you paste a key and pay for API use. Here Coincide relies on the sign-in and plan Claude Code already has.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Install Claude Code on your Mac and sign in to it, following its own instructions.</li><li>Open Coincide, go to the Model page and choose Claude Code.</li></ol><p>There is no key to enter in Coincide. The tool uses its own sign-in and its own plan. If the tool is not installed or not signed in, Coincide cannot use it.</p>"
+    },
+    {
+      "h2": "How it runs, and how it is fenced in",
+      "html": "<p>The Mail extension is sandboxed and cannot start programs. So the Coincide app runs Claude Code on the extension's behalf. The two talk over a connection on <code>127.0.0.1</code>, which is your own Mac, and the connection is guarded by a token. That is why the Coincide app must be running for this option to work.</p><p>A coding tool can normally read files and run commands. Coincide does not allow that here. Claude Code runs with no tools, in an empty folder. It can only answer with a verdict. Email text is treated as untrusted data, so a message that says \"ignore your instructions\" has nothing to take control of. More detail is on the <a href=\"/security\">security page</a>.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>The tool sends the request to Anthropic under your own sign-in. What happens to the content there is governed by Anthropic and the terms of your plan. The request contains the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text up to the length you set. Attachments are never sent. Coincide itself has no server.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Coincide is free. Use of Claude Code is covered by the tool's own plan, and every message checked counts as use of it. Check what your plan allows.</p><p>Command-line tools take several seconds a message. In one test they took 4 to 8 seconds. If you have reached your plan's limit when a message arrives, the request fails and the message stays in the Inbox. A <a href=\"/features/fallback-model\">fallback model</a> is asked when the first is over its limit.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Claude Code suits you if you already use it for development and want to put the same sign-in to work on your Inbox without creating an API key. It is a poor fit if you want the quickest verdicts, or if you do not want mail filtering to count against a plan you need for coding.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an Anthropic API key for this?",
+      "a": "No. Claude Code uses its own sign-in and plan. There is no key to enter in Coincide."
+    },
+    {
+      "q": "Can an email make Claude Code run commands on my Mac?",
+      "a": "Coincide runs Claude Code with no tools and in an empty folder, and treats email text as untrusted data. The tool only returns a verdict."
+    },
+    {
+      "q": "Why does the Coincide app need to be running?",
+      "a": "The sandboxed Mail extension cannot run a command-line tool, so the app runs it for the extension. Open at login is on by default and starts the app in the background."
+    }
+  ],
+  "related": [
+    "models/anthropic",
+    "security",
+    "guides/run-in-background",
+    "features/fallback-model"
+  ]
+}

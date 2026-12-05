@@ -1,0 +1,39 @@
+{
+  "title": "A spam filter for freelancers on the Mac - Coincide",
+  "description": "Freelancers need new client enquiries and get fake invoices and agency pitches instead. How to tune Coincide so real work reaches your Inbox.",
+  "h1": "Coincide for freelancers",
+  "lede": "A freelancer's next client is a stranger. So is the agency offering to outsource your work, and the person sending a fake invoice. Here is how to set Coincide up for that.",
+  "sections": [
+    {
+      "h2": "Why freelance mail is hard to filter",
+      "html": "<p>Most people can treat mail from strangers with suspicion. You cannot, because enquiries from people you have never met are how you get work. At the same time, a public portfolio and a contact address attract a steady flow of outsourcing offers, SEO and web design pitches, and backlink and guest-post requests.</p><p>There is also mail about money. You send invoices and receive payment notices, which makes fake ones harder to spot at a glance.</p>"
+    },
+    {
+      "h2": "Tell Coincide what an enquiry looks like",
+      "html": "<p>Coincide's cold pitch verdict is for unsolicited sales and outreach from strangers. A real client enquiry is someone wanting to buy from you, not sell to you, but it does arrive unsolicited. Do not leave that distinction to chance.</p><p>On the Rules page you can write <a href=\"/features/custom-rules\">rules in plain sentences</a>. Describe your work and what a wanted enquiry is. This is an example, so word yours to fit:</p><ul><li><em>I am a freelance illustrator. Anyone asking about hiring me, my rates or my availability is wanted.</em></li></ul><p>If a stream of cold pitches is the smaller problem for you, you can also switch cold pitches off entirely. Spam, scams and phishing are still caught.</p>"
+    },
+    {
+      "h2": "Protect your clients' mail",
+      "html": "<p>Add each client's address or domain to <a href=\"/features/sender-lists\">Never Spam</a>. A domain entry covers everyone at the company, including the accounts person you have not heard from yet. You can add a sender from the Activity page instead of typing the address.</p><p>Replies in a conversation count as legitimate, and Coincide checks in code whether a message is a real reply in an existing thread.</p>"
+    },
+    {
+      "h2": "Fake invoices and payment requests",
+      "html": "<p>Fake invoices and payment requests get the scam verdict. Fake payment-failed notices that pretend to be a real service are phishing. Coincide checks facts that matter for both: a known brand name on an unrelated domain, a Reply-To on a different domain than the sender, links that lead somewhere other than the sender's site, and SPF, DKIM and DMARC failures.</p><p>Real receipts and account notices from services you use count as legitimate. See <a href=\"/spam/fake-invoices\">fake invoices</a> for what this mail looks like.</p>"
+    },
+    {
+      "h2": "Cost and setup",
+      "html": "<p>Coincide is free and open source. It has no account and no subscription of its own. What you may pay for is the model:</p><ul><li>Apple Intelligence is free, runs on the Mac and needs no key. It needs Apple silicon.</li><li>Ollama and LM Studio run local models with no key.</li><li>With your own API key, or a command-line tool such as Claude Code, usage falls under that service's plan.</li></ul><p>Client work can be confidential. Apple Intelligence and local models keep mail on the Mac. Attachments are never sent to any model.</p><p>Start in <a href=\"/features/watch-only\">Watch Only mode</a>, where unwanted mail is flagged orange and nothing moves, until you are sure no enquiry is being caught.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Could Coincide send a new client's first email to Junk?",
+      "a": "No model is perfect, so it is possible. Write a rule describing the enquiries you want, start in Watch Only mode, and look in Junk now and then."
+    },
+    {
+      "q": "Does Coincide cost anything?",
+      "a": "The app is free and open source. Apple Intelligence is free too. If you use your own API key or a command-line tool, that service's pricing applies."
+    }
+  ],
+  "related": ["features/custom-rules", "spam/fake-invoices", "features/sender-lists", "guides/choose-a-model"]
+}

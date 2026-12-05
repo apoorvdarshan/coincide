@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>&quot;Just following up&quot; emails and fake Re: subjects</title>
+<meta name="description" content="Automated follow-up emails pretend to continue a conversation you never had. Learn the signs and how Coincide checks for a faked &quot;Re:&quot;.">
+<link rel="canonical" href="https://coincide.dev/spam/follow-up-emails">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="&quot;Just following up&quot; emails and fake Re: subjects">
+<meta property="og:description" content="Automated follow-up emails pretend to continue a conversation you never had. Learn the signs and how Coincide checks for a faked &quot;Re:&quot;.">
+<meta property="og:url" content="https://coincide.dev/spam/follow-up-emails">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Follow-up emails from strangers","item":"https://coincide.dev/spam/follow-up-emails"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Follow-up emails from strangers</h1>
+
+<p class="lede">&quot;Bumping this to the top of your inbox.&quot; You never answered the first one, and you were never going to.</p>
+<h2>What these emails are</h2><p>Outreach tools send follow-ups automatically. If you do not answer the first cold email, a second goes out a few days later, then a third and a fourth, each a little more insistent. The sender did not write them one by one. A schedule did.</p><p>The point is to wear you down into replying. To get opened, many follow-ups put "Re:" at the start of the subject, so the message looks like part of a conversation you were already in.</p><p>A typical example: <em>"Re: Quick question"</em> followed by <em>"Just floating this back up in case it got buried."</em></p><h2>Signs to look for</h2><ul><li>The subject starts with "Re:" or "Fwd:" but you never wrote to this person.</li><li>It refers to "my last email" or "my previous note".</li><li>It quotes the sender's own earlier message underneath, not anything from you.</li><li>It is one or two lines long and asks if you "had a chance to look".</li><li>It offers an exit phrased as a question, such as asking whether to close your file.</li><li>Messages arrive at regular gaps of a few days.</li><li>The tone shifts from friendly to guilt, or to a "last attempt".</li></ul><h2>What to do with one</h2><ul><li>Do not reply to stop them. In many tools a reply of any kind moves you to a different sequence instead of ending it.</li><li>Block the sender or mark the message as junk.</li><li>If the first email came from a real business with an unsubscribe link, using it once is reasonable.</li><li>Before you ignore a "Re:" from a name you half recognize, check whether you really did write to them.</li></ul><h2>How Coincide tells a real reply from a faked one</h2><p>This is one of the facts Coincide checks in code. For each message it works out whether it is a real reply inside an existing thread, or whether the subject starts with "Re:" but the message is not a reply to anything. The result is given to the model along with the sender, subject and text.</p><p>That matters in both directions. Replies in a conversation are part of what Coincide treats as <strong>legitimate</strong>, so a real answer to your own email should stay put. A "Re:" that replies to nothing is a sign of an automated chase. More on this in <a href="/features/checked-facts">the checked facts</a>.</p><h2>The verdict and your options</h2><p>Follow-ups to unsolicited outreach fall under the <strong>cold pitch</strong> verdict and are moved to Junk by default. Each decision in Activity shows the reason in one sentence.</p><p>Catching cold pitches can be switched off under Rules, and your own rules in plain sentences can tune what counts. If one sender keeps chasing, add the address or the whole domain to Always Spam from Activity.</p><p>Coincide is built to catch these chasers, but no model is perfect, so a glance at Junk now and then is still worth it.</p>
+
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/spam/cold-sales-emails"><span class="eyebrow">Spam types</span><h3>Cold sales emails</h3><p>What cold sales emails are, the signs that give them away, what to do with them, and how Coincide files them as cold pitches.</p></a><a class="card link" href="/features/sender-lists"><span class="eyebrow">Features</span><h3>Never Spam and Always Spam</h3><p>Coincide's Never Spam and Always Spam lists take addresses or whole domains. An address wins over its domain. Add senders from the Activity page.</p></a><a class="card link" href="/features/cold-pitch-blocker"><span class="eyebrow">Features</span><h3>Block cold pitches, or let them through</h3><p>Coincide moves unsolicited sales and outreach email to Junk: lead generation, SEO, guest posts, mass recruiter mail. One switch turns it off.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

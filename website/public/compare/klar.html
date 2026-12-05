@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coincide vs Klar</title>
+<meta name="description" content="Coincide and Klar are both free Mail extensions for the Mac. A factual comparison of how each classifies mail, what each needs, and when Klar fits better.">
+<link rel="canonical" href="https://coincide.dev/compare/klar">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Coincide vs Klar">
+<meta property="og:description" content="Coincide and Klar are both free Mail extensions for the Mac. A factual comparison of how each classifies mail, what each needs, and when Klar fits better.">
+<meta property="og:url" content="https://coincide.dev/compare/klar">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide come with its own model?", "acceptedAnswer": {"@type": "Answer", "text": "No. You choose one: Apple Intelligence, a local model through Ollama or LM Studio, your own API key for a hosted service, or a command-line tool."}}, {"@type": "Question", "name": "Can I use Coincide without any mail leaving my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Apple Intelligence, which runs on the Mac, or a local model through Ollama or LM Studio running on the same Mac."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://coincide.dev/compare"},{"@type":"ListItem","position":3,"name":"Coincide vs Klar","item":"https://coincide.dev/compare/klar"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/compare">Compare</a></nav>
+<h1>Coincide vs Klar</h1>
+
+<p class="lede">Both are free Mail extensions for the Mac. Klar classifies mail with a model built into the app. Coincide asks a language model that you choose and set up.</p>
+<h2>What Klar is</h2><p>Klar is a free Mail extension from the Mac App Store. It classifies mail on the Mac with a built-in multilingual classifier model, with no account and no network access.</p><p>It sorts mail into spam, regular mail, marketing and gibberish. It requires macOS 14 and Apple silicon.</p><p>Details about Klar are from its own public pages as of December 2026 and may have changed.</p><h2>What Coincide is</h2><p>Coincide is a free, open-source Mac app that contains a Mail extension. As each new Inbox message downloads, a language model gives it one of five verdicts: legitimate, cold pitch, spam, scam or phishing, with a one-sentence reason. Unwanted mail is moved to that account's Junk mailbox.</p><p>No model ships inside Coincide. You choose one: Apple Intelligence on the Mac, a local model through Ollama or LM Studio, your own API key for a hosted service, or a command-line tool. Whether mail leaves the Mac depends on that choice. With Apple Intelligence nothing leaves the Mac, and with Ollama or LM Studio mail stays on the Mac or local network. With a hosted service, message details are sent to that service.</p><p>Coincide itself has no account, no server and no analytics.</p><h2>Side by side</h2><table><thead><tr><th></th><th>Klar</th><th>Coincide</th></tr></thead><tbody><tr><td>Price</td><td>Free</td><td>Free, open source</td></tr><tr><td>Where you get it</td><td>Mac App Store</td><td>Direct download, Homebrew or npm</td></tr><tr><td>What classifies mail</td><td>A built-in multilingual classifier model</td><td>A language model you choose</td></tr><tr><td>Where it runs</td><td>On the Mac</td><td>On the Mac with Apple Intelligence or a local model; at the service with a hosted one</td></tr><tr><td>Network access</td><td>None</td><td>Depends on the model you choose</td></tr><tr><td>Account</td><td>None</td><td>None for Coincide; a hosted model needs your own API key</td></tr><tr><td>Sorts mail into</td><td>Spam, regular mail, marketing, gibberish</td><td>Legitimate, cold pitch, spam, scam, phishing</td></tr><tr><td>macOS</td><td>14</td><td>26 or later</td></tr><tr><td>Processor</td><td>Apple silicon</td><td>Apple silicon and Intel; Apple Intelligence needs Apple silicon</td></tr></tbody></table><h2>When Klar is the better pick</h2><ul><li>Your Mac runs macOS 14 or 15. Coincide requires macOS 26 or later.</li><li>You want nothing to set up. Klar's model is built in. With Coincide you have to choose a model, and Apple Intelligence has to be turned on in System Settings before you can use it.</li><li>You want an app with no network access at all. Coincide can keep mail on the Mac, but only if you choose Apple Intelligence or a local model, and the app also checks for updates.</li><li>You want marketing mail sorted as its own category. Coincide has no marketing verdict. Newsletters and promotions you plausibly signed up for count as legitimate and stay in the Inbox.</li><li>You prefer to install from the Mac App Store.</li></ul><p>Coincide was first released in December 2026 and is new and little proven.</p><h2>When Coincide may fit</h2><p>Coincide may suit you if you are on macOS 26 and want any of these:</p><ul><li>Scams, phishing and cold sales pitches named as separate verdicts, with a reason for each decision on the <a href="/features/activity-log">Activity</a> page.</li><li>Rules of your own, written in plain sentences. See <a href="/guides/write-rules">writing rules</a>.</li><li>A choice of model, and a fallback model for when the first one fails.</li><li>An Intel Mac, used with a local or hosted model.</li><li>Source code you can read.</li></ul><p>If keeping mail on the Mac matters most to you, read <a href="/guides/keep-mail-private">the most private setup</a>. No model is perfect, so look in Junk now and then with either app.</p>
+<h2>Questions</h2><details><summary>Does Coincide come with its own model?</summary><p>No. You choose one: Apple Intelligence, a local model through Ollama or LM Studio, your own API key for a hosted service, or a command-line tool.</p></details><details><summary>Can I use Coincide without any mail leaving my Mac?</summary><p>Yes. Choose Apple Intelligence, which runs on the Mac, or a local model through Ollama or LM Studio running on the same Mac.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a><a class="card link" href="/models/apple-intelligence"><span class="eyebrow">Models</span><h3>Use Apple Intelligence with Coincide</h3><p>Use Apple Intelligence as the model behind Coincide. Free, no key, and no mail leaves your Mac.</p></a><a class="card link" href="/guides/write-rules"><span class="eyebrow">Guides</span><h3>Write good rules</h3><p>Write plain-sentence rules that tell Coincide how to treat your mail, and know when a sender list is the better fix.</p></a><a class="card link" href="/features/activity-log"><span class="eyebrow">Features</span><h3>See every decision and why it was made</h3><p>Coincide's Activity page lists every decision with a one-sentence reason. Search it, filter it, and add senders to Never Spam or Always Spam.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

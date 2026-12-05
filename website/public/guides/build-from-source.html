@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build Coincide from source - Coincide</title>
+<meta name="description" content="Clone the repository, open it in Xcode 26 or later, and build the Coincide scheme. No provisioning profile is needed.">
+<link rel="canonical" href="https://coincide.dev/guides/build-from-source">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Build Coincide from source - Coincide">
+<meta property="og:description" content="Clone the repository, open it in Xcode 26 or later, and build the Coincide scheme. No provisioning profile is needed.">
+<meta property="og:url" content="https://coincide.dev/guides/build-from-source">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a provisioning profile?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide builds without one."}}, {"@type": "Question", "name": "What license is the code under?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide is open source and the code is public in the repository. See the repository for the current terms."}}, {"@type": "Question", "name": "Which Xcode version do I need?", "acceptedAnswer": {"@type": "Answer", "text": "Xcode 26 or later."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://coincide.dev/guides"},{"@type":"ListItem","position":3,"name":"Build Coincide from source","item":"https://coincide.dev/guides/build-from-source"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a></nav>
+<h1>Build Coincide from source</h1>
+
+<p class="lede">Coincide is open source. If you would like to read the code and run a copy you built yourself, you can. You need Xcode and a few minutes.</p>
+<h2>Why build it yourself</h2><p>Most people should use the released app. It is signed with a Developer ID, notarized by Apple, and updates itself. See <a href="/guides/install">the install guide</a>.</p><p>Building from source makes sense if you want to:</p><ul><li>Check what the code does with your mail before you run it.</li><li>Change something for your own use.</li><li>Work on a fix or an improvement.</li></ul><p>A spam filter reads your email, so being able to inspect it matters. The source is at <a href="https://github.com/apoorvdarshan/coincide">github.com/apoorvdarshan/coincide</a>.</p><h2>What you need</h2><ul><li>A Mac with macOS 26 or later, which is what Coincide requires to run.</li><li>Xcode 26 or later.</li><li>Git, to clone the repository.</li></ul><p>You do not need a provisioning profile.</p><h2>Build steps</h2><ol><li>Clone the repository:<pre><code>git clone https://github.com/apoorvdarshan/coincide</code></pre></li><li>Open the project from the cloned folder in Xcode.</li><li>Select the <code>Coincide</code> scheme.</li><li>Build it.</li></ol><p>The <code>Coincide</code> scheme builds the Mac app, which contains the Mail extension. The README in the repository has the details, and it is the place to look if a step here does not match what you see.</p><h2>Signing settings</h2><p>The signing settings live in <code>Config/Shared.xcconfig</code>. Those are the project's defaults.</p><p>To use your own settings, override them in <code>Config/Local.xcconfig</code> instead of editing the shared file. That keeps your personal signing details separate from the settings the project ships with.</p><p>A copy you build is signed with your settings. It is not the Developer ID signed and notarized release that the download, Homebrew and npm install.</p><h2>After the build</h2><p>A built copy is set up the same way as the released app:</p><ol><li>Open Mail.</li><li>Choose Mail &gt; Settings &gt; Extensions.</li><li>Select Coincide.</li><li>Open Coincide and check that the Overview page shows "Linked to Mail".</li><li>Choose a model on the Model page.</li></ol><p>The Test page is a good first stop. Paste a message's raw source or open an .eml file and see the verdict. Nothing is moved from there, so you can try your build without touching real mail.</p><p>If the extension does not show up or does not link, the checks in <a href="/guides/not-linked-to-mail">the linking guide</a> apply to a source build too.</p>
+<h2>Questions</h2><details><summary>Do I need a provisioning profile?</summary><p>No. Coincide builds without one.</p></details><details><summary>What license is the code under?</summary><p>Coincide is open source and the code is public in the repository. See the repository for the current terms.</p></details><details><summary>Which Xcode version do I need?</summary><p>Xcode 26 or later.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/install"><span class="eyebrow">Guides</span><h3>Install Coincide</h3><p>Three ways to install Coincide: download the app, use Homebrew, or use npm. Then turn it on in Apple Mail.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a><a class="card link" href="/guides/turn-on-in-mail"><span class="eyebrow">Guides</span><h3>Turn on Coincide in Mail</h3><p>Enable the Coincide extension in Mail's settings and confirm the app shows Linked to Mail.</p></a><a class="card link" href="/use-cases/developers"><span class="eyebrow">Use cases</span><h3>Coincide for developers</h3><p>Coincide for developers: use Claude Code, Codex, OpenCode, Ollama or your own API key as the model, install with Homebrew or npm, read the source.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

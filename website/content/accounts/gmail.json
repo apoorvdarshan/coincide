@@ -1,0 +1,48 @@
+{
+  "title": "AI spam filter for Gmail in Apple Mail - Coincide",
+  "description": "Use Coincide with a Gmail account in Apple Mail on the Mac. It catches what Gmail's own filter lets through.",
+  "h1": "Use Coincide with Gmail in Apple Mail",
+  "lede": "If your Gmail account is set up in Apple Mail on your Mac, Coincide can check every new Inbox message and move the unwanted ones to Junk.",
+  "sections": [
+    {
+      "h2": "How it works with a Gmail account",
+      "html": "<p>Coincide is a Mac app that contains a Mail extension. It does not sign in to Google and never needs your Gmail password. Mail already has access to the account. As each new Inbox message downloads, Mail offers it to Coincide, a language model you choose decides what it is, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.</p><p>Coincide works with accounts Apple Mail can open. It only works in Apple Mail on the Mac, not on the Gmail website or in the Gmail app.</p>"
+    },
+    {
+      "h2": "Two filters, one after the other",
+      "html": "<p>Gmail has its own spam filter. It runs on Google's servers before a message reaches your Inbox. Coincide only sees what Gmail let through.</p><p>What tends to get through is mail that is not obvious bulk junk: a polite pitch from a stranger offering SEO or development work, a fake invoice, a notice that looks like it came from a service you use. Coincide gives those messages one of five verdicts: legitimate, cold pitch, spam, scam or phishing, each with a one-sentence reason.</p><p>Coincide does not replace or change Gmail's filter. Both keep working.</p>"
+    },
+    {
+      "h2": "Junk in Mail is Spam in Gmail",
+      "html": "<p>Gmail calls its folder Spam. Apple Mail shows that folder as the account's Junk mailbox. So when Coincide moves a message to Junk, it lands in Gmail's Spam folder.</p><p>The move happens on Google's server. Open Gmail on your iPhone, on the web or on another computer and the message is in Spam there too.</p><p>That also means Gmail's own catches and Coincide's catches end up in the same place. To see which ones Coincide moved and why, open the <a href=\"/features/activity-log\">Activity page</a>. It lists every decision with its reason.</p>"
+    },
+    {
+      "h2": "Check the Spam folder now and then",
+      "html": "<p>No model is perfect. A wanted message can be judged wrong. Gmail removes old messages from Spam on its own schedule, so do not leave it unchecked for long.</p><p>If you find a wanted message there, move it back to the Inbox, then add the sender to Never Spam from Activity so it does not happen again. Coincide does not learn from corrections automatically. You steer it with sender lists and rules of your own. See <a href=\"/guides/rescue-mail-from-junk\">a wanted email went to Junk</a>.</p><p>If you would rather watch first, switch to <a href=\"/features/watch-only\">Watch Only</a>. Unwanted mail is flagged orange and nothing is moved.</p>"
+    },
+    {
+      "h2": "What to remember",
+      "html": "<ul><li>Filtering happens on the Mac, and Mail must be running there.</li><li>Mail that arrives while the Mac is asleep may not be offered to the extension. That is a Mail limit.</li><li>Coincide does not delete mail, unsubscribe you or reply to anyone.</li></ul>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide need my Google password or access to my Google account?",
+      "a": "No. Mail does the moving. Coincide never needs the account password."
+    },
+    {
+      "q": "Does it work in the Gmail app or on gmail.com?",
+      "a": "No. Coincide works only in Apple Mail on the Mac. Because the move happens on the server, the result shows up in Gmail everywhere."
+    },
+    {
+      "q": "Will Coincide turn off Gmail's spam filter?",
+      "a": "No. Gmail's filter runs first on Google's servers. Coincide checks what reaches the Inbox."
+    }
+  ],
+  "related": [
+    "features/activity-log",
+    "guides/rescue-mail-from-junk",
+    "features/watch-only",
+    "guides/iphone-and-ipad"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "AI spam filter for Fastmail in Apple Mail - Coincide",
+  "description": "Use Coincide with a Fastmail account in Apple Mail on the Mac, with a setup that keeps your mail on your own machine.",
+  "h1": "Use Coincide with Fastmail in Apple Mail",
+  "lede": "Fastmail is a paid mail service many people choose for privacy. Coincide can filter a Fastmail account in Apple Mail without adding another company to the picture.",
+  "sections": [
+    {
+      "h2": "How it fits together",
+      "html": "<p>Add your Fastmail account to Apple Mail, turn on the Coincide extension, and you are set. Mail offers each new Inbox message to Coincide as it downloads. A model you choose decides what the message is, and Coincide tells Mail to move unwanted mail to the account's Junk mailbox.</p><p>Coincide works with accounts Apple Mail can open and never needs the account password, because Mail does the moving. The move happens on the mail server, so Fastmail's own apps and website show the message in the junk folder too.</p>"
+    },
+    {
+      "h2": "Keeping the privacy you chose Fastmail for",
+      "html": "<p>If you pay for mail to keep it away from advertising companies, you will want to know what a filter does with it. Coincide's part is simple: no account, no server of its own, no analytics. Settings, keys and history stay on the Mac. The Mail extension, the only part that reads mail, is sandboxed.</p><p>The model is the part to choose with care:</p><ul><li><strong>Apple Intelligence:</strong> on the Mac, nothing leaves it. Needs Apple silicon.</li><li><strong>Ollama or LM Studio:</strong> a local model. Mail stays on the Mac or your local network.</li><li><strong>A hosted service or command-line tool:</strong> the first part of each new message goes to that service, and its terms govern it.</li></ul><p>With a hosted model you can still limit what is sent. Shorten the text length, or switch off message text under Rules. Attachments are never sent. <a href=\"/guides/keep-mail-private\">The most private setup</a> goes through this step by step.</p>"
+    },
+    {
+      "h2": "With Fastmail's own filtering",
+      "html": "<p>Fastmail filters spam on its servers before mail reaches your Inbox. Coincide checks what arrives after that. It does not change anything in your Fastmail settings.</p><p>Coincide adds a category most spam filters do not have: the cold pitch. That is unsolicited sales and outreach from strangers, such as lead generation, SEO, backlink and guest-post requests, and mass recruiter mail. If you want those in your Inbox, switch the category off. Spam, scams and phishing are always caught.</p>"
+    },
+    {
+      "h2": "Aliases and your own domain",
+      "html": "<p>Many Fastmail users receive mail at several addresses or at their own domain. In Apple Mail these arrive in the same account, and Coincide checks them all.</p><p>The model receives the recipients of each message along with the sender and subject. So a rule of your own, written in a plain sentence, can refer to the address a message was sent to. Try such a rule on the <a href=\"/features/test-an-email\">Test page</a> with a real message before relying on it. Nothing is moved there. The Never Spam and Always Spam lists work on sender addresses and domains.</p>"
+    },
+    {
+      "h2": "Limits",
+      "html": "<p>Filtering runs on the Mac while Mail is running. Mail that arrives while the Mac is asleep may not be offered to the extension. No model is perfect, so look in Junk now and then.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide send my Fastmail mail to its own servers?",
+      "a": "No. Coincide has no server. Mail goes only to the model you choose, and with Apple Intelligence or a local model it does not leave your Mac or local network."
+    },
+    {
+      "q": "Do I need to change anything in Fastmail?",
+      "a": "No. The account only needs to be set up in Apple Mail on the Mac."
+    }
+  ],
+  "related": [
+    "guides/keep-mail-private",
+    "accounts/custom-domain",
+    "features/cold-pitch-blocker",
+    "features/custom-rules"
+  ]
+}

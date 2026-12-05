@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watch Only mode: flag spam, move nothing - Coincide</title>
+<meta name="description" content="In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.">
+<link rel="canonical" href="https://coincide.dev/features/watch-only">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Watch Only mode: flag spam, move nothing - Coincide">
+<meta property="og:description" content="In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.">
+<meta property="og:url" content="https://coincide.dev/features/watch-only">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is Watch Only the default?", "acceptedAnswer": {"@type": "Answer", "text": "No. The default is Move to Junk. You choose Watch Only on the Rules page."}}, {"@type": "Question", "name": "Is mail still sent to the model in Watch Only?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each new Inbox message is still judged by the model you chose. Only the action changes: unwanted mail is flagged orange instead of moved."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"Watch Only: see what would be caught","item":"https://coincide.dev/features/watch-only"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>Watch Only: see what would be caught</h1>
+
+<p class="lede">Watch Only mode flags unwanted mail orange and leaves every message where it is. Use it to judge Coincide before you let it move anything.</p>
+<h2>What changes in Watch Only</h2><p>Coincide has two ways to act on unwanted mail, and you choose between them on the Rules page:</p><table><thead><tr><th>Setting</th><th>What happens to unwanted mail</th></tr></thead><tbody><tr><td>Move to Junk (default)</td><td>Mail moves it to that account's Junk mailbox.</td></tr><tr><td>Watch Only</td><td>It is flagged orange and stays in the Inbox.</td></tr></tbody></table><p>Everything else works the same way. Each new Inbox message is still read by the model you chose, still gets one of the five verdicts, and still shows up on the Activity page with its reason.</p><h2>When to use it</h2><ul><li><strong>Your first days.</strong> Run in Watch Only, compare the orange flags with what you would have thrown away, and switch to Move to Junk when you trust it. The <a href="/guides/first-week">first week guide</a> walks through this.</li><li><strong>After changing models.</strong> Different models judge differently. A day in Watch Only shows how the new one behaves on your mail.</li><li><strong>After writing new rules.</strong> If you add rules of your own, Watch Only shows their effect without risk.</li><li><strong>If you never want mail moved.</strong> Some people only want a visual mark. Watch Only can be your permanent setting.</li></ul><h2>Reading the results</h2><p>In Mail, look for the orange flag. In Coincide, open the <a href="/features/activity-log">Activity page</a>. It lists every decision with a one-sentence reason, and you can search and filter it.</p><p>When you disagree with a decision, you have two ways to steer. Add the sender to Never Spam or Always Spam straight from Activity, or write a rule in a plain sentence on the Rules page. Coincide does not learn from your corrections automatically, so these are how you teach it.</p><h2>What Watch Only does not do</h2><p>Watch Only does not protect you from clicking a link in a phishing message. The message is still in your Inbox, only flagged. It is a mode for review, and for people who prefer to do the moving themselves.</p><p>It also does not change what the model receives. If you use a hosted service, message details are still sent to it in Watch Only. To keep mail on the Mac, pick a local model. See <a href="/guides/keep-mail-private">the most private setup</a>.</p><h2>A related tool: the Test page</h2><p>Watch Only works on new mail as it arrives. To check a single message you already have, use the <a href="/features/test-an-email">Test page</a>. You paste the message's raw source or open an .eml file and see the verdict. Nothing is moved there either.</p>
+<h2>Questions</h2><details><summary>Is Watch Only the default?</summary><p>No. The default is Move to Junk. You choose Watch Only on the Rules page.</p></details><details><summary>Is mail still sent to the model in Watch Only?</summary><p>Yes. Each new Inbox message is still judged by the model you chose. Only the action changes: unwanted mail is flagged orange instead of moved.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/first-week"><span class="eyebrow">Guides</span><h3>Your first week with Coincide</h3><p>A careful way to start: run in Watch Only, read the reasons in Activity, adjust rules, then let Coincide move mail to Junk.</p></a><a class="card link" href="/features/activity-log"><span class="eyebrow">Features</span><h3>See every decision and why it was made</h3><p>Coincide's Activity page lists every decision with a one-sentence reason. Search it, filter it, and add senders to Never Spam or Always Spam.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a><a class="card link" href="/features/custom-rules"><span class="eyebrow">Features</span><h3>Your own rules, in plain sentences</h3><p>Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

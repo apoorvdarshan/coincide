@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The most private Coincide setup - Coincide</title>
+<meta name="description" content="Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.">
+<link rel="canonical" href="https://coincide.dev/guides/keep-mail-private">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="The most private Coincide setup - Coincide">
+<meta property="og:description" content="Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.">
+<meta property="og:url" content="https://coincide.dev/guides/keep-mail-private">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide see my email password?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mail does the moving, so Coincide never needs an account password."}}, {"@type": "Question", "name": "Does Coincide collect usage data?", "acceptedAnswer": {"@type": "Answer", "text": "No. There is no account, no server of Coincide's and no analytics."}}, {"@type": "Question", "name": "Are attachments sent to the model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Attachments are never sent."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://coincide.dev/guides"},{"@type":"ListItem","position":3,"name":"Keep your mail private","item":"https://coincide.dev/guides/keep-mail-private"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a></nav>
+<h1>Keep your mail private</h1>
+
+<p class="lede">Coincide has no account, no server of its own and no analytics. Where your mail goes depends on one thing: the model you choose. Here is how to set it up so mail stays on the Mac.</p>
+<h2>What Coincide itself keeps and sends</h2><p>Settings, API keys and history stay on the Mac. Activity keeps the most recent 500 decisions, on the Mac only. API keys are stored in a file only your user account can read.</p><p>The Mail extension is the only part of Coincide that reads mail, and it is sandboxed. The app itself is not sandboxed, so that it can ask macOS whether the extension is on and run command-line tools.</p><p>The code is open source, so you can check all of this in <a href="https://github.com/apoorvdarshan/coincide">the repository</a>.</p><h2>Step 1: pick a model that stays on the Mac</h2><ol><li>Open Coincide and go to the Model page.</li><li>Choose Apple Intelligence. It runs on the Mac, is free, needs no key, and nothing leaves the Mac. It needs Apple silicon and Apple Intelligence turned on in System Settings.</li><li>If you cannot use Apple Intelligence, choose Ollama or LM Studio. These run local models through their OpenAI-compatible servers. No key is needed, and mail stays on the Mac or your local network.</li></ol><p>The default addresses are <code>http://localhost:11434/v1</code> for Ollama and <code>http://localhost:1234/v1</code> for LM Studio. Plain http is accepted only for this Mac and .local names. Everything else must be https.</p><h2>Step 2: watch the fallback</h2><p>A fallback model is asked when the first fails, is over its limit, or times out. It is easy to undo a private setup here. If your main model is on the Mac and your fallback is a hosted service, some of your mail goes to that service.</p><p>For a setup where nothing leaves the Mac, either set no fallback, or make the fallback another local model, for example Apple Intelligence first and Ollama or LM Studio second. Without a fallback, mail the first model declines stays in the Inbox and shows as Not Checked.</p><h2>Step 3: limit what the model is given</h2><p>The model receives the sender, recipients, subject, a few delivery headers, the facts Coincide checks in code, and the first part of the message text. Attachments are never sent.</p><p>On the Rules page you can:</p><ul><li>Switch off sending message text. The model then judges on the sender, subject, headers and checked facts alone.</li><li>Set how much of the text is sent. The default is 4,000 characters.</li></ul><p>With a model on the Mac these settings matter less, since nothing leaves the Mac either way. They matter most if you use a hosted service.</p><h2>If you do use a hosted service</h2><p>With OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or another server, what happens to the mail there is governed by that service. Read its terms before you choose it.</p><p>The command-line tools, Claude Code, Codex and OpenCode, use their own sign-in and plan, so mail handled by them goes wherever that tool sends it. Coincide runs them restricted: Claude Code with no tools, Codex in a read-only sandbox, OpenCode without permission to approve anything, all in an empty folder.</p>
+<h2>Questions</h2><details><summary>Does Coincide see my email password?</summary><p>No. Mail does the moving, so Coincide never needs an account password.</p></details><details><summary>Does Coincide collect usage data?</summary><p>No. There is no account, no server of Coincide's and no analytics.</p></details><details><summary>Are attachments sent to the model?</summary><p>No. Attachments are never sent.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/apple-intelligence"><span class="eyebrow">Models</span><h3>Use Apple Intelligence with Coincide</h3><p>Use Apple Intelligence as the model behind Coincide. Free, no key, and no mail leaves your Mac.</p></a><a class="card link" href="/models/ollama"><span class="eyebrow">Models</span><h3>Use Ollama with Coincide</h3><p>Run Coincide on a local model through Ollama. No key, and your mail stays on your Mac or local network.</p></a><a class="card link" href="/use-cases/privacy-minded"><span class="eyebrow">Use cases</span><h3>Coincide for people who care where their mail goes</h3><p>Use Coincide with Apple Intelligence or a local model so mail stays on your Mac. No account, no analytics, no server of Coincide's.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

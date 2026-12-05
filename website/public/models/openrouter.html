@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use OpenRouter with Coincide for Apple Mail spam</title>
+<meta name="description" content="Connect an OpenRouter key to Coincide and choose from models by many providers to sort mail in Apple Mail.">
+<link rel="canonical" href="https://coincide.dev/models/openrouter">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use OpenRouter with Coincide for Apple Mail spam">
+<meta property="og:description" content="Connect an OpenRouter key to Coincide and choose from models by many providers to sort mail in Apple Mail.">
+<meta property="og:url" content="https://coincide.dev/models/openrouter">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use OpenRouter for the fallback model too?", "acceptedAnswer": {"@type": "Answer", "text": "The fallback is a second model that is asked when the first fails, is over its limit, or times out. If both models go through the same service, an outage or limit at that service can affect both, so a fallback from a different source covers more cases."}}, {"@type": "Question", "name": "Does Coincide add a fee on top of OpenRouter?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide is free and has no server or account. You pay OpenRouter for what you use."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use OpenRouter with Coincide","item":"https://coincide.dev/models/openrouter"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use OpenRouter with Coincide</h1>
+
+<p class="lede">OpenRouter gives you one key for models from many providers. Coincide supports it directly, so you can switch models without collecting keys.</p>
+<h2>What it is in Coincide</h2><p>OpenRouter is a service that routes requests to models from many different providers through one account. In Coincide it is one of the own-key options. You paste one OpenRouter key and the Connect button loads the list of models that OpenRouter offers.</p><p>That makes it a practical way to try several models on your own mail. Change the model on the Model page, paste a few real messages into the <a href="/features/test-an-email">Test page</a>, and compare the verdicts and reasons. Nothing is moved by the Test page.</p><h2>Set it up</h2><ol><li>Create an API key in your OpenRouter account.</li><li>In Coincide, open the Model page and choose OpenRouter.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p><h2>Where your mail goes</h2><p>With OpenRouter there are two parties to think about. The request goes from your Mac to OpenRouter, and OpenRouter passes it to whichever provider runs the model you picked. What happens to the content is governed by those services, not by Coincide, so check OpenRouter's terms and the terms it lists for the model you choose.</p><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><h2>Cost and speed</h2><p>Coincide is free. OpenRouter bills you for the models you use, and the price differs from model to model. Check the price and limits OpenRouter shows for a model before you leave it running on a busy mailbox.</p><p>Speed depends on the model and the provider behind it. Coincide has not measured any of them. If the answer is late or unreadable, the message stays in the Inbox.</p><h2>When it is a good choice</h2><p>OpenRouter is a good choice when you have not settled on a provider, when you want to compare models side by side, or when you already keep credit there. If you know which provider you want and prefer fewer parties handling your mail, connect that provider's key directly instead.</p><p>The long model list is easy to get lost in. Coincide does not recommend names. A sensible way to choose is to test a few on mail you have already judged yourself.</p>
+<h2>Questions</h2><details><summary>Can I use OpenRouter for the fallback model too?</summary><p>The fallback is a second model that is asked when the first fails, is over its limit, or times out. If both models go through the same service, an outage or limit at that service can affect both, so a fallback from a different source covers more cases.</p></details><details><summary>Does Coincide add a fee on top of OpenRouter?</summary><p>No. Coincide is free and has no server or account. You pay OpenRouter for what you use.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a><a class="card link" href="/models/openai-compatible"><span class="eyebrow">Models</span><h3>Use any OpenAI-compatible server with Coincide</h3><p>Point Coincide at any OpenAI-compatible server address: a self-hosted model, a company gateway, or another provider.</p></a><a class="card link" href="/features/fallback-model"><span class="eyebrow">Features</span><h3>A fallback model for when the first one fails</h3><p>Set a second model in Coincide that is asked when the first one fails, is over its limit or times out, so fewer messages go unchecked.</p></a><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

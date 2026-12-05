@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Codex as the model for Coincide in Apple Mail</title>
+<meta name="description" content="Coincide can run the Codex command-line tool, using its own sign-in and plan, to sort spam in Apple Mail.">
+<link rel="canonical" href="https://coincide.dev/models/codex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use Codex as the model for Coincide in Apple Mail">
+<meta property="og:description" content="Coincide can run the Codex command-line tool, using its own sign-in and plan, to sort spam in Apple Mail.">
+<meta property="og:url" content="https://coincide.dev/models/codex">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I enter an OpenAI key to use Codex?", "acceptedAnswer": {"@type": "Answer", "text": "No. Codex uses its own sign-in and plan. Choose Codex on the Model page."}}, {"@type": "Question", "name": "What happens if I quit the Coincide app?", "acceptedAnswer": {"@type": "Answer", "text": "Command-line tools need the app running. Without it the request fails and the message stays in the Inbox, unless a fallback model answers."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use Codex with Coincide","item":"https://coincide.dev/models/codex"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use Codex with Coincide</h1>
+
+<p class="lede">Coincide can use the Codex command-line tool on your Mac as its model. It uses the sign-in Codex already has, so there is no key to paste.</p>
+<h2>What it is in Coincide</h2><p>Codex is OpenAI's command-line coding tool. Coincide can borrow it for a much smaller job: reading the details of one email and answering with a verdict. Legitimate, cold pitch, spam, scam or phishing, plus a one-sentence reason.</p><p>If you would rather use an API key and choose the model yourself, see the <a href="/models/openai">OpenAI</a> page. The Codex option uses the tool's own sign-in and plan instead.</p><h2>Set it up</h2><ol><li>Install Codex on your Mac and sign in to it, following its own instructions.</li><li>Open Coincide, go to the Model page and choose Codex.</li></ol><p>There is no key to enter in Coincide. The tool uses its own sign-in and its own plan. If the tool is not installed or not signed in, Coincide cannot use it.</p><h2>How it runs, and how it is fenced in</h2><p>When Mail offers a new message, Coincide's Mail extension asks the Coincide app to run Codex. The extension is sandboxed and cannot run programs itself. The app listens only on <code>127.0.0.1</code>, your own Mac, and requires a token, so other software cannot use that connection casually.</p><p>Coincide runs Codex in a read-only sandbox and in an empty folder. It cannot change files, and there is nothing in the folder to read. The message text is passed as untrusted data, and the only thing Coincide accepts back is a verdict. Moving mail is done by Coincide's code, never by the tool.</p><h2>Where your mail goes</h2><p>Codex sends the request to OpenAI under your sign-in. What OpenAI does with it is governed by OpenAI and by your plan's terms. The request holds the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text, up to the length you set (4,000 characters by default). You can switch message text off under Rules. Attachments are never sent.</p><h2>Cost and speed</h2><p>Coincide is free. Codex use falls under the tool's own plan. Mail filtering adds to your use of that plan, so check its limits with OpenAI.</p><p>Expect several seconds a message. In one test, command-line tools took 4 to 8 seconds. If the tool fails or times out, the message stays in the Inbox and nothing is moved.</p><h2>When it is a good choice</h2><p>Pick Codex if it is already installed and signed in on your Mac and you would like your mail sorted without setting up API billing. Because it needs the Coincide app running, leave open at login switched on. It is on by default and starts the app in the background. See <a href="/guides/run-in-background">running in the background</a>.</p><p>If a few seconds of delay per message bothers you, a model reached by key or one on the Mac avoids starting a tool for every message.</p>
+<h2>Questions</h2><details><summary>Do I enter an OpenAI key to use Codex?</summary><p>No. Codex uses its own sign-in and plan. Choose Codex on the Model page.</p></details><details><summary>What happens if I quit the Coincide app?</summary><p>Command-line tools need the app running. Without it the request fails and the message stays in the Inbox, unless a fallback model answers.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/openai"><span class="eyebrow">Models</span><h3>Use OpenAI with Coincide</h3><p>Use your own OpenAI API key as the model behind Coincide. How to connect it, where mail goes, and what it costs.</p></a><a class="card link" href="/guides/run-in-background"><span class="eyebrow">Guides</span><h3>Run Coincide in the background</h3><p>How Coincide starts at login, when its Dock icon shows, the optional menu bar icon, and what has to be running for mail to be filtered.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a><a class="card link" href="/models/claude-code"><span class="eyebrow">Models</span><h3>Use Claude Code with Coincide</h3><p>Let Coincide use Claude Code, already installed and signed in on your Mac, to sort Apple Mail. No API key to enter.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

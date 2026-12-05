@@ -1,0 +1,44 @@
+{
+  "title": "Bank phishing emails: fake alerts from your bank",
+  "description": "Fake bank alerts ask you to verify a payment or unlock your account. See the signs, what to do, and how Coincide handles them.",
+  "h1": "Bank phishing emails",
+  "lede": "A message from \"your bank\" about a blocked card or a payment you did not make. The alarm is the point.",
+  "sections": [
+    {
+      "h2": "What bank phishing is",
+      "html": "<p>A bank phishing email copies the look of a bank, a card issuer or a payment service. It reports an unusual sign-in, a payment that failed, a transfer waiting for approval, or a card that has been blocked, and asks you to confirm your details.</p><p>The link goes to a copy of the bank's sign-in page. The sender is after your online banking sign-in, your card number and security code, and above all the one-time code your bank sends you, because that code is what approves a payment or a new device. Some versions give a phone number where a fake \"fraud team\" asks for the same things.</p><p>A typical subject: <em>\"Unusual activity on your account: confirm your details to avoid suspension\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>It asks for your full password, PIN, card security code or a one-time code. Banks do not ask for these by email.</li><li>It reports a payment you did not make and offers a link to cancel it.</li><li>The bank's name is in the display name, with an address on an unrelated domain.</li><li>The link goes to a domain that is not your bank's, or uses look-alike characters.</li><li>The greeting is \"Dear customer\", with no part of your account number.</li><li>It gives a deadline before the account is frozen.</li><li>It is from a bank you do not have an account with.</li><li>It asks you to move money to a \"safe account\".</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not click the link and do not reply.</li><li>Do not call any number in the email. Use the number printed on your card or shown in your banking app.</li><li>Check your account by opening your banking app or typing your bank's address yourself.</li><li>Never read out or type a one-time code because an email or a caller asked for it.</li><li>If you entered any details, contact your bank straight away through those official channels.</li><li>Report the message as junk or phishing in your mail app. Most banks also explain on their real site how to send them suspicious emails.</li></ul><p>This is general safety guidance, not financial advice.</p>"
+    },
+    {
+      "h2": "How Coincide handles bank phishing",
+      "html": "<p>An email that pretends to be a real company to steal a password, a code or card details is <strong>phishing</strong> in Coincide's verdicts, and fake sign-in and payment-failed notices are named there. Phishing is always caught and, by default, moved to Junk.</p><p>Coincide checks these facts in code and gives them to the model:</p><ul><li>A well-known brand name in the sender's display name while the address is on an unrelated domain.</li><li>SPF, DKIM and DMARC results: failures, or all three passing.</li><li>Where links lead and whether that differs from the sender's site, plus raw-number addresses and look-alike characters.</li><li>A Reply-To on a different domain than the sender.</li></ul>"
+    },
+    {
+      "h2": "Real mail from your bank",
+      "html": "<p>Account and security notices from services you use are <strong>legitimate</strong>, and a bank you really use is one of them. You can add your bank's domain to Never Spam so its mail always stays in the Inbox. Do that with the domain from a message you know is real.</p><p>Bank mail is sensitive, so think about <a href=\"/guides/keep-mail-private\">which model reads it</a>. With Apple Intelligence or a local model, mail stays on your Mac or local network. Coincide is built to catch bank phishing, but no model is perfect, so treat any bank email that asks you to act as unverified until you have checked in the app.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Coincide move real emails from my bank?",
+      "a": "It is built to keep them: account and security notices from services you use count as legitimate. No model is perfect, so you can add your bank's domain to Never Spam."
+    },
+    {
+      "q": "Is my bank mail sent somewhere?",
+      "a": "That depends on the model you choose. With Apple Intelligence, nothing leaves the Mac. With a hosted service, what happens to the mail there is governed by that service."
+    }
+  ],
+  "related": [
+    "features/phishing-protection",
+    "spam/account-suspended-phishing",
+    "guides/keep-mail-private",
+    "features/sender-lists"
+  ]
+}

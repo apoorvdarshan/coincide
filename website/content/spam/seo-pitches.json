@@ -1,0 +1,30 @@
+{
+  "title": "SEO pitch emails: the signs and how to filter them",
+  "description": "Unsolicited SEO offers promise rankings and traffic. Learn the signs, what to do, and how Coincide treats them as cold pitches.",
+  "h1": "SEO pitch emails",
+  "lede": "If you own a website, sooner or later someone writes to say it has problems only they can fix.",
+  "sections": [
+    {
+      "h2": "What an SEO pitch is",
+      "html": "<p>An SEO pitch is an unsolicited email offering to improve where your site appears in search results. The sender usually found your address on the site itself, in a contact page or a domain record, and sends the same text to every site on a list.</p><p>The sender wants a reply so a salesperson can follow up, or wants you to buy a package of links, articles or an \"audit\". Some of these senders are real agencies with a blunt sales method. Others sell work that does nothing for your site.</p><p>A typical opening: <em>\"I was looking at your website and noticed a few errors that are stopping it from ranking on the first page.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>It claims to have found errors on your site but names none of them.</li><li>It promises a first-page position or a set number of visitors. Nobody controls search results, so nobody can promise that.</li><li>It offers a free audit or report in exchange for a reply.</li><li>The message does not mention your site's name or address at all, or gets it wrong.</li><li>A company offering professional marketing writes from a free personal mail address.</li><li>It lists a price for a bundle of backlinks.</li><li>The same text arrives again from a different name a few weeks later.</li></ul>"
+    },
+    {
+      "h2": "What to do with one",
+      "html": "<ul><li>Do not reply to ask for the \"report\". That marks you as a lead.</li><li>Do not give the sender access to your site, your hosting, or your analytics account.</li><li>Do not pay for bundles of links from someone who wrote to you unprompted.</li><li>If you are worried your site really has a problem, check it yourself with the search engine's own tools for site owners, or ask someone you already trust.</li><li>Mark the message as junk or block the sender.</li></ul><p>If you are in the market for search help, choose a provider yourself. A cold email is not evidence of skill.</p>"
+    },
+    {
+      "h2": "How Coincide handles SEO pitches",
+      "html": "<p>SEO offers are named in Coincide's <strong>cold pitch</strong> verdict, along with backlink requests. By default a cold pitch goes to the Junk mailbox of the account it arrived in, with a one-sentence reason you can read in Activity.</p><p>Two of the facts Coincide checks in code tend to matter here. One is whether the mail was sent from a free personal mail address. The other is whether the message has an unsubscribe header, which means it was sent in bulk. The model gets these facts with the sender, the subject and the first part of the text.</p><p>Catching cold pitches can be switched off under Rules if you would rather see them. You can also write a rule of your own in a plain sentence to tune it, for example to say that any offer of search ranking services is unwanted, or that mail from your current agency is always fine. An address or domain in Never Spam always stays in the Inbox.</p><p>Coincide is built to catch these, and no model is perfect. Check Junk from time to time.</p>"
+    }
+  ],
+  "related": [
+    "features/cold-pitch-blocker",
+    "spam/guest-post-requests",
+    "spam/cold-sales-emails",
+    "features/custom-rules"
+  ]
+}

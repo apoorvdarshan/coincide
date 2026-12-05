@@ -1,0 +1,44 @@
+{
+  "title": "Use OpenRouter with Coincide for Apple Mail spam",
+  "description": "Connect an OpenRouter key to Coincide and choose from models by many providers to sort mail in Apple Mail.",
+  "h1": "Use OpenRouter with Coincide",
+  "lede": "OpenRouter gives you one key for models from many providers. Coincide supports it directly, so you can switch models without collecting keys.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>OpenRouter is a service that routes requests to models from many different providers through one account. In Coincide it is one of the own-key options. You paste one OpenRouter key and the Connect button loads the list of models that OpenRouter offers.</p><p>That makes it a practical way to try several models on your own mail. Change the model on the Model page, paste a few real messages into the <a href=\"/features/test-an-email\">Test page</a>, and compare the verdicts and reasons. Nothing is moved by the Test page.</p>"
+    },
+    {
+      "h2": "Set it up",
+      "html": "<ol><li>Create an API key in your OpenRouter account.</li><li>In Coincide, open the Model page and choose OpenRouter.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>With OpenRouter there are two parties to think about. The request goes from your Mac to OpenRouter, and OpenRouter passes it to whichever provider runs the model you picked. What happens to the content is governed by those services, not by Coincide, so check OpenRouter's terms and the terms it lists for the model you choose.</p><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p>"
+    },
+    {
+      "h2": "Cost and speed",
+      "html": "<p>Coincide is free. OpenRouter bills you for the models you use, and the price differs from model to model. Check the price and limits OpenRouter shows for a model before you leave it running on a busy mailbox.</p><p>Speed depends on the model and the provider behind it. Coincide has not measured any of them. If the answer is late or unreadable, the message stays in the Inbox.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>OpenRouter is a good choice when you have not settled on a provider, when you want to compare models side by side, or when you already keep credit there. If you know which provider you want and prefer fewer parties handling your mail, connect that provider's key directly instead.</p><p>The long model list is easy to get lost in. Coincide does not recommend names. A sensible way to choose is to test a few on mail you have already judged yourself.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I use OpenRouter for the fallback model too?",
+      "a": "The fallback is a second model that is asked when the first fails, is over its limit, or times out. If both models go through the same service, an outage or limit at that service can affect both, so a fallback from a different source covers more cases."
+    },
+    {
+      "q": "Does Coincide add a fee on top of OpenRouter?",
+      "a": "No. Coincide is free and has no server or account. You pay OpenRouter for what you use."
+    }
+  ],
+  "related": [
+    "features/test-an-email",
+    "models/openai-compatible",
+    "features/fallback-model",
+    "guides/choose-a-model"
+  ]
+}

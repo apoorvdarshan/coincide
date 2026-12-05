@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use Ollama as a spam filter for Apple Mail - Coincide</title>
+<meta name="description" content="Run Coincide on a local model through Ollama. No key, and your mail stays on your Mac or local network.">
+<link rel="canonical" href="https://coincide.dev/models/ollama">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use Ollama as a spam filter for Apple Mail - Coincide">
+<meta property="og:description" content="Run Coincide on a local model through Ollama. No key, and your mail stays on your Mac or local network.">
+<meta property="og:url" content="https://coincide.dev/models/ollama">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need a key for Ollama?", "acceptedAnswer": {"@type": "Answer", "text": "No. Choose Ollama on the Model page, keep or change the address, and enter the model name."}}, {"@type": "Question", "name": "What if Ollama is not running when mail arrives?", "acceptedAnswer": {"@type": "Answer", "text": "The request fails and the message stays in the Inbox. You can set a fallback model that is asked when the first one fails."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use Ollama with Coincide","item":"https://coincide.dev/models/ollama"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use Ollama with Coincide</h1>
+
+<p class="lede">Ollama runs open models on your own hardware. Coincide can talk to it directly, so a model you host yourself decides what is spam.</p>
+<h2>What it is in Coincide</h2><p>Ollama includes an OpenAI-compatible server. Coincide sends each new message to that server and reads back a verdict. You choose which model Ollama runs. Coincide does not recommend specific model names, so pick one that your Mac can run comfortably and try it.</p><h2>Set it up</h2><ol><li>Install Ollama, start it, and download a model in it.</li><li>Open Coincide and go to the Model page.</li><li>Choose Ollama. The default address is <code>http://localhost:11434/v1</code>.</li><li>Enter the name of the model as Ollama knows it.</li></ol><p>No key is needed. To check that it works before trusting it with your Inbox, paste a message into the <a href="/features/test-an-email">Test page</a>. Nothing is moved there.</p><h2>Ollama on another computer</h2><p>You can point Coincide at Ollama running elsewhere on your network by changing the address. Coincide accepts plain <code>http</code> only for this Mac and for <code>.local</code> names. Any other address must use <code>https</code>. That rule stops your mail from crossing a network unencrypted by accident.</p><h2>Where your mail goes</h2><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><p>With Ollama, all of that stays on your Mac, or on your local network if the server is on another machine. Coincide has no server of its own.</p><h2>Cost and speed</h2><p>There is no charge from Coincide and no provider to pay. The cost is your own hardware and electricity.</p><p>Speed depends on the model you choose and the machine it runs on. Coincide has no measured numbers for Ollama, so test with your own mail. If the model fails, times out or gives an answer Coincide cannot read, the message stays in the Inbox. A larger model that answers slowly can time out, and a very small one may give worse verdicts, so it is worth trying more than one.</p><h2>When it is a good choice</h2><p>Ollama suits you if you already run local models, if you want mail to stay on your own hardware, or if you have an Intel Mac and cannot use Apple Intelligence. Start in <a href="/features/watch-only">Watch Only</a> mode for a few days so you can see how your chosen model judges real mail before it moves anything.</p>
+<h2>Questions</h2><details><summary>Do I need a key for Ollama?</summary><p>No. Choose Ollama on the Model page, keep or change the address, and enter the model name.</p></details><details><summary>What if Ollama is not running when mail arrives?</summary><p>The request fails and the message stays in the Inbox. You can set a fallback model that is asked when the first one fails.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/lm-studio"><span class="eyebrow">Models</span><h3>Use LM Studio with Coincide</h3><p>Connect Coincide to a model running in LM Studio. No key needed, and mail stays on your Mac.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

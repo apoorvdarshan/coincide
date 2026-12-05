@@ -1,0 +1,44 @@
+{
+  "title": "AI spam filter for Exchange in Apple Mail - Coincide",
+  "description": "Use Coincide with an Exchange work account in Apple Mail on the Mac, and what to consider before sending work mail to a model.",
+  "h1": "Use Coincide with an Exchange account",
+  "lede": "Exchange accounts are usually work accounts. Coincide works with them in Apple Mail, and a work mailbox deserves a little more thought about the model you pick.",
+  "sections": [
+    {
+      "h2": "It works through Mail",
+      "html": "<p>Coincide works with every account set up in Apple Mail, Exchange included. It does not connect to the Exchange server itself and never needs your work password. Mail offers each new Inbox message to Coincide, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.</p><p>The move happens on the Exchange server. Your phone, the Outlook app and Outlook on the web show the message in the junk folder too. Coincide itself runs only in Apple Mail on the Mac. There is no version for the Outlook app or for Windows.</p><p>Nothing is installed on the server, so there is nothing for an administrator to set up. Whether you may install it on a work Mac is a question for your organization.</p>"
+    },
+    {
+      "h2": "Work mail and the model",
+      "html": "<p>This is the part to settle first. A hosted model receives the sender, recipients, subject, a few delivery headers and the first part of the message text for each new Inbox message. What happens to it there is governed by that service. Many employers have rules about sending company mail to outside services.</p><p>Options that avoid the question:</p><ul><li><strong>Apple Intelligence:</strong> runs on the Mac, and nothing leaves it.</li><li><strong>Ollama or LM Studio:</strong> a local model on the Mac or local network.</li><li><strong>A server your company runs or has approved:</strong> enter it as an <a href=\"/models/openai-compatible\">OpenAI-compatible server</a>. It must use https unless it is on this Mac or a <code>.local</code> name.</li></ul><p>You can also switch off sending message text under Rules. Attachments are never sent in any setup.</p>"
+    },
+    {
+      "h2": "What it adds to company filtering",
+      "html": "<p>Organizations usually filter mail on the server before it reaches you. Coincide sees what arrives in the Inbox after that. Two kinds of mail are common in a work Inbox:</p><ul><li><strong>Cold pitches.</strong> Lead generation, outsourcing offers, sponsorship and partnership feelers, mass recruiter mail. They come from real senders, so a server filter often lets them in.</li><li><strong>Targeted phishing.</strong> Mail that pretends to be a colleague or a service your company uses, with a fake sign-in or shared-document notice.</li></ul><p>Coincide checks in code whether the Reply-To is on a different domain than the sender, whether a message is a real reply inside an existing thread or only has a subject that starts with \"Re:\", and where links lead. Real replies in a conversation are treated as legitimate.</p>"
+    },
+    {
+      "h2": "Start in Watch Only",
+      "html": "<p>A missed customer email costs more than a missed newsletter. Begin with <a href=\"/features/watch-only\">Watch Only</a>. Unwanted mail is flagged orange and nothing is moved. Read the reasons in Activity for a week. Add customers and partners to Never Spam by address or by domain. Then switch to Move to Junk if you are satisfied.</p><p>If the model fails or times out, the message stays in the Inbox. Coincide never moves mail on a failed answer.</p>"
+    },
+    {
+      "h2": "For a team",
+      "html": "<p>Coincide has no central console and no shared settings. Each person installs it on their own Mac and sets their own model, rules and lists. See <a href=\"/use-cases/small-teams\">Coincide for small teams</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does my IT administrator need to change the Exchange server?",
+      "a": "No. Coincide runs on your Mac inside Apple Mail and installs nothing on the server. Check your organization's rules about installing software and about where mail may be sent."
+    },
+    {
+      "q": "Can I use Coincide with work mail without any of it leaving my Mac?",
+      "a": "Yes. Choose Apple Intelligence or a local model. Coincide has no server of its own."
+    }
+  ],
+  "related": [
+    "features/watch-only",
+    "models/openai-compatible",
+    "use-cases/small-teams",
+    "guides/keep-mail-private"
+  ]
+}

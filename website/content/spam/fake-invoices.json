@@ -1,0 +1,44 @@
+{
+  "title": "Fake invoice emails: how to spot them",
+  "description": "Fake invoices and payment requests try to get you to pay or call. See the signs, what to do, and how Coincide treats them as scams.",
+  "h1": "Fake invoice emails",
+  "lede": "An invoice for something you never bought, with a deadline and a way to \"dispute\" it that leads straight to the scammer.",
+  "sections": [
+    {
+      "h2": "What a fake invoice is",
+      "html": "<p>A fake invoice email claims you owe money, or that a payment has already been taken. It may look like it comes from a supplier, a software company or an online shop.</p><p>The sender wants one of three things: a payment to their account, a phone call where they can talk you into paying or installing something, or an opened attachment. Versions aimed at businesses pretend to be an existing supplier and ask for future payments to go to \"new bank details\".</p><p>A typical subject: <em>\"Invoice #48213 is overdue. Payment required within 24 hours.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>You do not recognize the order, the supplier or the amount.</li><li>It gives a phone number to call to cancel or dispute the charge.</li><li>A known company name appears as the sender, but the address is on an unrelated domain or a free personal mail service.</li><li>The greeting is generic, with no account number or name you would expect.</li><li>It sets a short deadline or threatens late fees.</li><li>It announces changed bank details.</li><li>The body is nearly empty and everything is in an attachment.</li><li>Replies go to a different address than the one it came from.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not pay it and do not reply.</li><li>Do not call any number in the email.</li><li>Do not open the attachment or click the link.</li><li>If you think it might be real, sign in to the supplier's site by typing the address yourself, or use contact details from an earlier invoice you know was real.</li><li>Confirm any change of bank details through a contact you already had, never through the email that announces it.</li><li>If you already paid, contact your bank or card issuer through its official channels as soon as you can.</li><li>Report the message using your mail app's junk or report option.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles fake invoices",
+      "html": "<p>Fake invoices and payment requests are listed under Coincide's <strong>scam</strong> verdict. An email that copies a real company to send you to a fake sign-in or payment page falls under <strong>phishing</strong>. Both are always caught, and by default both are moved to Junk.</p><p>Coincide checks these facts in code and gives them to the model:</p><ul><li>A well-known brand name in the display name while the address is on an unrelated domain.</li><li>A free personal mail address as the sender.</li><li>A Reply-To on a different domain than the sender.</li><li>SPF, DKIM and DMARC results.</li><li>Where links lead, and whether that differs from the sender's site.</li></ul><p>One limit to know about: attachments are never sent to the model. If the invoice is only a file, the decision rests on the sender, the subject, the checked facts and the message text.</p>"
+    },
+    {
+      "h2": "Real invoices and receipts",
+      "html": "<p>Receipts and notices from services you use count as <strong>legitimate</strong>. If a real supplier's invoice ends up in Junk, add the supplier's address or domain to Never Spam. Coincide is built to catch fake invoices, but no model is perfect, so check Junk now and then, especially around billing dates.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide read the attached invoice?",
+      "a": "No. Attachments are never sent to the model. The verdict is based on the sender, subject, delivery headers, the code-checked facts and the first part of the message text."
+    },
+    {
+      "q": "What if a real invoice goes to Junk?",
+      "a": "Move it back in Mail and add the sender's address or domain to Never Spam so it stays in the Inbox next time."
+    }
+  ],
+  "related": [
+    "features/scam-detection",
+    "spam/subscription-renewal-scams",
+    "features/sender-lists",
+    "spam/tech-support-scams"
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam email detection for Apple Mail - Coincide</title>
+<meta name="description" content="Coincide gives scam email its own verdict: fake invoices, advance-fee stories, gift-card requests, blackmail and more, moved to Junk with a reason.">
+<link rel="canonical" href="https://coincide.dev/features/scam-detection">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Scam email detection for Apple Mail - Coincide">
+<meta property="og:description" content="Coincide gives scam email its own verdict: fake invoices, advance-fee stories, gift-card requests, blackmail and more, moved to Junk with a reason.">
+<meta property="og:url" content="https://coincide.dev/features/scam-detection">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I turn scam detection off?", "acceptedAnswer": {"@type": "Answer", "text": "No. Spam, scam and phishing are always caught. Only catching cold pitches can be switched off. If you want nothing moved, use Watch Only mode."}}, {"@type": "Question", "name": "Does Coincide open attachments to check them?", "acceptedAnswer": {"@type": "Answer", "text": "No. Attachments are never sent to the model. It sees the sender, recipients, subject, a few delivery headers, the code-checked facts and the first part of the message text."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"Catch scam email before you read it","item":"https://coincide.dev/features/scam-detection"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>Catch scam email before you read it</h1>
+
+<p class="lede">A scam email wants your money. Coincide gives these messages their own verdict, separate from ordinary spam, and tells you in one sentence why.</p>
+<h2>What counts as a scam</h2><p>The scam verdict covers mail that tells a story to get you to pay or hand something over:</p><ul><li>Advance-fee and inheritance stories</li><li>Fake invoices and payment requests</li><li>Fake job offers</li><li>Investment and crypto schemes</li><li>Romance scams and lottery wins</li><li>Gift-card requests</li><li>Fake support numbers</li><li>Blackmail of the "I recorded you" kind</li></ul><p>Scams are always caught. There is no switch that lets them through, unlike cold pitches.</p><h2>Why a model helps here</h2><p>Many scams are plain text with no link and no attachment. A gift-card request or a blackmail note is a few sentences from an ordinary-looking address. What gives it away is what it asks for, and that is something a language model can read.</p><p>Coincide also hands the model facts it has checked in code. Several of them matter for scams:</p><ul><li>The message was sent from a free personal mail address.</li><li>The Reply-To is on a different domain than the sender, so your answer would go somewhere else.</li><li>The subject starts with "Re:" but the message is not a reply to anything.</li><li>SPF, DKIM or DMARC failed.</li></ul><p>The full list is on the <a href="/features/checked-facts">checked facts page</a>.</p><h2>Scam or phishing?</h2><p>The two overlap, and Coincide moves both to Junk. The difference is in the reason you see. A scam wants money or a payment. <a href="/features/phishing-protection">Phishing</a> pretends to be a real company, colleague or service to steal a password, code or card details, or to get a link or attachment opened. A fake invoice from a stranger is a scam. A fake payment-failed notice dressed up as a service you use is phishing.</p><h2>What stays in the Inbox</h2><p>Real money mail is legitimate: receipts, and account and security notices from services you use. An employer replying to your own job application is legitimate too, even though fake job offers are scams.</p><p>If a real sender gets caught, add the address or domain to <a href="/features/sender-lists">Never Spam</a>. You can do that from the Activity page, next to the decision.</p><h2>Safe against the email itself</h2><p>Scam mail is written to persuade, so Coincide treats email text as untrusted data. The model has no tools and only returns a verdict. Coincide's own code does the moving. If the model fails or gives an unreadable answer, the message stays in the Inbox.</p><p>No model is perfect. Look in Junk now and then, and stay careful with any message that asks for money, even one that reached your Inbox.</p>
+<h2>Questions</h2><details><summary>Can I turn scam detection off?</summary><p>No. Spam, scam and phishing are always caught. Only catching cold pitches can be switched off. If you want nothing moved, use Watch Only mode.</p></details><details><summary>Does Coincide open attachments to check them?</summary><p>No. Attachments are never sent to the model. It sees the sender, recipients, subject, a few delivery headers, the code-checked facts and the first part of the message text.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/spam/fake-invoices"><span class="eyebrow">Spam types</span><h3>Fake invoice emails</h3><p>Fake invoices and payment requests try to get you to pay or call. See the signs, what to do, and how Coincide treats them as scams.</p></a><a class="card link" href="/spam/gift-card-scams"><span class="eyebrow">Spam types</span><h3>Gift card scams</h3><p>Gift card scams pose as your boss or a friend and ask for card codes. Learn the signs, what to do, and how Coincide handles them.</p></a><a class="card link" href="/spam/blackmail-emails"><span class="eyebrow">Spam types</span><h3>Blackmail emails</h3><p>Blackmail emails claim to have recorded you and demand payment. See why they are bluffs, what to do, and how Coincide handles them.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

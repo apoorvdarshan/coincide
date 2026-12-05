@@ -30,20 +30,47 @@ def icon(name):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>'
 
 
-def page(path, title, description, body, schema=""):
+SECTIONS = [
+    ("features", "Features", "What Coincide does, one piece at a time."),
+    ("models", "Models", "Every model Coincide can use, and how to set each one up."),
+    ("accounts", "Mail accounts", "Using Coincide with the accounts you have in Apple Mail."),
+    ("guides", "Guides", "Step-by-step help, from installing to fixing a wrong call."),
+    ("spam", "Spam types", "The kinds of unwanted mail, how to spot each, and how Coincide handles it."),
+    ("compare", "Compare", "How Coincide differs from other ways to filter mail on a Mac."),
+    ("use-cases", "Use cases", "Who Coincide suits, and the settings that fit."),
+    ("blog", "Blog", "Notes from building Coincide."),
+]
+SECTION_NAMES = {key: name for key, name, _ in SECTIONS}
+PAGES = []  # (path, lastmod) for the sitemap
+
+
+def esc(text):
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def page(path, title, description, body, schema="", crumbs=None):
     url = SITE + ("/" if path == "index" else f"/{path}")
+    if path not in ("404",):
+        PAGES.append("/" if path == "index" else f"/{path}")
+    crumb_schema = ""
+    if crumbs:
+        items = ",".join('{"@type":"ListItem","position":%d,"name":"%s","item":"%s"}' % (i + 1, n.replace('"', ""), SITE + u)
+                         for i, (n, u) in enumerate([("Home", "/")] + crumbs))
+        crumb_schema = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[%s]}</script>' % items
+    nav_links = "".join(f'<a href="/{key}">{name}</a>' for key, name, _ in SECTIONS[:5])
+    foot_cols = "".join(f'<a href="/{key}">{name}</a>' for key, name, _ in SECTIONS)
     html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{description}">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Coincide">
-<meta property="og:title" content="{title}">
-<meta property="og:description" content="{description}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -51,39 +78,41 @@ def page(path, title, description, body, schema=""):
 <meta name="theme-color" content="#8b1e2d">
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
 <link rel="stylesheet" href="/styles.css">
-{schema}
+{schema}{crumb_schema}
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site"><div class="wrap">
   <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
-  <nav class="main" aria-label="Main">
-    <a href="/#catches">What it catches</a>
-    <a href="/#models">Models</a>
-    <a href="/#install">Install</a>
-    <a href="/#faq">FAQ</a>
-    <a href="{REPO}">GitHub</a>
-  </nav>
-  <a class="btn primary small" href="{DMG}">Download</a>
+  <nav class="main" aria-label="Main">{nav_links}<a href="{REPO}">GitHub</a></nav>
+  <a class="btn primary small dl" href="{DMG}">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections">{foot_cols}<a href="/security">Security</a><a href="/changelog">Changelog</a><a href="{REPO}">GitHub</a></nav>
+  </details>
 </div></header>
-<main>
+<main id="main">
 {body}
 </main>
 <footer class="site"><div class="wrap">
-  <a class="brand" href="/" style="font-size:1.05rem"><img src="/icon.png" alt="" width="26" height="26" style="width:26px;height:26px">Coincide</a>
-  <a href="/privacy">Privacy</a>
-  <a href="/terms">Terms</a>
-  <a href="{REPO}">GitHub</a>
-  <a href="{REPO}/issues/new">Report a bug</a>
-  <a href="https://x.com/apoorvdarshan">X</a>
-  <a href="https://www.instagram.com/apoorvxi">Instagram</a>
-  <a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a>
-  <span class="right">Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></span>
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong>{foot_cols}</nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="{REPO}">Source on GitHub</a><a href="{REPO}/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="{REPO}/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
 </div></footer>
 </body>
 </html>
 """
-    (OUT / f"{path}.html").write_text(html)
+    target = OUT / f"{path}.html"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
 
 
 def card(glyph, title, text):
@@ -110,6 +139,8 @@ faq_schema = ",".join(
     '{"@type":"Question","name":"%s","acceptedAnswer":{"@type":"Answer","text":"%s"}}' % (q.replace('"', '\\"'), a.replace('"', '\\"'))
     for q, a in FAQ
 )
+
+explore_cards = "".join(f'<a class="card link" href="/{k}"><h3>{n}</h3><p>{d}</p></a>' for k, n, d in SECTIONS)
 
 home = f"""
 <section class="hero"><div class="wrap">
@@ -198,6 +229,11 @@ home = f"""
     <div class="card"><h3>npm</h3><p>Downloads the same signed app and puts it in Applications.</p>
       <pre>npm install -g coincide-mail</pre></div>
   </div>
+</div></section>
+
+<section id="explore"><div class="wrap">
+  <div class="head"><span class="eyebrow">Learn more</span><h2>Everything, in detail.</h2></div>
+  <div class="explore">{explore_cards}</div>
 </div></section>
 
 <section id="faq"><div class="wrap narrow">
@@ -308,9 +344,84 @@ page("terms", "Terms - Coincide", "The terms for using the Coincide app and webs
 page("404", "Page not found - Coincide", "That page does not exist.",
      '<div class="doc"><div class="wrap narrow"><h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page.</a></p></div></div>')
 
-# The app's updater reads this file. scripts/release notes: update website/latest.json at each release.
+# ---- Content pages, one JSON file each (see content/SCHEMA.md) ----
+import json
+
+CONTENT = pathlib.Path(__file__).parent / "content"
+docs = {}
+for file in sorted(CONTENT.rglob("*.json")):
+    slug = str(file.relative_to(CONTENT).with_suffix(""))
+    docs[slug] = json.loads(file.read_text())
+
+
+def crumbs_for(slug):
+    parts = slug.split("/")
+    if len(parts) == 1:
+        return [(docs[slug]["h1"], "/" + slug)]
+    return [(SECTION_NAMES[parts[0]], "/" + parts[0]), (docs[slug]["h1"], "/" + slug)]
+
+
+def render_doc(slug, doc):
+    crumbs = crumbs_for(slug)
+    trail = '<a href="/">Home</a>' + "".join(f'<span>/</span><a href="{u}">{esc(n)}</a>' for n, u in crumbs[:-1])
+    meta = ""
+    if doc.get("date"):
+        when = datetime.date.fromisoformat(doc["date"]).strftime("%B %-d, %Y")
+        meta = f'<p class="updated">{when} · {esc(doc.get("author", ""))}</p>'
+    body = "".join(f'<h2>{esc(sec["h2"])}</h2>{sec["html"]}' for sec in doc["sections"])
+    faq = doc.get("faq") or []
+    faq_block = ""
+    schema = ""
+    if faq:
+        faq_block = "<h2>Questions</h2>" + "".join(f'<details><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in faq)
+        schema = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": f["q"], "acceptedAnswer": {"@type": "Answer", "text": f["a"]}} for f in faq]}) + "</script>"
+    if slug.startswith("blog/"):
+        schema += '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": doc["h1"],
+            "datePublished": doc.get("date"), "author": {"@type": "Person", "name": "Apoorv Darshan", "url": "https://apoorvdarshan.com"},
+            "mainEntityOfPage": SITE + "/" + slug}) + "</script>"
+    related = [r for r in doc.get("related", []) if r in docs and r != slug][:4]
+    related_block = ""
+    if related:
+        cards = "".join(f'<a class="card link" href="/{r}"><span class="eyebrow">{esc(SECTION_NAMES.get(r.split("/")[0], "More"))}</span><h3>{esc(docs[r]["h1"])}</h3><p>{esc(docs[r]["description"])}</p></a>' for r in related)
+        related_block = f'<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three">{cards}</div></div></section>'
+    html = f"""
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>
+<h1>{esc(doc["h1"])}</h1>
+{meta}
+<p class="lede">{esc(doc["lede"])}</p>
+{body}
+{faq_block}
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a></div>
+</div></article>
+{related_block}
+"""
+    page(slug, doc["title"], doc["description"], html, schema, crumbs)
+
+
+for slug, doc in docs.items():
+    render_doc(slug, doc)
+
+for key, name, blurb in SECTIONS:
+    items = [(slug, d) for slug, d in docs.items() if slug.startswith(key + "/")]
+    if not items:
+        continue
+    if key == "blog":
+        items.sort(key=lambda it: it[1].get("date", ""), reverse=True)
+    cards = "".join(f'<a class="card link" href="/{slug}"><h3>{esc(d["h1"])}</h3><p>{esc(d["description"])}</p></a>' for slug, d in items)
+    page(key, f"{name} - Coincide", blurb,
+         f'<section class="index"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>'
+         f'<div class="head"><h1>{name}</h1><p>{blurb}</p></div><div class="grid three">{cards}</div></div></section>',
+         crumbs=[(name, "/" + key)])
+
+# The app's updater reads this file. Update website/latest.json at each release.
 (OUT / "latest.json").write_text((pathlib.Path(__file__).parent / "latest.json").read_text())
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
-urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in ("/", "/privacy", "/terms"))
+urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in sorted(set(PAGES)))
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-print("built", sorted(p.name for p in OUT.glob("*.html")))
+posts = sorted(((s_, d) for s_, d in docs.items() if s_.startswith("blog/")), key=lambda it: it[1].get("date", ""), reverse=True)
+feed_items = "".join(f"<item><title>{esc(d['h1'])}</title><link>{SITE}/{s_}</link><guid>{SITE}/{s_}</guid><description>{esc(d['description'])}</description></item>" for s_, d in posts)
+(OUT / "feed.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Coincide blog</title><link>{SITE}/blog</link><description>Notes from building Coincide.</description>{feed_items}</channel></rss>\n')
+print("built", len(set(PAGES)), "pages")

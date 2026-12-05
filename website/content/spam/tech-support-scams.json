@@ -1,0 +1,34 @@
+{
+  "title": "Tech support scam emails and fake support numbers",
+  "description": "Tech support scams warn of a virus or a problem and give a number to call. See the signs, what to do, and how Coincide handles them.",
+  "h1": "Tech support scams",
+  "lede": "Your computer is infected, your license has expired, your account has been compromised. Call this number now.",
+  "sections": [
+    {
+      "h2": "What a tech support scam is",
+      "html": "<p>A tech support scam email claims there is a problem with your computer, your software or one of your accounts, and tells you to call a \"support\" number or start a chat. The message borrows the name of a well-known technology company or security product.</p><p>The email is only the hook. The scam happens on the call. The person who answers asks to connect to your computer with a remote-access tool, shows you ordinary system screens as \"proof\" of an infection, and then charges for a repair or a protection plan. With access to the machine, they can also reach saved passwords and banking sessions.</p><p>A typical subject: <em>\"Security alert: 3 threats detected on your device. Call support immediately.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>A phone number is the main thing the email wants you to use.</li><li>It warns of a virus, a hack or an expired license you know nothing about.</li><li>It names a large technology company, but the address is on an unrelated domain or a free personal mail service.</li><li>It says your device will be locked or your data lost within hours.</li><li>It has a case number or technician ID to look official.</li><li>It asks you to install a remote-access program.</li><li>It mentions payment by gift card, wire or cryptocurrency.</li><li>No real company detects problems on your computer and then emails you about them from an address you have never seen.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not call the number.</li><li>Do not reply, and do not click a link to chat with \"an agent\".</li><li>Do not install anything the email or a caller tells you to.</li><li>If you think something may really be wrong, go to the company's real support site by typing the address yourself.</li><li>If you already let someone connect to your computer, disconnect it from the internet, remove the remote-access program, and change your important passwords from a different device.</li><li>If you paid, contact your bank or card issuer through its official channels.</li><li>Report the message as junk in your mail app.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles tech support scams",
+      "html": "<p>Fake support numbers are named in Coincide's <strong>scam</strong> verdict. Scams are always caught and are moved to Junk by default. A message that sends you to a fake sign-in page instead of a phone line falls under <strong>phishing</strong>, which is also always caught.</p><p>The fact Coincide checks in code that fits this scam best is the first one on its list: a well-known brand name in the sender's display name while the address is on an unrelated domain. It also checks for a free personal mail address, a Reply-To on a different domain, SPF, DKIM and DMARC failures, and where links lead. All of this is given to the model with the message.</p><p>Many of these emails keep the text short and put the details in a file. Attachments are never sent to the model, so the verdict comes from the sender, the subject, the facts and whatever text the message has.</p>"
+    },
+    {
+      "h2": "Real security notices",
+      "html": "<p>Account and security notices from services you actually use count as <strong>legitimate</strong> and should stay in the Inbox. If one is moved by mistake, add that service to Never Spam.</p><p>Coincide is built to catch support scams, but no model is perfect. Whatever reaches you, the safe habit is the same: never call a number that arrived in an unexpected email.</p>"
+    }
+  ],
+  "related": [
+    "features/scam-detection",
+    "spam/subscription-renewal-scams",
+    "spam/fake-invoices",
+    "features/checked-facts"
+  ]
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI spam filter for Outlook.com in Apple Mail - Coincide</title>
+<meta name="description" content="Use Coincide with an Outlook.com or Hotmail account in Apple Mail on the Mac. What it does and what it cannot do.">
+<link rel="canonical" href="https://coincide.dev/accounts/outlook">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="AI spam filter for Outlook.com in Apple Mail - Coincide">
+<meta property="og:description" content="Use Coincide with an Outlook.com or Hotmail account in Apple Mail on the Mac. What it does and what it cannot do.">
+<meta property="og:url" content="https://coincide.dev/accounts/outlook">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is there a Coincide add-in for the Outlook app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide supports only Apple Mail on the Mac."}}, {"@type": "Question", "name": "Will mail moved by Coincide show as junk in Outlook on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The move happens on the mail server, so other devices show the message in the junk folder too."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Mail accounts","item":"https://coincide.dev/accounts"},{"@type":"ListItem","position":3,"name":"Use Coincide with an Outlook account in Apple Mail","item":"https://coincide.dev/accounts/outlook"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/accounts">Mail accounts</a></nav>
+<h1>Use Coincide with an Outlook account in Apple Mail</h1>
+
+<p class="lede">Coincide works with an Outlook.com, Hotmail or Live address as long as you read it in Apple Mail on your Mac. It does not work in the Outlook app.</p>
+<h2>The account, not the app</h2><p>"Outlook" means two things: Microsoft's mail service and Microsoft's mail app. Coincide works with the first and not the second.</p><ul><li><strong>An Outlook account in Apple Mail:</strong> yes. Coincide works with every account set up in Apple Mail.</li><li><strong>The Outlook app for Mac, or Outlook on the web:</strong> no. Coincide is a Mail extension and only runs inside Apple Mail on the Mac.</li></ul><p>If you read your Outlook address in the Outlook app today, you would need to add the account to Apple Mail and read it there for Coincide to do anything.</p><h2>What happens to a new message</h2><p>Mail offers each new Inbox message to Coincide when it downloads it. Coincide checks some facts in code, then asks the model you chose. The answer is one of five verdicts: legitimate, cold pitch, spam, scam or phishing. For the last four, Coincide tells Mail to move the message to the Outlook account's Junk mailbox. Catching cold pitches can be switched off. The other three are always caught.</p><p>Mail does the moving, so Coincide never needs your Microsoft password.</p><h2>Alongside Microsoft's filter</h2><p>Microsoft filters junk on its own servers before mail reaches you. Coincide works on whatever arrives in the Inbox after that. It does not change Microsoft's filter or its settings.</p><p>Because the move happens on the mail server, a message Coincide puts in Junk is in the account's junk folder everywhere else you read that address, including the Outlook app on a phone and Outlook on the web. So you can keep using Outlook on other devices. Only the Mac needs Apple Mail.</p><h2>Phishing that imitates Microsoft</h2><p>Fake sign-in, account-suspended and password-expiry notices often pretend to come from large services, and Microsoft is one of the names they borrow. Coincide checks in code for a well-known brand name in the sender's display name while the address is on an unrelated domain, for failed SPF, DKIM and DMARC results, and for links that lead somewhere other than the sender's site. The model gets those facts with the message.</p><p>Real account and security notices from services you use count as legitimate. More on this under <a href="/features/phishing-protection">phishing protection</a> and <a href="/spam/password-expiry-phishing">password-expiry phishing</a>.</p><h2>Limits</h2><p>Filtering happens on the Mac with Mail running. Mail that arrives while the Mac is asleep may not be offered to the extension. No model is perfect, so look in Junk now and then. If you want to see decisions before trusting them, use <a href="/features/watch-only">Watch Only</a> mode, which flags unwanted mail orange and moves nothing.</p><p>For a work address on Microsoft's business service, see <a href="/accounts/exchange">Exchange accounts</a>.</p>
+<h2>Questions</h2><details><summary>Is there a Coincide add-in for the Outlook app?</summary><p>No. Coincide supports only Apple Mail on the Mac.</p></details><details><summary>Will mail moved by Coincide show as junk in Outlook on my phone?</summary><p>Yes. The move happens on the mail server, so other devices show the message in the junk folder too.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/accounts/exchange"><span class="eyebrow">Mail accounts</span><h3>Use Coincide with an Exchange account</h3><p>Use Coincide with an Exchange work account in Apple Mail on the Mac, and what to consider before sending work mail to a model.</p></a><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/spam/password-expiry-phishing"><span class="eyebrow">Spam types</span><h3>Password expiry phishing</h3><p>&quot;Your password expires today&quot; emails pose as IT or your mail provider. See the signs, what to do, and how Coincide handles them.</p></a><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

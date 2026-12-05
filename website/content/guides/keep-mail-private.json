@@ -1,0 +1,43 @@
+{
+  "title": "The most private Coincide setup - Coincide",
+  "description": "Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.",
+  "h1": "Keep your mail private",
+  "lede": "Coincide has no account, no server of its own and no analytics. Where your mail goes depends on one thing: the model you choose. Here is how to set it up so mail stays on the Mac.",
+  "sections": [
+    {
+      "h2": "What Coincide itself keeps and sends",
+      "html": "<p>Settings, API keys and history stay on the Mac. Activity keeps the most recent 500 decisions, on the Mac only. API keys are stored in a file only your user account can read.</p><p>The Mail extension is the only part of Coincide that reads mail, and it is sandboxed. The app itself is not sandboxed, so that it can ask macOS whether the extension is on and run command-line tools.</p><p>The code is open source, so you can check all of this in <a href=\"https://github.com/apoorvdarshan/coincide\">the repository</a>.</p>"
+    },
+    {
+      "h2": "Step 1: pick a model that stays on the Mac",
+      "html": "<ol><li>Open Coincide and go to the Model page.</li><li>Choose Apple Intelligence. It runs on the Mac, is free, needs no key, and nothing leaves the Mac. It needs Apple silicon and Apple Intelligence turned on in System Settings.</li><li>If you cannot use Apple Intelligence, choose Ollama or LM Studio. These run local models through their OpenAI-compatible servers. No key is needed, and mail stays on the Mac or your local network.</li></ol><p>The default addresses are <code>http://localhost:11434/v1</code> for Ollama and <code>http://localhost:1234/v1</code> for LM Studio. Plain http is accepted only for this Mac and .local names. Everything else must be https.</p>"
+    },
+    {
+      "h2": "Step 2: watch the fallback",
+      "html": "<p>A fallback model is asked when the first fails, is over its limit, or times out. It is easy to undo a private setup here. If your main model is on the Mac and your fallback is a hosted service, some of your mail goes to that service.</p><p>For a setup where nothing leaves the Mac, either set no fallback, or make the fallback another local model, for example Apple Intelligence first and Ollama or LM Studio second. Without a fallback, mail the first model declines stays in the Inbox and shows as Not Checked.</p>"
+    },
+    {
+      "h2": "Step 3: limit what the model is given",
+      "html": "<p>The model receives the sender, recipients, subject, a few delivery headers, the facts Coincide checks in code, and the first part of the message text. Attachments are never sent.</p><p>On the Rules page you can:</p><ul><li>Switch off sending message text. The model then judges on the sender, subject, headers and checked facts alone.</li><li>Set how much of the text is sent. The default is 4,000 characters.</li></ul><p>With a model on the Mac these settings matter less, since nothing leaves the Mac either way. They matter most if you use a hosted service.</p>"
+    },
+    {
+      "h2": "If you do use a hosted service",
+      "html": "<p>With OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or another server, what happens to the mail there is governed by that service. Read its terms before you choose it.</p><p>The command-line tools, Claude Code, Codex and OpenCode, use their own sign-in and plan, so mail handled by them goes wherever that tool sends it. Coincide runs them restricted: Claude Code with no tools, Codex in a read-only sandbox, OpenCode without permission to approve anything, all in an empty folder.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide see my email password?",
+      "a": "No. Mail does the moving, so Coincide never needs an account password."
+    },
+    {
+      "q": "Does Coincide collect usage data?",
+      "a": "No. There is no account, no server of Coincide's and no analytics."
+    },
+    {
+      "q": "Are attachments sent to the model?",
+      "a": "No. Attachments are never sent."
+    }
+  ],
+  "related": ["models/apple-intelligence", "models/ollama", "use-cases/privacy-minded", "security"]
+}

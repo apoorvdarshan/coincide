@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use a Google Gemini API key with Coincide</title>
+<meta name="description" content="Connect your own Google Gemini API key to Coincide and let a Gemini model sort unwanted mail in Apple Mail.">
+<link rel="canonical" href="https://coincide.dev/models/google-gemini">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use a Google Gemini API key with Coincide">
+<meta property="og:description" content="Connect your own Google Gemini API key to Coincide and let a Gemini model sort unwanted mail in Apple Mail.">
+<meta property="og:url" content="https://coincide.dev/models/google-gemini">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need Gmail to use Gemini with Coincide?", "acceptedAnswer": {"@type": "Answer", "text": "No. The model and your mail accounts are separate. A Gemini key can sort mail from any account in Apple Mail."}}, {"@type": "Question", "name": "Which Gemini model should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide does not recommend specific model names. Click Connect to see what your key offers, pick one, and try it on the Test page."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use Google Gemini with Coincide","item":"https://coincide.dev/models/google-gemini"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use Google Gemini with Coincide</h1>
+
+<p class="lede">Paste a Gemini API key and Coincide uses one of Google's Gemini models to decide what each new message is.</p>
+<h2>What it is in Coincide</h2><p>Gemini is Google's family of models. Coincide supports the Gemini API as one of its own-key options. You provide a key from your Google account, choose a model, and Coincide asks it about each new Inbox message.</p><p>Before asking, Coincide checks several facts in code and gives them to the model: whether a known brand name sits on an unrelated domain, whether SPF, DKIM and DMARC passed, where links really lead, and more. The model does not have to work those out from raw headers. See <a href="/features/checked-facts">the checked facts</a>.</p><h2>Set it up</h2><ol><li>Create a Gemini API key in your Google account.</li><li>In Coincide, open the Model page and choose Google Gemini.</li><li>Paste the key and click Connect. Coincide loads the list of models the service offers your account.</li><li>Pick a model from the list, or type its name.</li></ol><p>Coincide does not recommend specific model names, because providers change what they offer. Check the provider's own pages for its current models.</p><h2>Where your mail goes</h2><p>The request goes from your Mac to Google's Gemini service. Coincide has no server of its own in the path, no account and no analytics.</p><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><p>What Google does with that content is governed by Google's terms for the Gemini API. Check the terms that apply to your key before you connect a mailbox.</p><p>Using Gemini does not require a Gmail account, and a Gmail account does not require Gemini. The model you choose and the mail accounts you filter are independent. Coincide works on every account in Apple Mail whichever model you pick.</p><h2>Cost and speed</h2><p>Coincide is free. Whether and how much Google charges depends on your key, the model and your usage. Check Google's current pricing and limits. Coincide does not track them and makes no claim about them.</p><p>Hosted services limit how many requests you can make. If your key is over its limit when a message arrives, that request fails and the message stays in the Inbox. A <a href="/features/fallback-model">fallback model</a> is asked when the first is over its limit, fails or times out. Coincide has not measured Gemini's speed.</p><h2>When it is a good choice</h2><p>Gemini fits if you already have a Google API key for other projects and want a hosted model that does not depend on your Mac's hardware. If you are deciding between hosted services, the differences that matter are each provider's price, limits and data terms, and those are for you to compare. <a href="/guides/choose-a-model">Which model to pick</a> covers the trade-offs between hosted, local and on-device options.</p>
+<h2>Questions</h2><details><summary>Do I need Gmail to use Gemini with Coincide?</summary><p>No. The model and your mail accounts are separate. A Gemini key can sort mail from any account in Apple Mail.</p></details><details><summary>Which Gemini model should I pick?</summary><p>Coincide does not recommend specific model names. Click Connect to see what your key offers, pick one, and try it on the Test page.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/accounts/gmail"><span class="eyebrow">Mail accounts</span><h3>Use Coincide with Gmail in Apple Mail</h3><p>Use Coincide with a Gmail account in Apple Mail on the Mac. It catches what Gmail's own filter lets through.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

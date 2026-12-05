@@ -1,0 +1,48 @@
+{
+  "title": "Automatic updates and how they are verified - Coincide",
+  "description": "Coincide updates itself from its GitHub releases. Each download is checked against a SHA-256 checksum, the Developer ID signature and Gatekeeper.",
+  "h1": "Automatic updates, verified before install",
+  "lede": "Coincide keeps itself current from its GitHub releases. Each download has to pass three checks before it replaces the app you are running.",
+  "sections": [
+    {
+      "h2": "How updating works",
+      "html": "<p>Automatic updates are on by default. The app updates itself from the releases published on its <a href=\"https://github.com/apoorvdarshan/coincide\">GitHub repository</a>. Those releases are public. The disk image you download when you first install comes from the same place, so you can see what the app will fetch before it does.</p><p>The new version is swapped in after the app quits. Your open window is not replaced underneath you.</p><p>To find out whether there is a new version, the app first reads a small file on coincide.dev that names the latest release and its checksum. The download itself still comes from the GitHub release, and it must pass the checks below before it is used.</p>"
+    },
+    {
+      "h2": "Three checks on every download",
+      "html": "<p>A program that reads your mail should not install whatever it is handed. Before an update is used, it must pass all of these:</p><ol><li><strong>Checksum.</strong> The download is checked against a SHA-256 checksum, which shows the file arrived complete and unaltered.</li><li><strong>Same signer.</strong> The new app must be signed by the same Developer ID as the one you already run. An app signed by someone else is refused.</li><li><strong>Gatekeeper.</strong> The new app must be accepted by Gatekeeper, the macOS check for signed and notarized software.</li></ol><p>Coincide itself is signed with Developer ID and notarized by Apple, and every update has to meet the same bar.</p>"
+    },
+    {
+      "h2": "Turning automatic updates off",
+      "html": "<p>The setting is on the General page. Some people prefer to read the <a href=\"/changelog\">changelog</a> first and update by hand, and that is a reasonable choice.</p><p>With automatic updates off, you can still update in the way that matches how you installed. See the <a href=\"/guides/update\">update guide</a> for each method.</p>"
+    },
+    {
+      "h2": "If you installed with Homebrew or npm",
+      "html": "<p>All three install methods give you the same signed app.</p><ul><li><strong>Homebrew:</strong> installed with <code>brew install --cask apoorvdarshan/tap/coincide</code>.</li><li><strong>npm:</strong> installed with <code>npm install -g coincide-mail</code>. The installer downloads the same signed app, checks its checksum and copies it to Applications. Running <code>coincide-mail update</code> updates it.</li></ul>"
+    },
+    {
+      "h2": "Read the code yourself",
+      "html": "<p>Coincide is open source, so the updater is not a black box. You can read how it checks a download in the repository, or skip downloads entirely and <a href=\"/guides/build-from-source\">build the app from source</a> with Xcode 26 or later. The <a href=\"/security\">security page</a> covers the rest of how the app is built to be safe.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are automatic updates on by default?",
+      "a": "Yes. You can change this on the General page."
+    },
+    {
+      "q": "Where do updates come from?",
+      "a": "From the app's GitHub releases."
+    },
+    {
+      "q": "What is checked before an update is installed?",
+      "a": "An update must match its SHA-256 checksum, be signed by the same Developer ID and be accepted by Gatekeeper before it is swapped in."
+    }
+  ],
+  "related": [
+    "guides/update",
+    "security",
+    "changelog",
+    "guides/install"
+  ]
+}

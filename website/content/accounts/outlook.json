@@ -1,0 +1,44 @@
+{
+  "title": "AI spam filter for Outlook.com in Apple Mail - Coincide",
+  "description": "Use Coincide with an Outlook.com or Hotmail account in Apple Mail on the Mac. What it does and what it cannot do.",
+  "h1": "Use Coincide with an Outlook account in Apple Mail",
+  "lede": "Coincide works with an Outlook.com, Hotmail or Live address as long as you read it in Apple Mail on your Mac. It does not work in the Outlook app.",
+  "sections": [
+    {
+      "h2": "The account, not the app",
+      "html": "<p>\"Outlook\" means two things: Microsoft's mail service and Microsoft's mail app. Coincide works with the first and not the second.</p><ul><li><strong>An Outlook account in Apple Mail:</strong> yes. Coincide works with every account set up in Apple Mail.</li><li><strong>The Outlook app for Mac, or Outlook on the web:</strong> no. Coincide is a Mail extension and only runs inside Apple Mail on the Mac.</li></ul><p>If you read your Outlook address in the Outlook app today, you would need to add the account to Apple Mail and read it there for Coincide to do anything.</p>"
+    },
+    {
+      "h2": "What happens to a new message",
+      "html": "<p>Mail offers each new Inbox message to Coincide when it downloads it. Coincide checks some facts in code, then asks the model you chose. The answer is one of five verdicts: legitimate, cold pitch, spam, scam or phishing. For the last four, Coincide tells Mail to move the message to the Outlook account's Junk mailbox. Catching cold pitches can be switched off. The other three are always caught.</p><p>Mail does the moving, so Coincide never needs your Microsoft password.</p>"
+    },
+    {
+      "h2": "Alongside Microsoft's filter",
+      "html": "<p>Microsoft filters junk on its own servers before mail reaches you. Coincide works on whatever arrives in the Inbox after that. It does not change Microsoft's filter or its settings.</p><p>Because the move happens on the mail server, a message Coincide puts in Junk is in the account's junk folder everywhere else you read that address, including the Outlook app on a phone and Outlook on the web. So you can keep using Outlook on other devices. Only the Mac needs Apple Mail.</p>"
+    },
+    {
+      "h2": "Phishing that imitates Microsoft",
+      "html": "<p>Fake sign-in, account-suspended and password-expiry notices often pretend to come from large services, and Microsoft is one of the names they borrow. Coincide checks in code for a well-known brand name in the sender's display name while the address is on an unrelated domain, for failed SPF, DKIM and DMARC results, and for links that lead somewhere other than the sender's site. The model gets those facts with the message.</p><p>Real account and security notices from services you use count as legitimate. More on this under <a href=\"/features/phishing-protection\">phishing protection</a> and <a href=\"/spam/password-expiry-phishing\">password-expiry phishing</a>.</p>"
+    },
+    {
+      "h2": "Limits",
+      "html": "<p>Filtering happens on the Mac with Mail running. Mail that arrives while the Mac is asleep may not be offered to the extension. No model is perfect, so look in Junk now and then. If you want to see decisions before trusting them, use <a href=\"/features/watch-only\">Watch Only</a> mode, which flags unwanted mail orange and moves nothing.</p><p>For a work address on Microsoft's business service, see <a href=\"/accounts/exchange\">Exchange accounts</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there a Coincide add-in for the Outlook app?",
+      "a": "No. Coincide supports only Apple Mail on the Mac."
+    },
+    {
+      "q": "Will mail moved by Coincide show as junk in Outlook on my phone?",
+      "a": "Yes. The move happens on the mail server, so other devices show the message in the junk folder too."
+    }
+  ],
+  "related": [
+    "accounts/exchange",
+    "features/phishing-protection",
+    "spam/password-expiry-phishing",
+    "features/watch-only"
+  ]
+}

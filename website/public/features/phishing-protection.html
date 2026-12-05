@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phishing protection for Apple Mail - Coincide</title>
+<meta name="description" content="Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.">
+<link rel="canonical" href="https://coincide.dev/features/phishing-protection">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Phishing protection for Apple Mail - Coincide">
+<meta property="og:description" content="Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.">
+<meta property="og:url" content="https://coincide.dev/features/phishing-protection">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide visit the links in a message?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide checks in code where links lead and whether that differs from the sender's site, and looks for raw-number addresses and look-alike characters. The model has no tools, so it cannot open anything."}}, {"@type": "Question", "name": "Will a real password reset email be moved?", "acceptedAnswer": {"@type": "Answer", "text": "Account and security notices from services you use count as legitimate. If one is moved by mistake, find it in Junk and add the sender to Never Spam."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"Phishing protection for Apple Mail","item":"https://coincide.dev/features/phishing-protection"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>Phishing protection for Apple Mail</h1>
+
+<p class="lede">Phishing mail borrows a name you trust. Coincide checks whether the sender, the links and the delivery records match that name, then moves the fakes to Junk.</p>
+<h2>What counts as phishing</h2><p>The phishing verdict is for mail that pretends to be a real company, colleague or service. The goal is to steal a password, a code or card details, or to get you to open a link or attachment. Common shapes are:</p><ul><li>Fake sign-in notices</li><li>Account-suspended warnings</li><li>Payment-failed notices</li><li>Delivery-failed notices</li><li>Document-shared notices</li></ul><p>Phishing is always caught. It cannot be switched off.</p><h2>Signs checked in code</h2><p>Impersonation leaves marks that code can measure. Before the model is asked, Coincide checks:</p><ul><li><strong>Brand name, wrong domain.</strong> A well-known brand in the sender's display name while the address is on an unrelated domain.</li><li><strong>Where links lead.</strong> Whether a link's destination differs from the sender's site, and whether it uses a raw-number address or look-alike characters.</li><li><strong>SPF, DKIM and DMARC.</strong> Failures, or all three passing.</li><li><strong>Reply-To.</strong> A reply address on a different domain than the sender.</li></ul><p>These go to the model as facts, alongside the message itself. The model weighs them and returns a verdict with a one-sentence reason. More detail is on the <a href="/features/checked-facts">checked facts page</a>.</p><h2>Real notices stay put</h2><p>Services you use send real security mail, and you need it. Account and security notices from services you use count as legitimate, and so do receipts. All three of SPF, DKIM and DMARC passing is one of the facts the model is given, which helps it tell a real notice from a copy.</p><p>If a real notice does land in Junk, add the sender's address or domain to <a href="/features/sender-lists">Never Spam</a>.</p><h2>Phishing text cannot steer the filter</h2><p>Some mail is written to talk an AI into doing something. Coincide treats email text as untrusted data. The model has no tools. It only returns a verdict, and Coincide's code does the moving. Attachments are never sent to the model. The <a href="/security">security page</a> covers this in full.</p><h2>Limits worth knowing</h2><p>If the model fails or times out, the message stays in the Inbox, so a phishing mail can get through on a failed answer. A <a href="/features/fallback-model">fallback model</a> reduces that. Mail that arrives while the Mac is asleep may not be offered to the extension at all, which is a limit of Mail.</p><p>No model is perfect. Treat Coincide as one layer. If a message asks you to sign in, go to the service yourself instead of following the link.</p>
+<h2>Questions</h2><details><summary>Does Coincide visit the links in a message?</summary><p>Coincide checks in code where links lead and whether that differs from the sender's site, and looks for raw-number addresses and look-alike characters. The model has no tools, so it cannot open anything.</p></details><details><summary>Will a real password reset email be moved?</summary><p>Account and security notices from services you use count as legitimate. If one is moved by mistake, find it in Junk and add the sender to Never Spam.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/spam/account-suspended-phishing"><span class="eyebrow">Spam types</span><h3>Account suspended phishing</h3><p>&quot;Your account has been suspended&quot; emails push you to a fake sign-in page. Learn the signs and how Coincide checks the sender and links.</p></a><a class="card link" href="/spam/delivery-phishing"><span class="eyebrow">Spam types</span><h3>Delivery phishing emails</h3><p>Fake delivery notices ask for a small fee or your details to release a parcel. See the signs and how Coincide checks the links.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

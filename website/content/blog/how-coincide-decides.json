@@ -1,0 +1,35 @@
+{
+  "title": "How Coincide decides what is spam",
+  "description": "A walk through the pipeline: Mail hands over a message, sender lists, facts checked in code, the model's verdict, and the action.",
+  "h1": "How Coincide decides",
+  "lede": "A lot happens between an email arriving and it landing in Junk. Here is the whole path, step by step, and the reasons behind the parts I was most careful about.",
+  "date": "2026-12-05",
+  "author": "Apoorv Darshan",
+  "sections": [
+    {
+      "h2": "1. Mail hands over the message",
+      "html": "<p>Coincide is a Mac app that contains a Mail extension. Mail calls the extension as each new Inbox message downloads. I do not connect to your mail server and I never see your account password. Mail already has the message, and Mail does the moving later.</p><p>This has a cost I should be open about. Mail offers a message when it downloads it, so mail that arrives while the Mac is asleep may not be offered. That is a limit of Mail, and I cannot work around it.</p>"
+    },
+    {
+      "h2": "2. Your sender lists",
+      "html": "<p>You can keep two lists, Never Spam and Always Spam, with addresses or whole domains. An address wins over its domain, so you can block a domain and still allow one person at it. These lists are yours. Coincide does not learn from your corrections automatically, and I prefer it that way. When a sender is on a list, you know exactly why the message was treated the way it was.</p>"
+    },
+    {
+      "h2": "3. Facts checked in code",
+      "html": "<p>Before the model is asked anything, Coincide's code works out a set of facts about the message:</p><ul><li>A well-known brand name in the sender's display name while the address is on an unrelated domain.</li><li>Whether it was sent from a free personal mail address.</li><li>A Reply-To on a different domain than the sender.</li><li>SPF, DKIM and DMARC results: failures, or all three passing.</li><li>Where links lead, whether that differs from the sender's site, and raw-number addresses or look-alike characters.</li><li>Whether it is a real reply inside an existing thread, or just a subject that starts with \"Re:\".</li><li>An unsubscribe header, which means bulk mail.</li></ul><p>I do these in code because they are things code is good at. Comparing domains and reading authentication results is exact work. I would rather hand the model the answer than hope it works it out.</p>"
+    },
+    {
+      "h2": "4. The model's verdict and reason",
+      "html": "<p>The model you chose then receives the sender, recipients, subject, a few delivery headers, those checked facts, and the first part of the message text, unless you switched the text off under Rules. Attachments are never sent.</p><p>It answers with one of five verdicts: legitimate, cold pitch, spam, scam or phishing. It also gives one sentence saying why. Your own rules, written in plain sentences, steer that judgment.</p>"
+    },
+    {
+      "h2": "5. The action, and what happens on failure",
+      "html": "<p>If the verdict is unwanted, Coincide tells Mail to move the message to that account's Junk mailbox. In Watch Only mode it flags the message orange and moves nothing. Catching cold pitches can be switched off. The other three are always caught.</p><p>The rule I care about most is the failure rule. If the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Nothing is moved on a failed answer. A missed spam message is an annoyance. A real email lost to an error is worse, so every doubt resolves toward the Inbox.</p>"
+    },
+    {
+      "h2": "Why email text is treated as untrusted",
+      "html": "<p>An email is written by a stranger, and that stranger may know a model will read it. A message can contain text that tries to give the model instructions.</p><p>So Coincide treats email text as untrusted data. The model has no tools. It cannot move, delete, send or open anything. The only thing it returns is a verdict, and Coincide's code does the moving. The worst a manipulative email can do is get itself a wrong verdict, which is the same failure any filter has. More on this is on <a href=\"/security\">the security page</a>.</p>"
+    }
+  ],
+  "related": ["features/checked-facts", "security", "features/sender-lists", "blog/why-i-built-coincide"]
+}

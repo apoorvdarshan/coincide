@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI spam filter for Exchange in Apple Mail - Coincide</title>
+<meta name="description" content="Use Coincide with an Exchange work account in Apple Mail on the Mac, and what to consider before sending work mail to a model.">
+<link rel="canonical" href="https://coincide.dev/accounts/exchange">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="AI spam filter for Exchange in Apple Mail - Coincide">
+<meta property="og:description" content="Use Coincide with an Exchange work account in Apple Mail on the Mac, and what to consider before sending work mail to a model.">
+<meta property="og:url" content="https://coincide.dev/accounts/exchange">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does my IT administrator need to change the Exchange server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide runs on your Mac inside Apple Mail and installs nothing on the server. Check your organization's rules about installing software and about where mail may be sent."}}, {"@type": "Question", "name": "Can I use Coincide with work mail without any of it leaving my Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Apple Intelligence or a local model. Coincide has no server of its own."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Mail accounts","item":"https://coincide.dev/accounts"},{"@type":"ListItem","position":3,"name":"Use Coincide with an Exchange account","item":"https://coincide.dev/accounts/exchange"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/accounts">Mail accounts</a></nav>
+<h1>Use Coincide with an Exchange account</h1>
+
+<p class="lede">Exchange accounts are usually work accounts. Coincide works with them in Apple Mail, and a work mailbox deserves a little more thought about the model you pick.</p>
+<h2>It works through Mail</h2><p>Coincide works with every account set up in Apple Mail, Exchange included. It does not connect to the Exchange server itself and never needs your work password. Mail offers each new Inbox message to Coincide, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.</p><p>The move happens on the Exchange server. Your phone, the Outlook app and Outlook on the web show the message in the junk folder too. Coincide itself runs only in Apple Mail on the Mac. There is no version for the Outlook app or for Windows.</p><p>Nothing is installed on the server, so there is nothing for an administrator to set up. Whether you may install it on a work Mac is a question for your organization.</p><h2>Work mail and the model</h2><p>This is the part to settle first. A hosted model receives the sender, recipients, subject, a few delivery headers and the first part of the message text for each new Inbox message. What happens to it there is governed by that service. Many employers have rules about sending company mail to outside services.</p><p>Options that avoid the question:</p><ul><li><strong>Apple Intelligence:</strong> runs on the Mac, and nothing leaves it.</li><li><strong>Ollama or LM Studio:</strong> a local model on the Mac or local network.</li><li><strong>A server your company runs or has approved:</strong> enter it as an <a href="/models/openai-compatible">OpenAI-compatible server</a>. It must use https unless it is on this Mac or a <code>.local</code> name.</li></ul><p>You can also switch off sending message text under Rules. Attachments are never sent in any setup.</p><h2>What it adds to company filtering</h2><p>Organizations usually filter mail on the server before it reaches you. Coincide sees what arrives in the Inbox after that. Two kinds of mail are common in a work Inbox:</p><ul><li><strong>Cold pitches.</strong> Lead generation, outsourcing offers, sponsorship and partnership feelers, mass recruiter mail. They come from real senders, so a server filter often lets them in.</li><li><strong>Targeted phishing.</strong> Mail that pretends to be a colleague or a service your company uses, with a fake sign-in or shared-document notice.</li></ul><p>Coincide checks in code whether the Reply-To is on a different domain than the sender, whether a message is a real reply inside an existing thread or only has a subject that starts with "Re:", and where links lead. Real replies in a conversation are treated as legitimate.</p><h2>Start in Watch Only</h2><p>A missed customer email costs more than a missed newsletter. Begin with <a href="/features/watch-only">Watch Only</a>. Unwanted mail is flagged orange and nothing is moved. Read the reasons in Activity for a week. Add customers and partners to Never Spam by address or by domain. Then switch to Move to Junk if you are satisfied.</p><p>If the model fails or times out, the message stays in the Inbox. Coincide never moves mail on a failed answer.</p><h2>For a team</h2><p>Coincide has no central console and no shared settings. Each person installs it on their own Mac and sets their own model, rules and lists. See <a href="/use-cases/small-teams">Coincide for small teams</a>.</p>
+<h2>Questions</h2><details><summary>Does my IT administrator need to change the Exchange server?</summary><p>No. Coincide runs on your Mac inside Apple Mail and installs nothing on the server. Check your organization's rules about installing software and about where mail may be sent.</p></details><details><summary>Can I use Coincide with work mail without any of it leaving my Mac?</summary><p>Yes. Choose Apple Intelligence or a local model. Coincide has no server of its own.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a><a class="card link" href="/models/openai-compatible"><span class="eyebrow">Models</span><h3>Use any OpenAI-compatible server with Coincide</h3><p>Point Coincide at any OpenAI-compatible server address: a self-hosted model, a company gateway, or another provider.</p></a><a class="card link" href="/use-cases/small-teams"><span class="eyebrow">Use cases</span><h3>Coincide for small teams</h3><p>Using Coincide in a small team: what each Mac needs, how shared mailboxes behave, and the invoice and impersonation mail it is built to catch.</p></a><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

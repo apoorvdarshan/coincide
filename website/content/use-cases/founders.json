@@ -1,0 +1,39 @@
+{
+  "title": "A spam filter for founders using Apple Mail - Coincide",
+  "description": "Founders get cold pitches all day and cannot afford to miss a customer. How to set up Coincide so sales mail goes to Junk and users get through.",
+  "h1": "Coincide for founders",
+  "lede": "Your address is on your website, so every agency and lead seller has it. Your customers use the same address. Coincide is built to tell the two apart.",
+  "sections": [
+    {
+      "h2": "The founder's inbox problem",
+      "html": "<p>Once a company has a public site, the founder's inbox fills with mail from strangers who want to sell something: lead generation, SEO, web design, app development, outsourcing, backlink and guest-post requests. None of it is illegal, and much of it is written to look personal, so it does not look like classic junk.</p><p>You cannot simply block strangers, because the mail you most need also comes from strangers. A user reporting a bug has never written to you before either.</p>"
+    },
+    {
+      "h2": "What gets through and what does not",
+      "html": "<p>Coincide gives unsolicited sales and outreach its own verdict, <a href=\"/features/cold-pitch-blocker\">cold pitch</a>, and moves it to Junk. It treats these as legitimate:</p><ul><li>Users of your own product writing with a bug or a question</li><li>Replies in a conversation</li><li>Receipts, and account and security notices from services you use</li></ul><p>It also checks in code whether a message is a real reply in an existing thread or only has a subject starting with \"Re:\". Sales follow-ups sometimes use that fake prefix to look like a conversation.</p>"
+    },
+    {
+      "h2": "Decide what you want from investors and partners",
+      "html": "<p>The cold pitch verdict includes investor or partnership feelers and sponsorship pitches. Whether you want those depends on where the company is.</p><ul><li>If you never want them, leave the setting as it is.</li><li>If you want some, write a <a href=\"/features/custom-rules\">rule in a plain sentence</a> on the Rules page saying which kind of outreach is welcome. This is an example, so word yours to fit: <em>I am raising a seed round. Keep mail from investors.</em></li><li>If you want all cold mail, switch cold pitches off. Spam, scams and phishing are still caught.</li></ul><p>For firms and people you already know, add their address or domain to <a href=\"/features/sender-lists\">Never Spam</a>.</p>"
+    },
+    {
+      "h2": "Scams aimed at companies",
+      "html": "<p>Founders are targets for mail that goes after money. Fake invoices and payment requests are scams. Fake payment-failed and account-suspended notices that pretend to be a service you pay for are phishing. Both are always caught, and Coincide checks for a known brand name on an unrelated domain and for links that lead somewhere other than the sender's site.</p>"
+    },
+    {
+      "h2": "A sensible start",
+      "html": "<p>A missed customer email costs more than a missed pitch, so begin carefully.</p><ol><li>Start in <a href=\"/features/watch-only\">Watch Only mode</a>. Unwanted mail is flagged orange and nothing moves.</li><li>Read the Activity page for a few days. Every decision has a one-sentence reason.</li><li>Add rules and Never Spam entries for anything it got wrong.</li><li>Switch to Move to Junk, and keep looking in Junk now and then. No model is perfect.</li></ol><p>If customer mail is confidential, read <a href=\"/guides/choose-a-model\">choosing a model</a>. Apple Intelligence and local models keep mail on the Mac. With a hosted service, what happens to the mail there is governed by that service.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Coincide move support requests from my users to Junk?",
+      "a": "Users of your own product writing with a bug or question count as legitimate. No model is perfect, so check Junk now and then, and add a rule of your own describing your product if needed."
+    },
+    {
+      "q": "Does it work with a shared support address?",
+      "a": "Coincide works with every account set up in Apple Mail on your Mac. For IMAP, iCloud, Gmail and Exchange accounts the move to Junk happens on the mail server, so others using that account see it there too."
+    }
+  ],
+  "related": ["features/cold-pitch-blocker", "spam/cold-sales-emails", "spam/follow-up-emails", "features/custom-rules"]
+}

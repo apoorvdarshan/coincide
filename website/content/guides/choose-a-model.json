@@ -1,0 +1,43 @@
+{
+  "title": "How to choose a model for Coincide - Coincide",
+  "description": "Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.",
+  "h1": "Choose a model",
+  "lede": "Coincide does not come with one fixed model. You pick what reads your mail. The choice mostly comes down to where your mail goes, what it costs you, and how long each message takes.",
+  "sections": [
+    {
+      "h2": "The four kinds of model",
+      "html": "<table><thead><tr><th>Choice</th><th>Where the mail goes</th><th>Key needed</th></tr></thead><tbody><tr><td>Apple Intelligence</td><td>Nowhere. It runs on the Mac.</td><td>No</td></tr><tr><td>Ollama or LM Studio</td><td>Stays on the Mac or your local network.</td><td>No</td></tr><tr><td>Your own API key</td><td>To the service you pick.</td><td>Yes</td></tr><tr><td>Claude Code, Codex, OpenCode</td><td>Through the tool, using its own sign-in.</td><td>No</td></tr></tbody></table><p>You set this on the Model page.</p>"
+    },
+    {
+      "h2": "Apple Intelligence: free and on the Mac",
+      "html": "<p>Apple Intelligence is free, needs no key, and nothing leaves the Mac. It needs Apple silicon and Apple Intelligence turned on in System Settings.</p><p>The trade-offs:</p><ul><li>It reads about the first 3,000 characters of a message.</li><li>It declines some kinds of mail. Those stay in the Inbox and show as Not Checked.</li><li>It took about 1 to 5 seconds a message on an M4 Mac.</li></ul><p>More on <a href=\"/models/apple-intelligence\">the Apple Intelligence page</a>.</p>"
+    },
+    {
+      "h2": "Ollama and LM Studio: local models you run",
+      "html": "<p>If you already run models with <a href=\"/models/ollama\">Ollama</a> or <a href=\"/models/lm-studio\">LM Studio</a>, Coincide can use them through their OpenAI-compatible servers. No key is needed, and mail stays on the Mac or your local network.</p><p>The default addresses are <code>http://localhost:11434/v1</code> for Ollama and <code>http://localhost:1234/v1</code> for LM Studio. You choose which model the server runs. Plain http is accepted only for this Mac and .local names. Any other address must use https.</p>"
+    },
+    {
+      "h2": "Your own API key: hosted services",
+      "html": "<p>You can use OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server address.</p><ol><li>Open the Model page and pick the service.</li><li>Enter your API key.</li><li>Press Connect to load the service's model list, then pick a model. You can also type the model name.</li></ol><p>Coincide does not recommend specific model names. With a hosted service, what happens to the mail there is governed by that service. Your key stays on the Mac, in a file only your user account can read.</p>"
+    },
+    {
+      "h2": "Command-line tools: use a plan you already have",
+      "html": "<p>If Claude Code, Codex or OpenCode is installed and signed in, Coincide can ask it. There is no key to enter. The tool uses its own sign-in and plan.</p><p>The trade-offs: these tools take several seconds a message (4 to 8 seconds in one test), and the Coincide app has to be running. Each tool is restricted. Claude Code runs with no tools, Codex in a read-only sandbox, OpenCode without permission to approve anything, and all run in an empty folder.</p>"
+    },
+    {
+      "h2": "Add a fallback",
+      "html": "<p>Whatever you pick, you can set a fallback model. It is a second model that is asked when the first fails, is over its limit, or times out. For example, you can put Apple Intelligence first and another model second for the mail it declines.</p><p>If no model gives a usable answer, the message stays in the Inbox. Nothing is moved on a failed answer.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which model is the most private?",
+      "a": "Apple Intelligence, because nothing leaves the Mac. Ollama and LM Studio keep mail on the Mac or your local network."
+    },
+    {
+      "q": "Can I change the model later?",
+      "a": "Yes. Change it on the Model page at any time. Use the Test page to see how the new model judges a message before real mail arrives."
+    }
+  ],
+  "related": ["models/apple-intelligence", "models/ollama", "features/fallback-model", "guides/keep-mail-private"]
+}

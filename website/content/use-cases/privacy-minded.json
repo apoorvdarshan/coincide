@@ -1,0 +1,43 @@
+{
+  "title": "A private AI spam filter for Apple Mail - Coincide",
+  "description": "Use Coincide with Apple Intelligence or a local model so mail stays on your Mac. No account, no analytics, no server of Coincide's.",
+  "h1": "Coincide for people who care where their mail goes",
+  "lede": "An AI spam filter has to show your mail to a model. With Coincide you choose that model, and it can be one that runs on your own Mac.",
+  "sections": [
+    {
+      "h2": "The usual trade",
+      "html": "<p>An AI filter is only useful if a model reads your mail. The question is whose model, running where, and who else gets a copy.</p><p>Coincide is built differently. It is a Mac app with a Mail extension. It never needs your account password, because Mail does the moving. It has no account, no server of its own and no analytics. Settings, API keys and history stay on your Mac.</p>"
+    },
+    {
+      "h2": "Models that keep mail on the Mac",
+      "html": "<ul><li><strong><a href=\"/models/apple-intelligence\">Apple Intelligence</a>.</strong> Runs on the Mac. Free, no key, and nothing leaves the Mac. It needs Apple silicon and Apple Intelligence turned on in System Settings. It reads about the first 3,000 characters of a message and declines some kinds of mail. Those stay in the Inbox and show as Not Checked.</li><li><strong><a href=\"/models/ollama\">Ollama</a> and <a href=\"/models/lm-studio\">LM Studio</a>.</strong> Local models through their OpenAI-compatible servers. No key needed. Mail stays on the Mac or your local network.</li></ul><p>If you set a fallback model, make it a local one too. A hosted fallback would receive the messages your first model could not handle.</p>"
+    },
+    {
+      "h2": "If you do use a hosted service",
+      "html": "<p>You may prefer a hosted model for its judgment. Then be clear about what is sent. The model receives the sender, recipients, subject, a few delivery headers, the facts Coincide checked in code and the first part of the message text, up to a length you set. The default is 4,000 characters.</p><p>Two things limit this:</p><ul><li>Attachments are never sent.</li><li>You can switch off sending message text on the Rules page, and lower the length if you keep it on.</li></ul><p>What happens to the mail at a hosted service is governed by that service. Coincide cannot change that.</p>"
+    },
+    {
+      "h2": "What Coincide stores",
+      "html": "<p>Activity history holds the most recent 500 decisions and is kept on the Mac only. API keys are stored in a file only your user account can read. They are not in the Keychain.</p><p>The app is not sandboxed, so that it can ask macOS whether the extension is on and run command-line tools. The Mail extension is the only part that reads mail, and it is sandboxed. Plain http connections are accepted only for this Mac and .local names. Everything else must be https.</p>"
+    },
+    {
+      "h2": "Check it yourself",
+      "html": "<p>You do not have to take this page's word. Coincide is open source, and the code is at <a href=\"https://github.com/apoorvdarshan/coincide\">github.com/apoorvdarshan/coincide</a>. You can <a href=\"/guides/build-from-source\">build it yourself</a> with Xcode 26 or later. The released app is signed with Developer ID and notarized by Apple.</p><p>The step-by-step version of this page is <a href=\"/guides/keep-mail-private\">the most private setup</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide send my mail to its own servers?",
+      "a": "Coincide has no server of its own, no account and no analytics. Mail goes only to the model you choose, which can run on your Mac."
+    },
+    {
+      "q": "Does Coincide need my email password?",
+      "a": "No. Mail does the moving, so Coincide never needs the account password."
+    },
+    {
+      "q": "Can I stop the message body being sent to the model?",
+      "a": "Yes. Sending message text can be switched off on the Rules page. Attachments are never sent in any case."
+    }
+  ],
+  "related": ["guides/keep-mail-private", "models/apple-intelligence", "models/ollama", "security"]
+}

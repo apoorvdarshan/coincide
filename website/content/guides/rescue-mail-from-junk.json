@@ -1,0 +1,39 @@
+{
+  "title": "A wanted email went to Junk: what to do - Coincide",
+  "description": "Move the message back, read why Coincide judged it that way, and stop it from happening again with Never Spam or a rule.",
+  "h1": "Rescue a wanted email from Junk",
+  "lede": "No model is perfect, and sooner or later a message you wanted will land in Junk. Nothing is lost. Coincide never deletes mail, so the message is sitting in that account's Junk mailbox.",
+  "sections": [
+    {
+      "h2": "Get the message back",
+      "html": "<ol><li>Open Mail and go to the Junk mailbox of the account the message was sent to.</li><li>Find the message.</li><li>Move it back to your Inbox.</li></ol><p>For IMAP, iCloud, Gmail and Exchange accounts, Coincide's move happened on the mail server. That means your other devices also showed the message in Junk, and you can look for it there too if you are away from the Mac.</p>"
+    },
+    {
+      "h2": "Find out why it was moved",
+      "html": "<ol><li>Open Coincide and go to the Activity page.</li><li>Use search or the filters to find the message.</li><li>Read the verdict and its one-sentence reason.</li></ol><p>The verdict will be one of cold pitch, spam, scam or phishing. The reason tells you what the model saw. Often it points at something real about the message, such as a stranger selling a service, or a link that leads somewhere other than the sender's own site.</p><p>Activity keeps the most recent 500 decisions on your Mac.</p>"
+    },
+    {
+      "h2": "Stop it happening again",
+      "html": "<p>Coincide does not learn from your corrections automatically. Moving a message out of Junk does not change the next decision. Pick the fix that matches the cause:</p><ul><li><strong>You trust this sender.</strong> In Activity, add the sender to Never Spam. You can list an address or a whole domain, and an address wins over its domain.</li><li><strong>You want this kind of mail.</strong> Write a rule in a plain sentence on the Rules page. See <a href=\"/guides/write-rules\">how to write rules</a>.</li><li><strong>It was a cold pitch and you want pitches.</strong> Switch off catching cold pitches on the Rules page. Spam, scams and phishing are still caught.</li></ul>"
+    },
+    {
+      "h2": "Check that the fix works",
+      "html": "<ol><li>Open the Test page.</li><li>Paste the rescued message's raw source, or open it as an .eml file.</li><li>Confirm the verdict is now legitimate.</li></ol><p>Nothing is moved from the Test page, so this is a safe way to check a new rule against the exact message that went wrong.</p>"
+    },
+    {
+      "h2": "If it keeps happening",
+      "html": "<p>If wanted mail goes to Junk often, change the setup instead of fixing one message at a time:</p><ul><li>Switch to Watch Only on the Rules page. Unwanted mail is flagged orange and nothing is moved, so you can see the decisions without the risk.</li><li>Try a different model on the Model page. Models differ in how they judge borderline mail. See <a href=\"/guides/choose-a-model\">how to choose a model</a>.</li><li>Check whether sending message text is switched off under Rules. Without the text, the model has less to go on.</li></ul><p>Whatever you choose, keep looking in Junk now and then.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Did Coincide delete anything?",
+      "a": "No. Coincide does not delete mail. It tells Mail to move unwanted messages to the account's Junk mailbox."
+    },
+    {
+      "q": "Will Coincide remember that I moved the message back?",
+      "a": "No. It does not learn from corrections automatically. Add the sender to Never Spam or write a rule."
+    }
+  ],
+  "related": ["features/sender-lists", "features/activity-log", "guides/write-rules", "features/watch-only"]
+}

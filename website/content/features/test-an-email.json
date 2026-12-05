@@ -1,0 +1,39 @@
+{
+  "title": "Test an email: get a verdict without moving it - Coincide",
+  "description": "Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.",
+  "h1": "Test an email before you trust the filter",
+  "lede": "The Test page runs one message through Coincide and shows you the verdict. Nothing is moved, so you can try anything.",
+  "sections": [
+    {
+      "h2": "How it works",
+      "html": "<p>There are two ways to give the Test page a message:</p><ul><li>Paste the message's raw source.</li><li>Open an .eml file.</li></ul><p>Coincide then does what it does for new mail. It checks its facts in code, asks the model you chose and shows the verdict. The difference is the last step: on the Test page, nothing is moved.</p>"
+    },
+    {
+      "h2": "Why raw source",
+      "html": "<p>Much of what Coincide looks at is not visible when you read an email. The raw source includes the headers, and the headers carry the evidence:</p><ul><li>SPF, DKIM and DMARC results</li><li>The Reply-To address, and whether it is on a different domain than the sender</li><li>The unsubscribe header that marks bulk mail</li><li>Whether the message is a real reply inside an existing thread</li></ul><p>Pasting only the visible text would leave these out. With the full source, the test sees the same message Mail would hand to the extension. The <a href=\"/features/checked-facts\">checked facts page</a> lists everything that is examined.</p>"
+    },
+    {
+      "h2": "Good uses for the Test page",
+      "html": "<ul><li><strong>Checking a new model.</strong> After you set up a model, test a message you know is junk and one you know is wanted. You find out whether the connection works and how the model judges, before any real mail depends on it.</li><li><strong>Checking a rule.</strong> After writing a <a href=\"/features/custom-rules\">rule of your own</a>, test the message that prompted it and see whether the verdict changed.</li><li><strong>Understanding a mistake.</strong> If a wanted message went to Junk, test it again after adding a rule or changing a setting.</li><li><strong>A suspicious message.</strong> If something in your Inbox looks off, test it and read what Coincide makes of it.</li></ul>"
+    },
+    {
+      "h2": "What a test tells you, and what it does not",
+      "html": "<p>A test shows how your current model and settings judge one message. No model is perfect, so one passing test is not a guarantee about the next similar email.</p><p>Keep in mind that a test still asks the model. If you use a hosted service, the tested message's details go to that service as they would for new mail. With Apple Intelligence, Ollama or LM Studio, the test stays on your Mac or local network.</p>"
+    },
+    {
+      "h2": "Testing new mail as it arrives",
+      "html": "<p>The Test page handles one message at a time. To watch Coincide work on everything that arrives without letting it move anything, use <a href=\"/features/watch-only\">Watch Only mode</a>. It flags unwanted mail orange and leaves it in the Inbox. The two fit together well in <a href=\"/guides/first-week\">your first week</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does testing a message move it or change it?",
+      "a": "No. The Test page shows the verdict only. Nothing is moved."
+    },
+    {
+      "q": "What file types can I open?",
+      "a": "You can open an .eml file, or paste a message's raw source."
+    }
+  ],
+  "related": ["features/watch-only", "features/custom-rules", "features/checked-facts", "guides/choose-a-model"]
+}

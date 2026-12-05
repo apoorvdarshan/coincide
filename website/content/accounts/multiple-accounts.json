@@ -1,0 +1,52 @@
+{
+  "title": "One spam filter for all your Apple Mail accounts",
+  "description": "Coincide filters every account set up in Apple Mail on the Mac at once, moving unwanted mail to each account's own Junk.",
+  "h1": "Use Coincide with several mail accounts",
+  "lede": "Work, personal, an old address, a project domain. If they are all in Apple Mail, Coincide covers all of them from one app.",
+  "sections": [
+    {
+      "h2": "Nothing to add per account",
+      "html": "<p>Coincide has no list of accounts to fill in. It is a Mail extension, and Mail calls it as each new Inbox message downloads. Every account set up in Apple Mail is covered once you select Coincide under Mail &gt; Settings &gt; Extensions. Add another account to Mail later and its mail is offered too.</p><p>No passwords are involved. Mail already has access to each account and does the moving.</p>"
+    },
+    {
+      "h2": "Each account keeps its own Junk",
+      "html": "<p>When Coincide judges a message unwanted, it tells Mail to move it to that account's Junk mailbox. Mail from your work account goes to the work Junk. Mail from your personal account goes to the personal Junk. Nothing is mixed between accounts.</p><p>For server-based accounts such as IMAP, iCloud, Gmail and Exchange, the move happens on the mail server. Each address looks the same on your phone as on your Mac.</p>"
+    },
+    {
+      "h2": "One filter in place of several",
+      "html": "<p>Each mail service has its own spam filtering, and they differ in what they let through. One of your accounts may be nearly clean while another fills with pitches. Coincide applies the same five verdicts to all of them: legitimate, cold pitch, spam, scam, phishing.</p><p>The Activity page shows every decision with its reason, and you can search and filter it. Overview shows counts for the last 7 days and the most recent decisions. History is kept on the Mac only, for the most recent 500 decisions. With several busy accounts, that fills faster than with one.</p>"
+    },
+    {
+      "h2": "Rules that fit mixed mail",
+      "html": "<p>Different accounts get different mail. A recruiter's message may be welcome at one address and noise at another. Some ways to handle that with what Coincide offers:</p><ul><li><strong>Sender lists.</strong> Never Spam and Always Spam take addresses or whole domains. Add your employer's domain and your key clients to Never Spam.</li><li><strong>Your own rules.</strong> Written in plain sentences. The model receives each message's recipients, so a rule can mention the address the mail was sent to. Check such a rule on the Test page before relying on it.</li><li><strong>The cold pitch switch.</strong> If pitches matter to you, switch that category off. Spam, scams and phishing are still caught.</li></ul><p>See <a href=\"/features/custom-rules\">your own rules</a> and <a href=\"/features/sender-lists\">sender lists</a>.</p>"
+    },
+    {
+      "h2": "Pick the model for your most sensitive account",
+      "html": "<p>The model you choose reads new mail from all your accounts. If one of them is a work account with rules about where mail may go, choose the model with that account in mind. Apple Intelligence and local models keep mail on the Mac. A hosted service receives the first part of every new Inbox message, whichever account it came to.</p><p>More accounts also means more messages. With your own API key, the provider bills for what you use. With a command-line tool, each message takes several seconds and counts against the tool's plan.</p>"
+    },
+    {
+      "h2": "The same limits apply to all",
+      "html": "<p>Filtering happens on the Mac with Mail running. Mail that arrives while the Mac is asleep may not be offered to the extension. No model is perfect, so look through each account's Junk now and then.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is there a limit on the number of accounts?",
+      "a": "Coincide works with every account set up in Apple Mail. It has no account list of its own."
+    },
+    {
+      "q": "Do I need a separate install or key for each account?",
+      "a": "No. One install on the Mac covers the accounts in Apple Mail."
+    },
+    {
+      "q": "Where does junk from each account go?",
+      "a": "To that account's own Junk mailbox."
+    }
+  ],
+  "related": [
+    "features/sender-lists",
+    "features/custom-rules",
+    "features/activity-log",
+    "guides/choose-a-model"
+  ]
+}

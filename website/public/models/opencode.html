@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use OpenCode as the model for Coincide in Apple Mail</title>
+<meta name="description" content="Coincide can run OpenCode, signed in on your Mac, to judge new mail in Apple Mail. No key to enter in Coincide.">
+<link rel="canonical" href="https://coincide.dev/models/opencode">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Use OpenCode as the model for Coincide in Apple Mail">
+<meta property="og:description" content="Coincide can run OpenCode, signed in on your Mac, to judge new mail in Apple Mail. No key to enter in Coincide.">
+<meta property="og:url" content="https://coincide.dev/models/opencode">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which model does OpenCode use for Coincide?", "acceptedAnswer": {"@type": "Answer", "text": "Whatever you have set up in OpenCode. Coincide does not choose or recommend a model for it."}}, {"@type": "Question", "name": "Is there a key to paste?", "acceptedAnswer": {"@type": "Answer", "text": "Not in Coincide. OpenCode uses its own sign-in and plan."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Models","item":"https://coincide.dev/models"},{"@type":"ListItem","position":3,"name":"Use OpenCode with Coincide","item":"https://coincide.dev/models/opencode"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/models">Models</a></nav>
+<h1>Use OpenCode with Coincide</h1>
+
+<p class="lede">OpenCode is an open-source command-line coding tool. If it is installed and signed in, Coincide can use it to judge your new mail.</p>
+<h2>What it is in Coincide</h2><p>Coincide supports three command-line tools as models: Claude Code, Codex and OpenCode. With OpenCode, Coincide runs the tool once for each new Inbox message and takes back a verdict with a one-sentence reason.</p><p>OpenCode is not tied to one model company. It answers with whatever provider and model you have set up in OpenCode itself. Coincide does not manage that. It uses OpenCode as it finds it.</p><h2>Set it up</h2><ol><li>Install OpenCode on your Mac and sign in to it, following its own instructions.</li><li>Open Coincide, go to the Model page and choose OpenCode.</li></ol><p>There is no key to enter in Coincide. The tool uses its own sign-in and its own plan. If the tool is not installed or not signed in, Coincide cannot use it.</p><h2>How it runs, and how it is fenced in</h2><p>The Mail extension, the only part of Coincide that reads mail, is sandboxed. It cannot launch OpenCode. The Coincide app does that for it, over a token-guarded connection on <code>127.0.0.1</code>. So the app has to be running.</p><p>Coincide runs OpenCode without permission to approve anything, and in an empty folder. It cannot approve actions for itself, and there is nothing in the folder to work on, so what is left is to answer. Coincide's own code decides what happens to the message after that.</p><h2>Where your mail goes</h2><p>This depends on your OpenCode setup. The request goes to the provider you are signed in to in OpenCode, and that service governs what happens to it. If you are unsure which provider OpenCode is using, check in OpenCode before you choose it in Coincide.</p><p>For each new Inbox message, the model receives the sender, the recipients, the subject, a few delivery headers, the facts Coincide checked in code, and the first part of the message text. You set how much text is sent (the default is 4,000 characters), and you can switch message text off under Rules. Attachments are never sent.</p><h2>Cost and speed</h2><p>Coincide is free. What you pay is decided by the plan or provider behind your OpenCode sign-in. Check its limits, because every new message is one more request.</p><p>Command-line tools take several seconds a message, 4 to 8 seconds in one test. When the tool fails, times out or returns an unreadable answer, the message stays in the Inbox. You can add a <a href="/features/fallback-model">fallback model</a> for those cases.</p><h2>When it is a good choice</h2><p>OpenCode is a good choice when it is already part of your work and already signed in to a provider you trust with your mail. It is also a way to reach a provider through its sign-in when you do not want to handle an API key.</p><p>If you have none of the command-line tools installed, there is no reason to install one for Coincide. <a href="/models/apple-intelligence">Apple Intelligence</a> or your own key is less to set up. <a href="/guides/choose-a-model">Which model to pick</a> compares them.</p>
+<h2>Questions</h2><details><summary>Which model does OpenCode use for Coincide?</summary><p>Whatever you have set up in OpenCode. Coincide does not choose or recommend a model for it.</p></details><details><summary>Is there a key to paste?</summary><p>Not in Coincide. OpenCode uses its own sign-in and plan.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/claude-code"><span class="eyebrow">Models</span><h3>Use Claude Code with Coincide</h3><p>Let Coincide use Claude Code, already installed and signed in on your Mac, to sort Apple Mail. No API key to enter.</p></a><a class="card link" href="/models/codex"><span class="eyebrow">Models</span><h3>Use Codex with Coincide</h3><p>Coincide can run the Codex command-line tool, using its own sign-in and plan, to sort spam in Apple Mail.</p></a><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

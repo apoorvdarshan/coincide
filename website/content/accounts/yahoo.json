@@ -1,0 +1,44 @@
+{
+  "title": "AI spam filter for Yahoo Mail in Apple Mail - Coincide",
+  "description": "Use Coincide with a Yahoo Mail account in Apple Mail on the Mac to move spam, scams and phishing to Junk.",
+  "h1": "Use Coincide with Yahoo Mail in Apple Mail",
+  "lede": "A Yahoo address set up in Apple Mail on your Mac is covered by Coincide like any other account. Here is what that looks like in practice.",
+  "sections": [
+    {
+      "h2": "What you need",
+      "html": "<ul><li>A Mac running macOS 26 or later.</li><li>Your Yahoo account added to Apple Mail.</li><li>Coincide installed and turned on under Mail &gt; Settings &gt; Extensions. The app's Overview shows \"Linked to Mail\" once it is on.</li></ul><p>That is all. Coincide has no account of its own and asks for no Yahoo password, because Mail does the moving. It works with accounts Apple Mail can open. See <a href=\"/guides/install\">how to install</a>.</p>"
+    },
+    {
+      "h2": "What it catches in a Yahoo Inbox",
+      "html": "<p>Yahoo runs its own spam filter on its servers, and Coincide sees the mail that passes it. A long-lived personal address may be on many senders' lists. The kinds of mail Coincide looks for:</p><ul><li><strong>Spam:</strong> bulk junk, pills, gambling, adult content, crypto promotions, fake giveaways, newsletters you never signed up for.</li><li><strong>Scams:</strong> inheritance and lottery stories, fake invoices, fake job offers, gift-card requests, fake support numbers, blackmail mail.</li><li><strong>Phishing:</strong> fake sign-in, account-suspended, payment-failed and delivery-failed notices.</li><li><strong>Cold pitches:</strong> unsolicited sales and outreach from strangers. You can switch this one off.</li></ul><p>Newsletters and promotions you plausibly signed up for are treated as legitimate. Coincide is not trying to empty your Inbox of every commercial email.</p>"
+    },
+    {
+      "h2": "Newsletters you no longer want",
+      "html": "<p>An older personal address often collects subscriptions you did sign up for once and no longer read. Coincide does not unsubscribe you, and a model will usually see those as legitimate.</p><p>You have two tools for them. Add the sender's address or whole domain to Always Spam, from the Activity page or under Rules. Or write a rule of your own in a plain sentence describing what you do not want. An address on a list wins over its domain, so you can block a domain and still allow one address from it. See <a href=\"/features/sender-lists\">Never Spam and Always Spam</a>.</p>"
+    },
+    {
+      "h2": "Where the mail ends up",
+      "html": "<p>Unwanted mail moves to the Yahoo account's Junk mailbox in Mail. The move happens on Yahoo's server, so the message is in the account's spam folder in the Yahoo app and on the Yahoo website as well. Coincide does not delete anything.</p><p>Check that folder now and then. No model is perfect, and Coincide does not learn from corrections on its own. If a wanted message was moved, move it back and add the sender to Never Spam.</p>"
+    },
+    {
+      "h2": "Choosing a model for a personal mailbox",
+      "html": "<p>A personal Yahoo Inbox holds receipts, family mail and account notices. If you would prefer none of it to leave your Mac, choose Apple Intelligence or a local model. With a hosted service, the first part of each new message is sent to that service and is governed by its terms. <a href=\"/guides/choose-a-model\">Which model to pick</a> lays out the trade-offs.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide work in the Yahoo Mail app or website?",
+      "a": "No. It runs only in Apple Mail on the Mac. The result of a move shows up elsewhere because it happens on the server."
+    },
+    {
+      "q": "Can Coincide unsubscribe me from old newsletters?",
+      "a": "No. It does not unsubscribe, delete or reply. You can add a sender or domain to Always Spam so its mail goes to Junk."
+    }
+  ],
+  "related": [
+    "features/sender-lists",
+    "spam/unwanted-newsletters",
+    "guides/install",
+    "guides/choose-a-model"
+  ]
+}

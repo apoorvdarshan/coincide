@@ -1,0 +1,39 @@
+{
+  "title": "Spam stayed in the Inbox: how to fix it - Coincide",
+  "description": "Work out why Coincide left an unwanted email in your Inbox and what to change so the next one is caught.",
+  "h1": "Spam stayed in the Inbox",
+  "lede": "When an unwanted message is still in your Inbox, there are only a few possible causes. Either Coincide never saw it, the model gave no usable answer, or the model judged it legitimate. Activity tells you which.",
+  "sections": [
+    {
+      "h2": "Step 1: look the message up in Activity",
+      "html": "<ol><li>Open Coincide and go to the Activity page.</li><li>Search for the sender or subject.</li><li>Note what you find: no entry, Not Checked, or a legitimate verdict with a reason.</li></ol><p>Activity lists every decision with its reason, so this one check tells you where to go next.</p>"
+    },
+    {
+      "h2": "If there is no entry: Coincide never saw it",
+      "html": "<p>Mail offers a message to the extension when it downloads it. Check these:</p><ul><li><strong>Is Coincide linked?</strong> The Overview page should show \"Linked to Mail\" and the switch should be on. If not, see <a href=\"/guides/not-linked-to-mail\">the linking guide</a>.</li><li><strong>Was Mail running on the Mac?</strong> Filtering happens on the Mac, and Mail must be running there.</li><li><strong>Was the Mac asleep?</strong> Mail that arrives while the Mac is asleep may not be offered to the extension. This is a Mail limit, not specific to Coincide.</li></ul>"
+    },
+    {
+      "h2": "If it shows Not Checked or a failure",
+      "html": "<p>When the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Nothing is moved on a failed answer. That is deliberate. A failure should never cost you a real email.</p><p>With Apple Intelligence, some kinds of mail are declined and show as Not Checked. The fix is usually a fallback model, a second model that is asked when the first fails, is over its limit, or times out. See <a href=\"/guides/not-checked\">what Not Checked means</a>.</p>"
+    },
+    {
+      "h2": "If the verdict was legitimate",
+      "html": "<p>Read the reason, then pick a fix:</p><ul><li><strong>Block the sender.</strong> In Activity, add the sender to Always Spam. You can list an address or a whole domain.</li><li><strong>Check the Never Spam list.</strong> If the sender or its domain is on it, that is why the message was let through.</li><li><strong>Check the cold pitch switch.</strong> If catching cold pitches is off, unsolicited sales and outreach mail is allowed on purpose.</li><li><strong>Write a rule.</strong> If it is a kind of mail and not one sender, describe it in a plain sentence on the Rules page. A newsletter that looks like one you signed up for is a typical case where a rule helps.</li><li><strong>Give the model more to read.</strong> Under Rules, check that sending message text is on. The model gets the first part of the text up to a length you set, 4,000 characters by default. Apple Intelligence reads about the first 3,000 characters.</li><li><strong>Try another model.</strong> Change it on the Model page.</li></ul>"
+    },
+    {
+      "h2": "Step 2: confirm on the Test page",
+      "html": "<ol><li>Open the Test page.</li><li>Paste the message's raw source or open it as an .eml file.</li><li>Check that the verdict is now cold pitch, spam, scam or phishing.</li></ol><p>Nothing is moved from the Test page. The missed message itself stays where it is, so deal with that one by hand in Mail.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Coincide catch everything?",
+      "a": "No. No model is perfect. Some unwanted mail will get through and, now and then, a wanted message will go to Junk."
+    },
+    {
+      "q": "If I mark a message as junk in Mail, does Coincide learn from it?",
+      "a": "No. Coincide does not learn from corrections automatically. Add the sender to Always Spam or write a rule."
+    }
+  ],
+  "related": ["guides/not-checked", "features/sender-lists", "features/fallback-model", "guides/write-rules"]
+}

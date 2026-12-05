@@ -1,0 +1,81 @@
+# Coincide: facts for website copy
+
+Everything on the site must be true to this sheet. If a fact is not here, do not claim it.
+
+## What it is
+- Coincide is a free, open-source spam filter for Apple Mail on the Mac. Site: https://coincide.dev. Source: https://github.com/apoorvdarshan/coincide. Made by Apoorv Darshan.
+- It is a Mac app that contains a Mail extension. Mail calls the extension as each new Inbox message downloads. A language model you choose decides what the message is, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.
+- Requires macOS 26 or later. Universal (Apple silicon and Intel). Signed with Developer ID and notarized by Apple.
+- Works with every account set up in Apple Mail, because Mail does the moving. It never needs the account password. Because the move happens on the mail server (for IMAP, iCloud, Gmail, Exchange accounts), other devices show the message in Junk too.
+- Mail on iPhone and iPad has no extensions. Filtering happens on the Mac, and Mail must be running there.
+- Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered. This is a Mail limit, not specific to Coincide.
+
+## Verdicts
+- Five verdicts: legitimate, cold pitch, spam, scam, phishing. Each comes with a one-sentence reason.
+- spam: bulk junk, pills, gambling, adult, crypto promotions, fake giveaways, newsletters never signed up for.
+- scam: advance-fee and inheritance stories, fake invoices and payment requests, fake job offers, investment and crypto schemes, romance, lottery wins, gift-card requests, fake support numbers, blackmail ("I recorded you").
+- phishing: pretends to be a real company, colleague or service to steal a password, code or card details, or to get a link or attachment opened. Fake sign-in, account-suspended, payment-failed, delivery-failed, document-shared notices.
+- cold pitch: unsolicited sales and outreach from strangers: lead generation, SEO, web design, app development, outsourcing, backlink and guest-post requests, sponsorship pitches, investor or partnership feelers, mass recruiter mail. Catching cold pitches can be switched off; the other three are always caught.
+- legitimate includes: personal mail, replies in a conversation, receipts, account and security notices from services you use, newsletters and promotions you plausibly signed up for, an employer replying to your own job application, and users of your own product writing with a bug or question.
+
+## Facts checked in code (given to the model)
+- A well-known brand name in the sender's display name while the address is on an unrelated domain.
+- Sent from a free personal mail address.
+- Reply-To on a different domain than the sender.
+- SPF, DKIM, DMARC results: failures, or all three passing.
+- Where links lead, and whether that differs from the sender's site; raw-number addresses and look-alike characters.
+- A real reply inside an existing thread, versus a subject that starts with "Re:" but is not a reply to anything.
+- An unsubscribe header, meaning bulk mail.
+
+## Safety behaviour
+- If the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Nothing is moved on a failed answer.
+- Email text is treated as untrusted data. The model only returns a verdict; Coincide's code does the moving. The model has no tools.
+- Default is Move to Junk. Watch Only mode flags unwanted mail orange and moves nothing.
+- No model is perfect. People should look in Junk now and then.
+
+## Models
+- Apple Intelligence: on the Mac, free, no key, nothing leaves the Mac. Needs Apple silicon and Apple Intelligence turned on in System Settings. Reads about the first 3,000 characters of a message and declines some kinds of mail; those stay in the Inbox and show as Not Checked.
+- Ollama (default address http://localhost:11434/v1) and LM Studio (http://localhost:1234/v1): local models through their OpenAI-compatible servers. No key needed. Mail stays on the Mac or local network.
+- Your own API key: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server address. The person types or picks the model name; a Connect button loads the service's model list. Coincide does not recommend specific model names.
+- Command-line tools: Claude Code, Codex, OpenCode, if installed and signed in. No key to enter; they use their own sign-in and plan. The app runs the tool for the extension through a token-guarded connection on 127.0.0.1. They take several seconds a message and need the Coincide app running. Claude Code runs with no tools, Codex in a read-only sandbox, OpenCode without permission to approve anything; all run in an empty folder.
+- Fallback model: a second model asked when the first fails, is over its limit, or times out.
+- Plain http is accepted only for this Mac and .local names; everything else must be https.
+- Measured: Apple Intelligence took about 1 to 5 seconds a message on an M4 Mac. Command-line tools took 4 to 8 seconds in one test. Do not quote other speeds.
+- A 20-email made-up test set (11 unwanted, 9 wanted) was sorted correctly by Apple Intelligence. This is a small test; do not present it as an accuracy rate.
+
+## What the model receives
+- Sender, recipients, subject, a few delivery headers, the code-checked facts, and (unless switched off under Rules) the first part of the message text, up to a length the person sets (default 4,000 characters). Attachments are never sent.
+
+## The app
+- Pages: Overview (on/off switch, linked-to-Mail status, counts for the last 7 days, recent decisions), Activity (every decision with its reason; search and filters; add a sender to Never Spam or Always Spam), Model, Rules, General, Test, Support, About.
+- Rules: Move to Junk or Watch Only; cold pitches on or off; your own rules in plain sentences; Never Spam and Always Spam lists of addresses or domains (an address wins over its domain); whether to send message text.
+- Test page: paste a message's raw source or open an .eml file and see the verdict. Nothing is moved.
+- General: appearance (System, Light, Dark); open at login (on by default, starts in the background); optional menu bar icon; Dock icon shows while the window is open; automatic updates (on by default).
+- Updates: the app updates itself from its GitHub releases. It learns of a new version from a small file on coincide.dev (falling back to GitHub), and the download always comes from the GitHub release. A download is checked against a SHA-256 checksum, must be signed by the same Developer ID and accepted by Gatekeeper, and is swapped in after the app quits.
+- Activity history is kept on the Mac only (most recent 500 decisions).
+
+## Privacy
+- No account, no server of Coincide's, no analytics. Settings, API keys and history stay on the Mac. API keys are stored in a file only the person's user account can read.
+- With a hosted service, what happens to the mail there is governed by that service.
+- The app is not sandboxed, so it can ask macOS whether the extension is on and run command-line tools. The Mail extension, the only part that reads mail, is sandboxed.
+
+## Install
+- Download: https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg, drag to Applications.
+- Homebrew: `brew install --cask apoorvdarshan/tap/coincide`
+- npm: `npm install -g coincide-mail` (downloads the same signed app, checks its checksum, copies it to Applications). Commands: `coincide-mail`, `coincide-mail update`, `coincide-mail uninstall`.
+- Then: open Mail, choose Mail > Settings > Extensions, select Coincide. The app's Overview shows "Linked to Mail" once it is on.
+- Build from source: Xcode 26 or later, no provisioning profile needed; see the README.
+
+## Not true / do not claim
+- No iPhone or iPad app. No Windows or Linux. No Outlook-app or Gmail-web support (only Apple Mail on the Mac).
+- No accuracy percentage, no "blocks 99%". No claim of being the best or fastest.
+- It does not unsubscribe you, delete mail, or reply to senders.
+- It does not learn from your corrections automatically; you steer it with your own rules and sender lists.
+- API keys are not in the Keychain.
+- Coincide is not affiliated with Apple or any model provider.
+- The license is not yet chosen; say "open source" and link the repository, do not name a license.
+
+## Writing rules
+- Plain, direct, second person. Short sentences. No hype words (revolutionary, seamless, powerful, cutting-edge, game-changing, unleash). No em dashes. No emoji. No invented statistics, testimonials or user counts.
+- Never invent menu names, settings or steps. Only use what is on this sheet.
+- UK/US spelling: US.

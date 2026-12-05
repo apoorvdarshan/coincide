@@ -1,0 +1,39 @@
+{
+  "title": "Coincide with iPhone and iPad - Coincide",
+  "description": "There is no iPhone or iPad app. Your Mac does the filtering, and the move to Junk shows up on your other devices.",
+  "h1": "What happens on iPhone and iPad",
+  "lede": "Coincide runs on the Mac only. Your phone and tablet still benefit, because the Mac moves unwanted mail on the mail server and every device sees the result.",
+  "sections": [
+    {
+      "h2": "There is no iPhone or iPad app",
+      "html": "<p>Mail on iPhone and iPad has no extensions, so there is nothing for Coincide to plug into there. Coincide is a Mac app that contains a Mail extension, and it works with Apple Mail on the Mac only.</p><p>You do not install or set up anything on your phone or tablet.</p>"
+    },
+    {
+      "h2": "How the Mac filters for every device",
+      "html": "<p>When a new message downloads in Mail on your Mac, Mail calls Coincide. If the model judges the message unwanted, Coincide tells Mail to move it to that account's Junk mailbox.</p><p>For IMAP, iCloud, Gmail and Exchange accounts, that move happens on the mail server. Your other devices read the same server, so they show the message in Junk too. This is true for any mail app on those devices, since the move is in the account itself.</p>"
+    },
+    {
+      "h2": "What you will notice on the phone",
+      "html": "<ul><li><strong>The Mac has to be doing the work.</strong> Filtering happens on the Mac, and Mail must be running there. If the Mac is off or Mail is closed, nothing is filtered and your phone shows all new mail in the Inbox.</li><li><strong>Sleep matters.</strong> Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered. This is a Mail limit, not specific to Coincide.</li><li><strong>The phone does not wait for the Mac.</strong> Your phone fetches mail from the server by itself. An unwanted message can show up in the phone's Inbox before the Mac has judged and moved it.</li></ul>"
+    },
+    {
+      "h2": "Set up the Mac for the best result",
+      "html": "<ol><li>On the Mac, open Mail and choose Mail &gt; Settings &gt; Extensions, then select Coincide.</li><li>Check that the Overview page in Coincide shows \"Linked to Mail\".</li><li>On the Rules page, choose Move to Junk. This is the default. Watch Only flags mail on the Mac and moves nothing, so it does not clear unwanted mail from your phone's Inbox.</li><li>On the General page, leave open at login on. It is on by default.</li><li>Keep Mail running on the Mac.</li></ol><p>More on background use in <a href=\"/guides/run-in-background\">this guide</a>.</p>"
+    },
+    {
+      "h2": "Rescuing mail from the phone",
+      "html": "<p>Because the move is on the server, you can look in the Junk mailbox on your phone and move a wanted message back to the Inbox from there.</p><p>That fixes the one message. To stop it happening again, go to the Mac later: open Activity in Coincide, find the decision, and add the sender to Never Spam, or write a rule. Coincide does not learn from corrections automatically. The full steps are in <a href=\"/guides/rescue-mail-from-junk\">the rescue guide</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will there be an iPhone app?",
+      "a": "Mail on iPhone and iPad has no extensions, so Coincide has nothing to connect to there. There is no iPhone or iPad app."
+    },
+    {
+      "q": "Does this work if I use a different mail app on my phone?",
+      "a": "The move to Junk happens on the mail server for IMAP, iCloud, Gmail and Exchange accounts, so other devices show the message in Junk. The filtering itself only happens in Apple Mail on the Mac."
+    }
+  ],
+  "related": ["guides/run-in-background", "guides/rescue-mail-from-junk", "accounts/icloud", "accounts/multiple-accounts"]
+}

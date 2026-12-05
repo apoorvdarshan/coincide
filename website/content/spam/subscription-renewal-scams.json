@@ -1,0 +1,34 @@
+{
+  "title": "Subscription renewal scam emails: signs to check",
+  "description": "Fake renewal notices say you were charged for a subscription you never had. Learn the signs and how Coincide handles them.",
+  "h1": "Subscription renewal scams",
+  "lede": "\"Thank you for renewing.\" You did not renew anything, and that reaction is exactly what the sender is counting on.",
+  "sections": [
+    {
+      "h2": "What a renewal scam is",
+      "html": "<p>A renewal scam email says a subscription has renewed, or is about to, and that a large sum has been or will be charged to your card. Antivirus software, streaming and cloud storage are the usual covers.</p><p>No charge exists. The email is written to alarm you into acting fast. One version tells you to call a number to cancel, where someone asks for card details or remote access to your computer to \"process the refund\". Another sends you to a page that collects your sign-in or card number.</p><p>A typical subject: <em>\"Your annual protection plan has been renewed for $399.99\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>You never subscribed to the service, or not with this email address.</li><li>The amount is high enough to cause alarm.</li><li>A phone number is the main, or only, way to cancel.</li><li>The sender is a free personal mail address, or a domain unrelated to the company named.</li><li>It has an order number and a date but not your name or any account detail.</li><li>The window to cancel is 24 or 48 hours.</li><li>The text is an image or a file, with almost nothing in the body.</li><li>A \"refund\" is offered before you have even complained.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not call the number and do not reply.</li><li>Do not click a cancel or refund link.</li><li>Check for a charge yourself, by looking at your bank or card statement in your banking app or site.</li><li>If you do have an account with the named service, sign in by typing its address yourself and look at your billing page there.</li><li>Never let someone who contacted you first take remote control of your computer.</li><li>If you already called and gave details, contact your bank or card issuer through its official channels.</li><li>Report the message as junk in your mail app.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles renewal scams",
+      "html": "<p>Which verdict applies depends on the method. A made-up charge with a number to call is a <strong>scam</strong>: that verdict covers fake invoices, payment requests and fake support numbers. A notice that copies a real service to send you to a fake sign-in or payment page is <strong>phishing</strong>. Both are always caught and, by default, moved to Junk.</p><p>Coincide checks several facts in code and gives them to the model. The ones that tend to matter here are a well-known brand name in the display name while the address is on an unrelated domain, a free personal mail address as the sender, failed SPF, DKIM or DMARC results, and links that lead somewhere other than the sender's site.</p>"
+    },
+    {
+      "h2": "Real renewal notices",
+      "html": "<p>Genuine receipts and account notices from services you use are treated as <strong>legitimate</strong>, and they should stay in your Inbox. If one is misfiled, put that service's address or domain in Never Spam.</p><p>If you want to see how Coincide reads a particular notice, paste its raw source into the <a href=\"/features/test-an-email\">Test page</a>. Nothing is moved there. Coincide is built to catch renewal scams, but no model is perfect. Check Junk now and then.</p>"
+    }
+  ],
+  "related": [
+    "spam/fake-invoices",
+    "spam/tech-support-scams",
+    "features/scam-detection",
+    "features/test-an-email"
+  ]
+}

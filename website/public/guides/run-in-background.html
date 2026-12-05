@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Coincide in the background - Coincide</title>
+<meta name="description" content="How Coincide starts at login, when its Dock icon shows, the optional menu bar icon, and what has to be running for mail to be filtered.">
+<link rel="canonical" href="https://coincide.dev/guides/run-in-background">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Run Coincide in the background - Coincide">
+<meta property="og:description" content="How Coincide starts at login, when its Dock icon shows, the optional menu bar icon, and what has to be running for mail to be filtered.">
+<meta property="og:url" content="https://coincide.dev/guides/run-in-background">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I have to keep the Coincide window open?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide starts in the background at login, and the Dock icon only shows while the window is open. Mail has to be running for mail to be checked."}}, {"@type": "Question", "name": "How do I pause filtering without quitting anything?", "acceptedAnswer": {"@type": "Answer", "text": "Use the on/off switch on the Overview page."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://coincide.dev/guides"},{"@type":"ListItem","position":3,"name":"Run Coincide in the background","item":"https://coincide.dev/guides/run-in-background"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a></nav>
+<h1>Run Coincide in the background</h1>
+
+<p class="lede">Coincide is meant to stay out of your way. It opens at login without a window, and you only need to look at it when you want to check a decision or change a setting.</p>
+<h2>What has to be running</h2><p>Two things matter here, and they are different.</p><ul><li><strong>Mail.</strong> Filtering happens inside Mail, through the Coincide extension. Mail calls it as each new Inbox message downloads. Mail must be running on the Mac for any message to be checked.</li><li><strong>The Coincide app.</strong> If your model is one of the command-line tools (Claude Code, Codex or OpenCode), the Coincide app must be running. The app runs the tool for the extension through a token-guarded connection on 127.0.0.1.</li></ul><p>Leaving Coincide set to open at login covers the second point without any effort from you.</p><h2>Open at login</h2><p>Open at login is on by default. When you sign in to your Mac, Coincide starts in the background. No window opens.</p><p>To change it:</p><ol><li>Open Coincide.</li><li>Go to the General page.</li><li>Turn open at login on or off.</li></ol><p>If you use a command-line tool as your model or your fallback, leave this on.</p><h2>The Dock icon</h2><p>The Dock icon shows while the Coincide window is open. Close the window and the icon leaves the Dock. This keeps the Dock clear for an app you rarely need to look at.</p><p>To see the window again, open Coincide from Applications.</p><h2>The menu bar icon</h2><p>The menu bar icon is optional. Turn it on or off on the General page. Whether it shows is up to you.</p><h2>Other settings on the General page</h2><ul><li><strong>Appearance.</strong> System, Light or Dark.</li><li><strong>Automatic updates.</strong> On by default. The app updates itself from its GitHub releases. A download is checked against a SHA-256 checksum, must be signed by the same Developer ID and accepted by Gatekeeper, and is swapped in after the app quits. See <a href="/guides/update">the update guide</a>.</li></ul><h2>Sleep and other devices</h2><p>Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered. This is a Mail limit, not specific to Coincide.</p><p>Mail on iPhone and iPad has no extensions, so the Mac does the filtering for all your devices. <a href="/guides/iphone-and-ipad">This guide</a> explains what you see on them.</p>
+<h2>Questions</h2><details><summary>Do I have to keep the Coincide window open?</summary><p>No. Coincide starts in the background at login, and the Dock icon only shows while the window is open. Mail has to be running for mail to be checked.</p></details><details><summary>How do I pause filtering without quitting anything?</summary><p>Use the on/off switch on the Overview page.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/turn-on-in-mail"><span class="eyebrow">Guides</span><h3>Turn on Coincide in Mail</h3><p>Enable the Coincide extension in Mail's settings and confirm the app shows Linked to Mail.</p></a><a class="card link" href="/guides/iphone-and-ipad"><span class="eyebrow">Guides</span><h3>What happens on iPhone and iPad</h3><p>There is no iPhone or iPad app. Your Mac does the filtering, and the move to Junk shows up on your other devices.</p></a><a class="card link" href="/guides/update"><span class="eyebrow">Guides</span><h3>Update Coincide</h3><p>Coincide updates itself by default. You can also update with Homebrew, npm, or a fresh download.</p></a><a class="card link" href="/models/claude-code"><span class="eyebrow">Models</span><h3>Use Claude Code with Coincide</h3><p>Let Coincide use Claude Code, already installed and signed in on your Mac, to sort Apple Mail. No API key to enter.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

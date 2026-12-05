@@ -1,0 +1,44 @@
+{
+  "title": "Spam filter for custom domain email on Mac - Coincide",
+  "description": "Use Coincide with mail on your own domain, on a hosted or self-run IMAP server, in Apple Mail on the Mac.",
+  "h1": "Use Coincide with mail on your own domain",
+  "lede": "Mail at your own domain may come with little spam filtering of its own. Coincide filters it on your Mac, whatever server it lives on.",
+  "sections": [
+    {
+      "h2": "Any server Mail can open",
+      "html": "<p>Coincide does not talk to your mail server. Apple Mail does. So it makes no difference to Coincide whether your domain's mail is on a web host, a dedicated mail provider, or an IMAP server you run yourself. If the account is set up in Apple Mail, Coincide works with it, and it never needs the account password.</p><p>Mail offers each new Inbox message to Coincide, a model you choose decides what it is, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.</p>"
+    },
+    {
+      "h2": "Why own-domain addresses need it",
+      "html": "<p>The large mail services filter heavily before mail reaches you. With a small host or your own server, how much filtering you get depends on the host or on what you set up. Coincide gives you a filter on the Mac that does not depend on the server at all.</p><p>Addresses on a business domain also attract a particular kind of mail. A public address such as a contact or founder address draws cold pitches: SEO offers, web design and app development offers, backlink and guest-post requests, lead generation. Coincide has a verdict for exactly that, cold pitch, separate from spam. Leave it on to move those to Junk, or switch it off if such mail is useful to you. See <a href=\"/features/cold-pitch-blocker\">the cold pitch blocker</a>.</p>"
+    },
+    {
+      "h2": "Protecting the mail you do want",
+      "html": "<p>If the domain is for a product or business, some strangers are exactly who you want to hear from. Coincide treats users of your own product writing with a bug or question as legitimate, along with replies in a conversation, receipts, and notices from services you use.</p><p>You can make that firmer:</p><ul><li>Write rules of your own in plain sentences, describing your business and the mail that matters to it.</li><li>Add important customers or partner domains to Never Spam. An address wins over its domain.</li><li>Use the Test page to paste a message's raw source, or open an .eml file, and see the verdict without anything being moved.</li></ul><p><a href=\"/guides/write-rules\">Writing good rules</a> has more.</p>"
+    },
+    {
+      "h2": "Syncing and the Junk mailbox",
+      "html": "<p>For a server-based account such as IMAP, the move to Junk happens on the server, so your phone and webmail show the message in Junk too. If your account keeps mail only on the Mac instead of on a server, there is nothing to sync, and other devices will not reflect the move.</p><p>Coincide moves mail and does nothing else. It does not delete it. What happens to old mail in Junk is up to your server, so check Junk now and then. No model is perfect.</p>"
+    },
+    {
+      "h2": "If you run the server yourself",
+      "html": "<p>People who self-host mail often want to keep it on their own hardware end to end. Coincide can match that. Use Apple Intelligence on the Mac, or a local model through Ollama or LM Studio, and no message leaves your Mac or local network. Coincide has no server, account or analytics of its own.</p><p>Coincide reads the SPF, DKIM and DMARC results on incoming mail and gives them to the model, as failures or as all three passing. This is about mail you receive. Coincide does not set up or check authentication for your own domain's outgoing mail.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need to change DNS or server settings?",
+      "a": "No. Coincide runs on the Mac inside Apple Mail. Nothing changes on your domain or server."
+    },
+    {
+      "q": "Will Coincide block customer emails?",
+      "a": "It treats users of your own product writing with a bug or question as legitimate, but no model is perfect. Add rules and Never Spam entries, and consider starting in Watch Only mode."
+    }
+  ],
+  "related": [
+    "features/cold-pitch-blocker",
+    "guides/write-rules",
+    "use-cases/founders",
+    "features/test-an-email"
+  ]
+}

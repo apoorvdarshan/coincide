@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A spam filter for developers using Apple Mail - Coincide</title>
+<meta name="description" content="Coincide for developers: use Claude Code, Codex, OpenCode, Ollama or your own API key as the model, install with Homebrew or npm, read the source.">
+<link rel="canonical" href="https://coincide.dev/use-cases/developers">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="A spam filter for developers using Apple Mail - Coincide">
+<meta property="og:description" content="Coincide for developers: use Claude Code, Codex, OpenCode, Ollama or your own API key as the model, install with Homebrew or npm, read the source.">
+<meta property="og:url" content="https://coincide.dev/use-cases/developers">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need an API key to use Claude Code, Codex or OpenCode with Coincide?", "acceptedAnswer": {"@type": "Answer", "text": "No. If the tool is installed and signed in, Coincide uses it with its own sign-in and plan. The Coincide app needs to be running."}}, {"@type": "Question", "name": "Which model name should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Coincide does not recommend specific model names. You type or pick the model, and the Connect button loads the service's list."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Use cases","item":"https://coincide.dev/use-cases"},{"@type":"ListItem","position":3,"name":"Coincide for developers","item":"https://coincide.dev/use-cases/developers"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/use-cases">Use cases</a></nav>
+<h1>Coincide for developers</h1>
+
+<p class="lede">If you already have a model on your machine or a coding tool you are signed in to, Coincide can use it to sort your mail. The source is public if you want to see how.</p>
+<h2>The mail developers get</h2><p>A public commit address, a package page or a personal site brings a particular mix: app development and outsourcing offers, backlink and guest-post requests for your blog, mass recruiter mail, and phishing dressed as account notices from the services you deploy on.</p><p>It also brings mail you want from strangers. Coincide counts users of your own product writing with a bug or a question as legitimate. Account and security notices from services you use are legitimate too.</p><h2>Use the tools you already have</h2><p>Coincide does not ship a model. You pick one:</p><ul><li><strong>Command-line tools.</strong> <a href="/models/claude-code">Claude Code</a>, Codex and OpenCode, if installed and signed in. There is no key to enter. They use their own sign-in and plan. Expect several seconds a message, and the Coincide app must be running.</li><li><strong>Local servers.</strong> <a href="/models/ollama">Ollama</a> at <code>http://localhost:11434/v1</code> and LM Studio at <code>http://localhost:1234/v1</code>, through their OpenAI-compatible servers. No key needed.</li><li><strong>Your own API key.</strong> OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any <a href="/models/openai-compatible">OpenAI-compatible server address</a>. A Connect button loads the service's model list, or you type the model name.</li><li><strong>Apple Intelligence.</strong> On the Mac, free, no key.</li></ul><p>You can set a second one as a <a href="/features/fallback-model">fallback</a> for when the first fails, is over its limit or times out.</p><h2>How the command-line tools are contained</h2><p>Handing email to a coding agent deserves a second look, so here is what Coincide does. The app runs the tool on behalf of the Mail extension through a token-guarded connection on 127.0.0.1. Claude Code runs with no tools. Codex runs in a read-only sandbox. OpenCode runs without permission to approve anything. All of them run in an empty folder.</p><p>Email text is treated as untrusted data, and the model only returns a verdict. Coincide's code does the moving. The <a href="/security">security page</a> has the full picture.</p><h2>Install from the terminal</h2><pre><code>brew install --cask apoorvdarshan/tap/coincide</code></pre><p>or</p><pre><code>npm install -g coincide-mail</code></pre><p>The npm package downloads the same signed app, checks its checksum and copies it to Applications. It adds the commands <code>coincide-mail</code>, <code>coincide-mail update</code> and <code>coincide-mail uninstall</code>. After installing, turn the extension on in Mail. See <a href="/guides/turn-on-in-mail">turning it on in Mail</a>.</p><h2>Read it, build it</h2><p>The source is at <a href="https://github.com/apoorvdarshan/coincide">github.com/apoorvdarshan/coincide</a>. Building needs Xcode 26 or later and no provisioning profile. The README has the steps.</p><p>Two design points you may care about. The app is not sandboxed, so it can ask macOS whether the extension is on and run command-line tools. The Mail extension, the only part that reads mail, is sandboxed. Plain http is accepted only for this Mac and .local names. Every other server address must be https.</p><h2>Debugging a verdict</h2><p>The Test page takes a message's raw source or an .eml file and shows the verdict without moving anything. The Activity page keeps the most recent 500 decisions, each with a one-sentence reason.</p>
+<h2>Questions</h2><details><summary>Do I need an API key to use Claude Code, Codex or OpenCode with Coincide?</summary><p>No. If the tool is installed and signed in, Coincide uses it with its own sign-in and plan. The Coincide app needs to be running.</p></details><details><summary>Which model name should I use?</summary><p>Coincide does not recommend specific model names. You type or pick the model, and the Connect button loads the service's list.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/models/claude-code"><span class="eyebrow">Models</span><h3>Use Claude Code with Coincide</h3><p>Let Coincide use Claude Code, already installed and signed in on your Mac, to sort Apple Mail. No API key to enter.</p></a><a class="card link" href="/models/ollama"><span class="eyebrow">Models</span><h3>Use Ollama with Coincide</h3><p>Run Coincide on a local model through Ollama. No key, and your mail stays on your Mac or local network.</p></a><a class="card link" href="/guides/build-from-source"><span class="eyebrow">Guides</span><h3>Build Coincide from source</h3><p>Clone the repository, open it in Xcode 26 or later, and build the Coincide scheme. No provisioning profile is needed.</p></a><a class="card link" href="/security"><span class="eyebrow">More</span><h3>How Coincide is built to be safe</h3><p>How Coincide handles hostile email: untrusted text, a model with no tools, a sandboxed Mail extension, a token-guarded local bridge and verified updates.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

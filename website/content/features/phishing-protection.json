@@ -1,0 +1,39 @@
+{
+  "title": "Phishing protection for Apple Mail - Coincide",
+  "description": "Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.",
+  "h1": "Phishing protection for Apple Mail",
+  "lede": "Phishing mail borrows a name you trust. Coincide checks whether the sender, the links and the delivery records match that name, then moves the fakes to Junk.",
+  "sections": [
+    {
+      "h2": "What counts as phishing",
+      "html": "<p>The phishing verdict is for mail that pretends to be a real company, colleague or service. The goal is to steal a password, a code or card details, or to get you to open a link or attachment. Common shapes are:</p><ul><li>Fake sign-in notices</li><li>Account-suspended warnings</li><li>Payment-failed notices</li><li>Delivery-failed notices</li><li>Document-shared notices</li></ul><p>Phishing is always caught. It cannot be switched off.</p>"
+    },
+    {
+      "h2": "Signs checked in code",
+      "html": "<p>Impersonation leaves marks that code can measure. Before the model is asked, Coincide checks:</p><ul><li><strong>Brand name, wrong domain.</strong> A well-known brand in the sender's display name while the address is on an unrelated domain.</li><li><strong>Where links lead.</strong> Whether a link's destination differs from the sender's site, and whether it uses a raw-number address or look-alike characters.</li><li><strong>SPF, DKIM and DMARC.</strong> Failures, or all three passing.</li><li><strong>Reply-To.</strong> A reply address on a different domain than the sender.</li></ul><p>These go to the model as facts, alongside the message itself. The model weighs them and returns a verdict with a one-sentence reason. More detail is on the <a href=\"/features/checked-facts\">checked facts page</a>.</p>"
+    },
+    {
+      "h2": "Real notices stay put",
+      "html": "<p>Services you use send real security mail, and you need it. Account and security notices from services you use count as legitimate, and so do receipts. All three of SPF, DKIM and DMARC passing is one of the facts the model is given, which helps it tell a real notice from a copy.</p><p>If a real notice does land in Junk, add the sender's address or domain to <a href=\"/features/sender-lists\">Never Spam</a>.</p>"
+    },
+    {
+      "h2": "Phishing text cannot steer the filter",
+      "html": "<p>Some mail is written to talk an AI into doing something. Coincide treats email text as untrusted data. The model has no tools. It only returns a verdict, and Coincide's code does the moving. Attachments are never sent to the model. The <a href=\"/security\">security page</a> covers this in full.</p>"
+    },
+    {
+      "h2": "Limits worth knowing",
+      "html": "<p>If the model fails or times out, the message stays in the Inbox, so a phishing mail can get through on a failed answer. A <a href=\"/features/fallback-model\">fallback model</a> reduces that. Mail that arrives while the Mac is asleep may not be offered to the extension at all, which is a limit of Mail.</p><p>No model is perfect. Treat Coincide as one layer. If a message asks you to sign in, go to the service yourself instead of following the link.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide visit the links in a message?",
+      "a": "Coincide checks in code where links lead and whether that differs from the sender's site, and looks for raw-number addresses and look-alike characters. The model has no tools, so it cannot open anything."
+    },
+    {
+      "q": "Will a real password reset email be moved?",
+      "a": "Account and security notices from services you use count as legitimate. If one is moved by mistake, find it in Junk and add the sender to Never Spam."
+    }
+  ],
+  "related": ["features/checked-facts", "spam/account-suspended-phishing", "spam/delivery-phishing", "security"]
+}

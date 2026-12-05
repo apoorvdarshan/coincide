@@ -1,0 +1,39 @@
+{
+  "title": "Scam email detection for Apple Mail - Coincide",
+  "description": "Coincide gives scam email its own verdict: fake invoices, advance-fee stories, gift-card requests, blackmail and more, moved to Junk with a reason.",
+  "h1": "Catch scam email before you read it",
+  "lede": "A scam email wants your money. Coincide gives these messages their own verdict, separate from ordinary spam, and tells you in one sentence why.",
+  "sections": [
+    {
+      "h2": "What counts as a scam",
+      "html": "<p>The scam verdict covers mail that tells a story to get you to pay or hand something over:</p><ul><li>Advance-fee and inheritance stories</li><li>Fake invoices and payment requests</li><li>Fake job offers</li><li>Investment and crypto schemes</li><li>Romance scams and lottery wins</li><li>Gift-card requests</li><li>Fake support numbers</li><li>Blackmail of the \"I recorded you\" kind</li></ul><p>Scams are always caught. There is no switch that lets them through, unlike cold pitches.</p>"
+    },
+    {
+      "h2": "Why a model helps here",
+      "html": "<p>Many scams are plain text with no link and no attachment. A gift-card request or a blackmail note is a few sentences from an ordinary-looking address. What gives it away is what it asks for, and that is something a language model can read.</p><p>Coincide also hands the model facts it has checked in code. Several of them matter for scams:</p><ul><li>The message was sent from a free personal mail address.</li><li>The Reply-To is on a different domain than the sender, so your answer would go somewhere else.</li><li>The subject starts with \"Re:\" but the message is not a reply to anything.</li><li>SPF, DKIM or DMARC failed.</li></ul><p>The full list is on the <a href=\"/features/checked-facts\">checked facts page</a>.</p>"
+    },
+    {
+      "h2": "Scam or phishing?",
+      "html": "<p>The two overlap, and Coincide moves both to Junk. The difference is in the reason you see. A scam wants money or a payment. <a href=\"/features/phishing-protection\">Phishing</a> pretends to be a real company, colleague or service to steal a password, code or card details, or to get a link or attachment opened. A fake invoice from a stranger is a scam. A fake payment-failed notice dressed up as a service you use is phishing.</p>"
+    },
+    {
+      "h2": "What stays in the Inbox",
+      "html": "<p>Real money mail is legitimate: receipts, and account and security notices from services you use. An employer replying to your own job application is legitimate too, even though fake job offers are scams.</p><p>If a real sender gets caught, add the address or domain to <a href=\"/features/sender-lists\">Never Spam</a>. You can do that from the Activity page, next to the decision.</p>"
+    },
+    {
+      "h2": "Safe against the email itself",
+      "html": "<p>Scam mail is written to persuade, so Coincide treats email text as untrusted data. The model has no tools and only returns a verdict. Coincide's own code does the moving. If the model fails or gives an unreadable answer, the message stays in the Inbox.</p><p>No model is perfect. Look in Junk now and then, and stay careful with any message that asks for money, even one that reached your Inbox.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I turn scam detection off?",
+      "a": "No. Spam, scam and phishing are always caught. Only catching cold pitches can be switched off. If you want nothing moved, use Watch Only mode."
+    },
+    {
+      "q": "Does Coincide open attachments to check them?",
+      "a": "No. Attachments are never sent to the model. It sees the sender, recipients, subject, a few delivery headers, the code-checked facts and the first part of the message text."
+    }
+  ],
+  "related": ["features/phishing-protection", "spam/fake-invoices", "spam/gift-card-scams", "spam/blackmail-emails"]
+}

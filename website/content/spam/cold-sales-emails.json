@@ -1,0 +1,40 @@
+{
+  "title": "Cold sales emails: how to spot and filter them",
+  "description": "What cold sales emails are, the signs that give them away, what to do with them, and how Coincide files them as cold pitches.",
+  "h1": "Cold sales emails",
+  "lede": "A stranger wants fifteen minutes of your time to sell you something. Here is how to recognize the pattern and keep it out of your Inbox.",
+  "sections": [
+    {
+      "h2": "What a cold sales email is",
+      "html": "<p>A cold sales email is an unsolicited pitch from someone you have never dealt with. The sender usually works from a bought or scraped list and sends the same message to many people, with your name and company dropped into a template.</p><p>The goal is a reply or a booked call. Lead generation, outsourced development, web design and software tools are common subjects. Most of these emails are not fraud. They are simply mail you did not ask for, and they add up.</p><p>A typical opening: <em>\"Hi, I came across your company and wanted to ask who handles your lead generation.\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>The sender is a stranger and the message does not refer to anything you actually did or said.</li><li>Your first name or company name is inserted into text that is otherwise generic.</li><li>It asks for a short call, a quick chat, or the name of \"the right person\".</li><li>The praise is vague, such as liking your website or your recent work, with no detail.</li><li>There is a calendar link or a tracked link in the first message.</li><li>A business offer comes from a free personal mail address, or from a domain that differs slightly from the company's main one.</li><li>There is an unsubscribe line at the bottom of what claims to be a personal note.</li></ul>"
+    },
+    {
+      "h2": "What to do with one",
+      "html": "<p>You do not owe a reply. Replying, even to decline, tells the sender the address is read, and often triggers a sequence of follow-ups.</p><ul><li>Do not click links to \"see the deck\" or \"view the proposal\" unless you are interested and trust the sender.</li><li>If the message has an unsubscribe link and the sender looks like a real business, you can use it. If the sender looks shady, leave it alone.</li><li>Mark it as junk in your mail app or block the sender if the same one keeps writing.</li><li>If you do want what is on offer, look the company up yourself before answering.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles cold sales emails",
+      "html": "<p>Coincide has a verdict for this kind of mail: <strong>cold pitch</strong>. It covers unsolicited sales and outreach from strangers, including lead generation, web design, app development and outsourcing. With the default setting, a cold pitch is moved to that account's Junk mailbox.</p><p>Before the model is asked, Coincide checks a few facts in code and passes them along: whether the mail came from a free personal mail address, whether the Reply-To is on a different domain than the sender, whether the message carries an unsubscribe header (a sign of bulk mail), and whether it is a real reply inside an existing thread. See <a href=\"/features/checked-facts\">the checked facts</a>.</p><p>Some people want cold pitches. If you do, switch the cold pitch setting off under Rules. Spam, scams and phishing are still caught. You can also tune it with your own rules in plain sentences, or add a sender to Never Spam so their mail always stays.</p><p>Coincide is built to catch cold pitches, but no model is perfect. A pitch can slip through, and a wanted introduction can be misread. Look in Junk now and then, and check the reason shown in Activity.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a cold sales email a scam?",
+      "a": "Usually not. It is unsolicited selling. Coincide files it as a cold pitch, which is a separate verdict from scam."
+    },
+    {
+      "q": "Can I let cold pitches through?",
+      "a": "Yes. Switch cold pitches off under Rules. Spam, scams and phishing are still caught."
+    }
+  ],
+  "related": [
+    "features/cold-pitch-blocker",
+    "spam/follow-up-emails",
+    "spam/seo-pitches",
+    "guides/write-rules"
+  ]
+}

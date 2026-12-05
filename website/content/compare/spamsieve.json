@@ -1,0 +1,39 @@
+{
+  "title": "Coincide vs SpamSieve",
+  "description": "A factual comparison of Coincide and SpamSieve for the Mac: price, how each decides, which mail apps they support, and when SpamSieve is the better pick.",
+  "h1": "Coincide vs SpamSieve",
+  "lede": "Both filter spam for Apple Mail on the Mac. SpamSieve is a paid Bayesian filter you train. Coincide is free and asks a language model you choose.",
+  "sections": [
+    {
+      "h2": "What SpamSieve is",
+      "html": "<p>SpamSieve is a paid Mac spam filter from C-Command Software. It costs $39.99 one-time and has a 30-day free trial. It has been developed since 2002.</p><p>It uses Bayesian filtering that you train by marking its mistakes. It works with Apple Mail through a Mail extension, and with several other Mac mail apps including Outlook, Airmail, MailMate and MailMaven. Processing is done on the Mac and it does not send mail data anywhere. It supports macOS 10.13 and later.</p><p>Details about SpamSieve are from its own public pages as of December 2026 and may have changed.</p>"
+    },
+    {
+      "h2": "What Coincide is",
+      "html": "<p>Coincide is a free, open-source Mac app that contains a Mail extension. As each new Inbox message downloads, a language model you choose gives it one of five verdicts: legitimate, cold pitch, spam, scam or phishing, with a one-sentence reason. Unwanted mail is moved to that account's Junk mailbox.</p><p>You pick the model: Apple Intelligence on the Mac, a local model through Ollama or LM Studio, your own API key for a hosted service, or a command-line tool you already use. A <a href=\"/features/fallback-model\">fallback model</a> can be asked when the first one fails. Before the model is asked, Coincide checks some facts in code, such as SPF, DKIM and DMARC results and where links lead.</p><p>Coincide does not learn from your corrections automatically. You steer it with <a href=\"/features/custom-rules\">your own rules</a> in plain sentences and with Never Spam and Always Spam lists.</p>"
+    },
+    {
+      "h2": "Side by side",
+      "html": "<table><thead><tr><th></th><th>SpamSieve</th><th>Coincide</th></tr></thead><tbody><tr><td>Price</td><td>$39.99 one-time, 30-day free trial</td><td>Free, open source</td></tr><tr><td>How it decides</td><td>Bayesian filtering</td><td>A language model you choose, plus facts checked in code</td></tr><tr><td>How you steer it</td><td>You train it by marking mistakes</td><td>Your own rules and sender lists; no automatic learning</td></tr><tr><td>Mail apps</td><td>Apple Mail, Outlook, Airmail, MailMate, MailMaven and others on the Mac</td><td>Apple Mail on the Mac only</td></tr><tr><td>Where mail is processed</td><td>On the Mac; no mail data is sent anywhere</td><td>Depends on the model: on the Mac with Apple Intelligence or a local model, at the service with a hosted one</td></tr><tr><td>macOS</td><td>10.13 and later</td><td>26 and later</td></tr><tr><td>History</td><td>Developed since 2002</td><td>First released December 2026</td></tr></tbody></table>"
+    },
+    {
+      "h2": "When SpamSieve is the better pick",
+      "html": "<ul><li>You use Outlook, Airmail, MailMate or MailMaven on the Mac. Coincide only works with Apple Mail.</li><li>Your Mac runs a version of macOS older than 26.</li><li>You want a filter that is trained by your corrections. Coincide does not learn that way.</li><li>You want every message processed on the Mac with no choice to make about it. Coincide can do this with Apple Intelligence or a local model, but you have to pick one of those.</li><li>You want a product with a long record. SpamSieve has been developed since 2002. Coincide is new and less proven.</li></ul>"
+    },
+    {
+      "h2": "When Coincide may fit",
+      "html": "<p>Coincide may suit you if you use Apple Mail on macOS 26 and want any of the following:</p><ul><li>A free filter whose source you can read.</li><li>Separate verdicts for scams, phishing and cold pitches, with a reason for each decision.</li><li>Rules written in plain sentences, such as which kinds of outreach you do want.</li><li>A say in which model reads your mail. See <a href=\"/guides/choose-a-model\">choosing a model</a>.</li></ul><p>No model is perfect. Whatever you pick, look in Junk now and then.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide work with Outlook or MailMate on the Mac?",
+      "a": "No. Coincide works only with Apple Mail on the Mac."
+    },
+    {
+      "q": "Can Coincide keep my mail on the Mac?",
+      "a": "Yes, if you choose Apple Intelligence or a local model through Ollama or LM Studio. With a hosted service, the message details are sent to that service."
+    }
+  ],
+  "related": ["guides/choose-a-model", "features/custom-rules", "guides/keep-mail-private", "features/fallback-model"]
+}

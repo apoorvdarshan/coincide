@@ -1,0 +1,43 @@
+{
+  "title": "Build Coincide from source - Coincide",
+  "description": "Clone the repository, open it in Xcode 26 or later, and build the Coincide scheme. No provisioning profile is needed.",
+  "h1": "Build Coincide from source",
+  "lede": "Coincide is open source. If you would like to read the code and run a copy you built yourself, you can. You need Xcode and a few minutes.",
+  "sections": [
+    {
+      "h2": "Why build it yourself",
+      "html": "<p>Most people should use the released app. It is signed with a Developer ID, notarized by Apple, and updates itself. See <a href=\"/guides/install\">the install guide</a>.</p><p>Building from source makes sense if you want to:</p><ul><li>Check what the code does with your mail before you run it.</li><li>Change something for your own use.</li><li>Work on a fix or an improvement.</li></ul><p>A spam filter reads your email, so being able to inspect it matters. The source is at <a href=\"https://github.com/apoorvdarshan/coincide\">github.com/apoorvdarshan/coincide</a>.</p>"
+    },
+    {
+      "h2": "What you need",
+      "html": "<ul><li>A Mac with macOS 26 or later, which is what Coincide requires to run.</li><li>Xcode 26 or later.</li><li>Git, to clone the repository.</li></ul><p>You do not need a provisioning profile.</p>"
+    },
+    {
+      "h2": "Build steps",
+      "html": "<ol><li>Clone the repository:<pre><code>git clone https://github.com/apoorvdarshan/coincide</code></pre></li><li>Open the project from the cloned folder in Xcode.</li><li>Select the <code>Coincide</code> scheme.</li><li>Build it.</li></ol><p>The <code>Coincide</code> scheme builds the Mac app, which contains the Mail extension. The README in the repository has the details, and it is the place to look if a step here does not match what you see.</p>"
+    },
+    {
+      "h2": "Signing settings",
+      "html": "<p>The signing settings live in <code>Config/Shared.xcconfig</code>. Those are the project's defaults.</p><p>To use your own settings, override them in <code>Config/Local.xcconfig</code> instead of editing the shared file. That keeps your personal signing details separate from the settings the project ships with.</p><p>A copy you build is signed with your settings. It is not the Developer ID signed and notarized release that the download, Homebrew and npm install.</p>"
+    },
+    {
+      "h2": "After the build",
+      "html": "<p>A built copy is set up the same way as the released app:</p><ol><li>Open Mail.</li><li>Choose Mail &gt; Settings &gt; Extensions.</li><li>Select Coincide.</li><li>Open Coincide and check that the Overview page shows \"Linked to Mail\".</li><li>Choose a model on the Model page.</li></ol><p>The Test page is a good first stop. Paste a message's raw source or open an .eml file and see the verdict. Nothing is moved from there, so you can try your build without touching real mail.</p><p>If the extension does not show up or does not link, the checks in <a href=\"/guides/not-linked-to-mail\">the linking guide</a> apply to a source build too.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a provisioning profile?",
+      "a": "No. Coincide builds without one."
+    },
+    {
+      "q": "What license is the code under?",
+      "a": "Coincide is open source and the code is public in the repository. See the repository for the current terms."
+    },
+    {
+      "q": "Which Xcode version do I need?",
+      "a": "Xcode 26 or later."
+    }
+  ],
+  "related": ["guides/install", "security", "guides/turn-on-in-mail", "use-cases/developers"]
+}

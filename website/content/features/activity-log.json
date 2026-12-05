@@ -1,0 +1,47 @@
+{
+  "title": "Activity: every decision and its reason - Coincide",
+  "description": "Coincide's Activity page lists every decision with a one-sentence reason. Search it, filter it, and add senders to Never Spam or Always Spam.",
+  "h1": "See every decision and why it was made",
+  "lede": "A filter you cannot inspect is hard to trust. Coincide's Activity page lists every message it judged, the verdict it gave and a one-sentence reason.",
+  "sections": [
+    {
+      "h2": "What Activity shows",
+      "html": "<p>Every time Mail hands Coincide a new Inbox message, the result is recorded. Each entry has one of the five verdicts: legitimate, cold pitch, spam, scam or phishing. Each verdict comes with a reason in one sentence, written by the model that made the call.</p><p>Wanted mail is listed as well as unwanted mail, so Activity answers both questions people ask of a spam filter: why did this go to Junk, and why did that stay?</p>"
+    },
+    {
+      "h2": "Finding a message",
+      "html": "<p>Activity has search and filters. Use them when someone says they emailed you and you cannot see it, or when you want to look only at what was caught.</p><p>For a quick view, the Overview page shows counts for the last 7 days and the most recent decisions. Activity is the full list behind it.</p>"
+    },
+    {
+      "h2": "Fixing a wrong call",
+      "html": "<p>You can add a sender to <a href=\"/features/sender-lists\">Never Spam or Always Spam</a> straight from Activity. That settles it for that address from then on.</p><p>The reason is useful too. If it shows the model misread a whole kind of mail, a list entry for one sender will not help much. Write a <a href=\"/features/custom-rules\">rule of your own</a> in a plain sentence instead. Coincide does not learn from corrections automatically, so these two tools are how a mistake gets fixed for good.</p><p>To get a wanted message back into your Inbox, see <a href=\"/guides/rescue-mail-from-junk\">rescuing mail from Junk</a>.</p>"
+    },
+    {
+      "h2": "Not Checked",
+      "html": "<p>Some messages get no verdict. Apple Intelligence declines some kinds of mail, and those stay in the Inbox and show as Not Checked. A model that fails or times out also leaves the message in the Inbox, because nothing is moved on a failed answer. The <a href=\"/guides/not-checked\">Not Checked guide</a> explains the causes.</p>"
+    },
+    {
+      "h2": "Where the history lives",
+      "html": "<p>Activity history is kept on your Mac only. Coincide has no account, no server of its own and no analytics, so the list of what you received is not sent anywhere by the app.</p><p>The history holds the most recent 500 decisions. Older ones drop off. Activity is a working log for checking recent calls, not an archive of your mail. The messages themselves stay in Mail, in the Inbox or in Junk.</p>"
+    },
+    {
+      "h2": "A habit worth keeping",
+      "html": "<p>No model is perfect. In the first week, read Activity daily and compare it with your Junk mailbox. After that, a look now and then is enough. If you would rather review before anything moves, <a href=\"/features/watch-only\">Watch Only mode</a> flags unwanted mail orange and leaves it in place.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How far back does Activity go?",
+      "a": "It keeps the most recent 500 decisions, on your Mac only."
+    },
+    {
+      "q": "Who writes the reason?",
+      "a": "The model you chose. Each verdict comes with a one-sentence reason."
+    },
+    {
+      "q": "Can I undo a decision from Activity?",
+      "a": "You can add the sender to Never Spam or Always Spam from Activity so future mail is handled differently. To get a message back, move it out of Junk in Mail."
+    }
+  ],
+  "related": ["features/sender-lists", "guides/rescue-mail-from-junk", "guides/not-checked", "guides/first-week"]
+}

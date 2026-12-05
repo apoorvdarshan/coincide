@@ -1,0 +1,35 @@
+{
+  "title": "Running a spam filter on Apple Intelligence",
+  "description": "What the on-device model is like as a spam filter: free and private, with a character limit, some declined mail, and a need for a fallback.",
+  "h1": "Running a spam filter on Apple Intelligence",
+  "lede": "One of the models Coincide can use is Apple Intelligence, the one that runs on the Mac. Here is what I found using it to sort mail, including the parts that are awkward.",
+  "date": "2026-12-05",
+  "author": "Apoorv Darshan",
+  "sections": [
+    {
+      "h2": "Why I wanted an on-device option",
+      "html": "<p>A spam filter reads every new message in your Inbox. If the model is on someone else's server, every one of those messages goes there. For plenty of people that is fine, and Coincide supports hosted services with your own API key. But I wanted at least one choice where the answer to \"where does my mail go\" is \"nowhere\".</p><p>Apple Intelligence gives that. It runs on the Mac. It is free. There is no key to enter. Nothing leaves the Mac. It needs Apple silicon and Apple Intelligence turned on in System Settings.</p>"
+    },
+    {
+      "h2": "The limit: about 3,000 characters",
+      "html": "<p>The first thing to know is that Apple Intelligence reads about the first 3,000 characters of a message. A long newsletter or a long thread is judged on its beginning.</p><p>This is less of a problem than it sounds, because the model is not given the text alone. Coincide checks a set of facts in code first and passes them along: whether the display name uses a brand while the address is on an unrelated domain, whether Reply-To points somewhere else, the SPF, DKIM and DMARC results, where the links lead, whether a \"Re:\" subject is a real reply, and whether there is an unsubscribe header. Those facts are worked out by code, not by the model, so they do not depend on how much text the model reads.</p>"
+    },
+    {
+      "h2": "It declines some mail",
+      "html": "<p>The second thing is that the on-device model declines some kinds of mail. It gives no verdict on them.</p><p>I had to decide what Coincide does then, and the answer is the same as for any failure: the message stays in the Inbox. It shows as Not Checked. Nothing is moved on a failed answer. I would rather leave a piece of junk where you can see it than move a real email on a guess.</p><p>It does mean that with Apple Intelligence alone, some mail goes unjudged.</p>"
+    },
+    {
+      "h2": "Speed",
+      "html": "<p>I measured Apple Intelligence at about 1 to 5 seconds a message on an M4 Mac. That is the only machine I have numbers for, so I will not guess at others.</p><p>For a spam filter this is fine. The work happens as mail downloads, and a message that takes a few seconds to judge is still judged soon after it arrives.</p>"
+    },
+    {
+      "h2": "A small test",
+      "html": "<p>I made up a test set of 20 emails, 11 unwanted and 9 wanted, and Apple Intelligence sorted all of them correctly.</p><p>I want to be careful with that. It is a small test, with made-up messages. It is not an accuracy rate, and I am not going to turn it into a percentage. It told me the on-device model can do this job on that set. It does not tell you how it will do on your mail. The honest way to find out is to run it in Watch Only for a while, where unwanted mail is flagged orange and nothing is moved, and read the reasons in Activity.</p>"
+    },
+    {
+      "h2": "Use a fallback",
+      "html": "<p>The setup I would suggest for Apple Intelligence is to pair it with a fallback model. A fallback is a second model that is asked when the first fails, is over its limit, or times out. The on-device model handles what it can, and the mail it will not judge gets a second look.</p><p>If you want everything to stay on the Mac, make the fallback a local model through Ollama or LM Studio. If you choose a hosted service as the fallback, know that the messages that fall through are sent to that service.</p><p>No model is perfect, this one included. Look in Junk now and then. The details of the setup are on <a href=\"/models/apple-intelligence\">the Apple Intelligence page</a> and in <a href=\"/features/fallback-model\">the fallback model page</a>.</p>"
+    }
+  ],
+  "related": ["models/apple-intelligence", "features/fallback-model", "guides/not-checked", "guides/keep-mail-private"]
+}

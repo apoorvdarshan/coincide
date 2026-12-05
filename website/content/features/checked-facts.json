@@ -1,0 +1,43 @@
+{
+  "title": "The facts Coincide checks before asking the model",
+  "description": "Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.",
+  "h1": "Facts checked in code, then given to the model",
+  "lede": "Language models are good at reading intent and poor at comparing domain names character by character. Coincide does the exact checks in code and hands the model the results.",
+  "sections": [
+    {
+      "h2": "Why check in code",
+      "html": "<p>Some questions about an email have exact answers. Does the link go to the sender's site? Did DKIM pass? Is this a reply to something? Code answers these the same way every time.</p><p>So Coincide splits the work. Its code establishes the facts. The model you chose reads those facts alongside the message and decides what the message is. The model is never asked to work out by itself whether two domains match.</p>"
+    },
+    {
+      "h2": "Who sent it",
+      "html": "<ul><li><strong>Brand name, unrelated domain.</strong> A well-known brand name in the sender's display name while the address is on an unrelated domain. This is the classic mark of impersonation.</li><li><strong>Free personal mail address.</strong> Whether the message was sent from a free personal mail address. Normal for a friend, odd for a bank.</li><li><strong>Reply-To on another domain.</strong> Whether a reply would go to a different domain than the one the message came from.</li><li><strong>SPF, DKIM and DMARC.</strong> These are the records a mail server uses to show a message really came from its domain. Coincide reports failures, and also reports when all three pass.</li></ul>"
+    },
+    {
+      "h2": "Where the links go",
+      "html": "<p>Coincide looks at where links lead and whether that differs from the sender's site. It also notes two tricks used to disguise a destination:</p><ul><li>Raw-number addresses in place of a site name.</li><li>Look-alike characters, where a letter is swapped for one from another alphabet that looks the same.</li></ul><p>These matter most for <a href=\"/features/phishing-protection\">phishing</a>, where the whole message exists to get one link opened.</p>"
+    },
+    {
+      "h2": "What kind of message it is",
+      "html": "<ul><li><strong>Real reply or fake \"Re:\".</strong> Coincide tells apart a real reply inside an existing thread from a subject that starts with \"Re:\" but is not a reply to anything. Sales follow-ups and scams fake the prefix to look like a conversation. Real replies in a conversation count as legitimate.</li><li><strong>Unsubscribe header.</strong> Its presence means bulk mail. That is not a verdict by itself, since newsletters you signed up for are bulk mail too.</li></ul>"
+    },
+    {
+      "h2": "Facts are evidence, not verdicts",
+      "html": "<p>No single fact moves a message. A small business may write from a free address. A real newsletter may link to another site. The facts are given to the model, and the model weighs them with everything else it receives: sender, recipients, subject, a few delivery headers and, unless you switched it off under Rules, the first part of the message text.</p><p>The verdict comes back with a one-sentence reason, which you can read on the <a href=\"/features/activity-log\">Activity page</a>.</p>"
+    },
+    {
+      "h2": "See the checks on a real message",
+      "html": "<p>The <a href=\"/features/test-an-email\">Test page</a> takes a message's raw source or an .eml file and shows the verdict without moving anything. Use the raw source, because most of these facts live in headers you do not see when reading the message.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a failed SPF or DKIM check send a message to Junk automatically?",
+      "a": "No. The checked facts are given to the model, which returns the verdict. Coincide's code then moves the message only if the verdict says it is unwanted."
+    },
+    {
+      "q": "Do these checks still run if I switch off sending message text?",
+      "a": "The code-checked facts are part of what the model receives. Switching off message text under Rules stops the first part of the message text from being sent."
+    }
+  ],
+  "related": ["features/phishing-protection", "features/test-an-email", "blog/how-coincide-decides", "security"]
+}

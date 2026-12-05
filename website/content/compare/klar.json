@@ -1,0 +1,39 @@
+{
+  "title": "Coincide vs Klar",
+  "description": "Coincide and Klar are both free Mail extensions for the Mac. A factual comparison of how each classifies mail, what each needs, and when Klar fits better.",
+  "h1": "Coincide vs Klar",
+  "lede": "Both are free Mail extensions for the Mac. Klar classifies mail with a model built into the app. Coincide asks a language model that you choose and set up.",
+  "sections": [
+    {
+      "h2": "What Klar is",
+      "html": "<p>Klar is a free Mail extension from the Mac App Store. It classifies mail on the Mac with a built-in multilingual classifier model, with no account and no network access.</p><p>It sorts mail into spam, regular mail, marketing and gibberish. It requires macOS 14 and Apple silicon.</p><p>Details about Klar are from its own public pages as of December 2026 and may have changed.</p>"
+    },
+    {
+      "h2": "What Coincide is",
+      "html": "<p>Coincide is a free, open-source Mac app that contains a Mail extension. As each new Inbox message downloads, a language model gives it one of five verdicts: legitimate, cold pitch, spam, scam or phishing, with a one-sentence reason. Unwanted mail is moved to that account's Junk mailbox.</p><p>No model ships inside Coincide. You choose one: Apple Intelligence on the Mac, a local model through Ollama or LM Studio, your own API key for a hosted service, or a command-line tool. Whether mail leaves the Mac depends on that choice. With Apple Intelligence nothing leaves the Mac, and with Ollama or LM Studio mail stays on the Mac or local network. With a hosted service, message details are sent to that service.</p><p>Coincide itself has no account, no server and no analytics.</p>"
+    },
+    {
+      "h2": "Side by side",
+      "html": "<table><thead><tr><th></th><th>Klar</th><th>Coincide</th></tr></thead><tbody><tr><td>Price</td><td>Free</td><td>Free, open source</td></tr><tr><td>Where you get it</td><td>Mac App Store</td><td>Direct download, Homebrew or npm</td></tr><tr><td>What classifies mail</td><td>A built-in multilingual classifier model</td><td>A language model you choose</td></tr><tr><td>Where it runs</td><td>On the Mac</td><td>On the Mac with Apple Intelligence or a local model; at the service with a hosted one</td></tr><tr><td>Network access</td><td>None</td><td>Depends on the model you choose</td></tr><tr><td>Account</td><td>None</td><td>None for Coincide; a hosted model needs your own API key</td></tr><tr><td>Sorts mail into</td><td>Spam, regular mail, marketing, gibberish</td><td>Legitimate, cold pitch, spam, scam, phishing</td></tr><tr><td>macOS</td><td>14</td><td>26 or later</td></tr><tr><td>Processor</td><td>Apple silicon</td><td>Apple silicon and Intel; Apple Intelligence needs Apple silicon</td></tr></tbody></table>"
+    },
+    {
+      "h2": "When Klar is the better pick",
+      "html": "<ul><li>Your Mac runs macOS 14 or 15. Coincide requires macOS 26 or later.</li><li>You want nothing to set up. Klar's model is built in. With Coincide you have to choose a model, and Apple Intelligence has to be turned on in System Settings before you can use it.</li><li>You want an app with no network access at all. Coincide can keep mail on the Mac, but only if you choose Apple Intelligence or a local model, and the app also checks for updates.</li><li>You want marketing mail sorted as its own category. Coincide has no marketing verdict. Newsletters and promotions you plausibly signed up for count as legitimate and stay in the Inbox.</li><li>You prefer to install from the Mac App Store.</li></ul><p>Coincide was first released in December 2026 and is new and little proven.</p>"
+    },
+    {
+      "h2": "When Coincide may fit",
+      "html": "<p>Coincide may suit you if you are on macOS 26 and want any of these:</p><ul><li>Scams, phishing and cold sales pitches named as separate verdicts, with a reason for each decision on the <a href=\"/features/activity-log\">Activity</a> page.</li><li>Rules of your own, written in plain sentences. See <a href=\"/guides/write-rules\">writing rules</a>.</li><li>A choice of model, and a fallback model for when the first one fails.</li><li>An Intel Mac, used with a local or hosted model.</li><li>Source code you can read.</li></ul><p>If keeping mail on the Mac matters most to you, read <a href=\"/guides/keep-mail-private\">the most private setup</a>. No model is perfect, so look in Junk now and then with either app.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide come with its own model?",
+      "a": "No. You choose one: Apple Intelligence, a local model through Ollama or LM Studio, your own API key for a hosted service, or a command-line tool."
+    },
+    {
+      "q": "Can I use Coincide without any mail leaving my Mac?",
+      "a": "Yes. Choose Apple Intelligence, which runs on the Mac, or a local model through Ollama or LM Studio running on the same Mac."
+    }
+  ],
+  "related": ["guides/keep-mail-private", "models/apple-intelligence", "guides/write-rules", "features/activity-log"]
+}

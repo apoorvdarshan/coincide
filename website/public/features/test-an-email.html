@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test an email: get a verdict without moving it - Coincide</title>
+<meta name="description" content="Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.">
+<link rel="canonical" href="https://coincide.dev/features/test-an-email">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Test an email: get a verdict without moving it - Coincide">
+<meta property="og:description" content="Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.">
+<meta property="og:url" content="https://coincide.dev/features/test-an-email">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does testing a message move it or change it?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Test page shows the verdict only. Nothing is moved."}}, {"@type": "Question", "name": "What file types can I open?", "acceptedAnswer": {"@type": "Answer", "text": "You can open an .eml file, or paste a message's raw source."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Features","item":"https://coincide.dev/features"},{"@type":"ListItem","position":3,"name":"Test an email before you trust the filter","item":"https://coincide.dev/features/test-an-email"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/features">Features</a></nav>
+<h1>Test an email before you trust the filter</h1>
+
+<p class="lede">The Test page runs one message through Coincide and shows you the verdict. Nothing is moved, so you can try anything.</p>
+<h2>How it works</h2><p>There are two ways to give the Test page a message:</p><ul><li>Paste the message's raw source.</li><li>Open an .eml file.</li></ul><p>Coincide then does what it does for new mail. It checks its facts in code, asks the model you chose and shows the verdict. The difference is the last step: on the Test page, nothing is moved.</p><h2>Why raw source</h2><p>Much of what Coincide looks at is not visible when you read an email. The raw source includes the headers, and the headers carry the evidence:</p><ul><li>SPF, DKIM and DMARC results</li><li>The Reply-To address, and whether it is on a different domain than the sender</li><li>The unsubscribe header that marks bulk mail</li><li>Whether the message is a real reply inside an existing thread</li></ul><p>Pasting only the visible text would leave these out. With the full source, the test sees the same message Mail would hand to the extension. The <a href="/features/checked-facts">checked facts page</a> lists everything that is examined.</p><h2>Good uses for the Test page</h2><ul><li><strong>Checking a new model.</strong> After you set up a model, test a message you know is junk and one you know is wanted. You find out whether the connection works and how the model judges, before any real mail depends on it.</li><li><strong>Checking a rule.</strong> After writing a <a href="/features/custom-rules">rule of your own</a>, test the message that prompted it and see whether the verdict changed.</li><li><strong>Understanding a mistake.</strong> If a wanted message went to Junk, test it again after adding a rule or changing a setting.</li><li><strong>A suspicious message.</strong> If something in your Inbox looks off, test it and read what Coincide makes of it.</li></ul><h2>What a test tells you, and what it does not</h2><p>A test shows how your current model and settings judge one message. No model is perfect, so one passing test is not a guarantee about the next similar email.</p><p>Keep in mind that a test still asks the model. If you use a hosted service, the tested message's details go to that service as they would for new mail. With Apple Intelligence, Ollama or LM Studio, the test stays on your Mac or local network.</p><h2>Testing new mail as it arrives</h2><p>The Test page handles one message at a time. To watch Coincide work on everything that arrives without letting it move anything, use <a href="/features/watch-only">Watch Only mode</a>. It flags unwanted mail orange and leaves it in the Inbox. The two fit together well in <a href="/guides/first-week">your first week</a>.</p>
+<h2>Questions</h2><details><summary>Does testing a message move it or change it?</summary><p>No. The Test page shows the verdict only. Nothing is moved.</p></details><details><summary>What file types can I open?</summary><p>You can open an .eml file, or paste a message's raw source.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/watch-only"><span class="eyebrow">Features</span><h3>Watch Only: see what would be caught</h3><p>In Watch Only mode Coincide flags unwanted mail orange in Apple Mail and moves nothing, so you can judge its decisions before it touches your Inbox.</p></a><a class="card link" href="/features/custom-rules"><span class="eyebrow">Features</span><h3>Your own rules, in plain sentences</h3><p>Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.</p></a><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "title": "Recruiter spam: mass job emails and how to filter them",
+  "description": "Mass recruiter emails send the same role to hundreds of people. See the signs, what to do, and how Coincide tells them from real replies.",
+  "h1": "Recruiter spam",
+  "lede": "A role that has nothing to do with your work, sent to you and several hundred other people at once.",
+  "sections": [
+    {
+      "h2": "What recruiter spam is",
+      "html": "<p>Recruiter spam is mass mail from staffing agencies and sourcers who match keywords in a profile or resume database and email everyone who comes up. The role is often real. The targeting is not.</p><p>The sender wants a reply with your resume, your availability and often your pay expectations, so they can put you forward to a client. This is different from a job scam, where the job does not exist and the aim is your money or identity. For that, see <a href=\"/spam/job-offer-scams\">job offer scams</a>.</p><p>A typical subject: <em>\"Urgent requirement: Senior Engineer, 6 month contract, immediate start\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>The role does not fit your experience, your level or where you live.</li><li>The greeting is generic, or the name field is visibly a template.</li><li>The client is not named.</li><li>It asks you to reply with a resume, current pay and visa or work status before telling you anything about the employer.</li><li>The subject says \"urgent\" or \"immediate\".</li><li>There is an unsubscribe line, which means it went to a list.</li><li>The same role arrives from several agencies in the same week.</li></ul>"
+    },
+    {
+      "h2": "What to do with one",
+      "html": "<ul><li>If you are not interested, do not reply. Use the unsubscribe link if the agency looks real, or mark the message as junk.</li><li>Do not send identity documents, a date of birth or bank details in reply to a first email.</li><li>If the role does interest you, look up the agency and the recruiter yourself before sending a resume.</li><li>Remove or update old profiles on job boards if they are the source of the mail.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles recruiter mail",
+      "html": "<p>Mass recruiter mail is part of Coincide's <strong>cold pitch</strong> verdict, and by default it is moved to Junk. An employer replying to your own job application is counted as <strong>legitimate</strong> and stays in the Inbox.</p><p>To help tell the two apart, Coincide checks in code whether a message is a real reply inside an existing thread, or only has a subject starting with \"Re:\" without replying to anything. It also checks for an unsubscribe header, which marks bulk mail, and whether a supposed company recruiter is writing from a free personal mail address. The model gets these facts along with the message.</p>"
+    },
+    {
+      "h2": "If you are looking for work",
+      "html": "<p>When you are job hunting you may want every recruiter email. Switch cold pitches off under Rules and they will stay in the Inbox, while spam, scams and phishing are still caught.</p><p>You can also keep cold pitches on and tune them with your own rules in plain sentences, such as saying that recruiter mail about a certain kind of role is wanted. Add agencies you work with to Never Spam.</p><p>Coincide is built to separate mass recruiter mail from real replies, but no model is perfect. While you are waiting on applications, check Junk regularly.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Coincide move a reply to my own job application?",
+      "a": "It is built not to. An employer replying to your own application counts as legitimate. No model is perfect, so check Junk while you are applying."
+    },
+    {
+      "q": "Can I keep recruiter emails?",
+      "a": "Yes. Switch cold pitches off under Rules, or write a rule of your own that says which recruiter mail you want."
+    }
+  ],
+  "related": [
+    "spam/job-offer-scams",
+    "use-cases/job-seekers",
+    "features/cold-pitch-blocker",
+    "spam/cold-sales-emails"
+  ]
+}

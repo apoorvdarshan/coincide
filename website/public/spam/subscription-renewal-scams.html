@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subscription renewal scam emails: signs to check</title>
+<meta name="description" content="Fake renewal notices say you were charged for a subscription you never had. Learn the signs and how Coincide handles them.">
+<link rel="canonical" href="https://coincide.dev/spam/subscription-renewal-scams">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Subscription renewal scam emails: signs to check">
+<meta property="og:description" content="Fake renewal notices say you were charged for a subscription you never had. Learn the signs and how Coincide handles them.">
+<meta property="og:url" content="https://coincide.dev/spam/subscription-renewal-scams">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Subscription renewal scams","item":"https://coincide.dev/spam/subscription-renewal-scams"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Subscription renewal scams</h1>
+
+<p class="lede">&quot;Thank you for renewing.&quot; You did not renew anything, and that reaction is exactly what the sender is counting on.</p>
+<h2>What a renewal scam is</h2><p>A renewal scam email says a subscription has renewed, or is about to, and that a large sum has been or will be charged to your card. Antivirus software, streaming and cloud storage are the usual covers.</p><p>No charge exists. The email is written to alarm you into acting fast. One version tells you to call a number to cancel, where someone asks for card details or remote access to your computer to "process the refund". Another sends you to a page that collects your sign-in or card number.</p><p>A typical subject: <em>"Your annual protection plan has been renewed for $399.99"</em></p><h2>Signs to look for</h2><ul><li>You never subscribed to the service, or not with this email address.</li><li>The amount is high enough to cause alarm.</li><li>A phone number is the main, or only, way to cancel.</li><li>The sender is a free personal mail address, or a domain unrelated to the company named.</li><li>It has an order number and a date but not your name or any account detail.</li><li>The window to cancel is 24 or 48 hours.</li><li>The text is an image or a file, with almost nothing in the body.</li><li>A "refund" is offered before you have even complained.</li></ul><h2>What to do if you get one</h2><ul><li>Do not call the number and do not reply.</li><li>Do not click a cancel or refund link.</li><li>Check for a charge yourself, by looking at your bank or card statement in your banking app or site.</li><li>If you do have an account with the named service, sign in by typing its address yourself and look at your billing page there.</li><li>Never let someone who contacted you first take remote control of your computer.</li><li>If you already called and gave details, contact your bank or card issuer through its official channels.</li><li>Report the message as junk in your mail app.</li></ul><h2>How Coincide handles renewal scams</h2><p>Which verdict applies depends on the method. A made-up charge with a number to call is a <strong>scam</strong>: that verdict covers fake invoices, payment requests and fake support numbers. A notice that copies a real service to send you to a fake sign-in or payment page is <strong>phishing</strong>. Both are always caught and, by default, moved to Junk.</p><p>Coincide checks several facts in code and gives them to the model. The ones that tend to matter here are a well-known brand name in the display name while the address is on an unrelated domain, a free personal mail address as the sender, failed SPF, DKIM or DMARC results, and links that lead somewhere other than the sender's site.</p><h2>Real renewal notices</h2><p>Genuine receipts and account notices from services you use are treated as <strong>legitimate</strong>, and they should stay in your Inbox. If one is misfiled, put that service's address or domain in Never Spam.</p><p>If you want to see how Coincide reads a particular notice, paste its raw source into the <a href="/features/test-an-email">Test page</a>. Nothing is moved there. Coincide is built to catch renewal scams, but no model is perfect. Check Junk now and then.</p>
+
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/spam/fake-invoices"><span class="eyebrow">Spam types</span><h3>Fake invoice emails</h3><p>Fake invoices and payment requests try to get you to pay or call. See the signs, what to do, and how Coincide treats them as scams.</p></a><a class="card link" href="/spam/tech-support-scams"><span class="eyebrow">Spam types</span><h3>Tech support scams</h3><p>Tech support scams warn of a virus or a problem and give a number to call. See the signs, what to do, and how Coincide handles them.</p></a><a class="card link" href="/features/scam-detection"><span class="eyebrow">Features</span><h3>Catch scam email before you read it</h3><p>Coincide gives scam email its own verdict: fake invoices, advance-fee stories, gift-card requests, blackmail and more, moved to Junk with a reason.</p></a><a class="card link" href="/features/test-an-email"><span class="eyebrow">Features</span><h3>Test an email before you trust the filter</h3><p>Paste a message's raw source or open an .eml file on Coincide's Test page to see the verdict your model gives. Nothing is moved.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

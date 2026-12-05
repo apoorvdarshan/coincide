@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to install Coincide on your Mac - Coincide</title>
+<meta name="description" content="Three ways to install Coincide: download the app, use Homebrew, or use npm. Then turn it on in Apple Mail.">
+<link rel="canonical" href="https://coincide.dev/guides/install">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="How to install Coincide on your Mac - Coincide">
+<meta property="og:description" content="Three ways to install Coincide: download the app, use Homebrew, or use npm. Then turn it on in Apple Mail.">
+<meta property="og:url" content="https://coincide.dev/guides/install">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which install method should I use?", "acceptedAnswer": {"@type": "Answer", "text": "They all install the same signed app. Use the download if you have no package manager, Homebrew if you already manage apps with it, and npm if you prefer that."}}, {"@type": "Question", "name": "Does Coincide run on an Intel Mac?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The app is universal and runs on Apple silicon and Intel Macs with macOS 26 or later. The Apple Intelligence model needs Apple silicon, but the other model choices do not."}}, {"@type": "Question", "name": "Do I need to enter my email password?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mail does the moving, so Coincide never needs an account password."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://coincide.dev/guides"},{"@type":"ListItem","position":3,"name":"Install Coincide","item":"https://coincide.dev/guides/install"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a></nav>
+<h1>Install Coincide</h1>
+
+<p class="lede">There are three ways to get Coincide onto your Mac. All three give you the same signed app. Pick the one that fits how you already manage software.</p>
+<h2>Before you start</h2><p>Coincide is a Mac app that contains a Mail extension. Check these first:</p><ul><li>Your Mac runs macOS 26 or later.</li><li>You use Apple Mail on that Mac, with at least one account set up.</li></ul><p>The app is universal, so it runs on Apple silicon and Intel Macs. It is signed with a Developer ID and notarized by Apple. Coincide is free, and you do not create an account to use it.</p><h2>Option 1: download the app</h2><ol><li>Download <a href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Coincide.dmg</a>.</li><li>Open the downloaded file.</li><li>Drag Coincide to your Applications folder.</li><li>Open Coincide from Applications.</li></ol><p>This is the simplest route if you do not use a package manager. The app keeps itself up to date after that, because automatic updates are on by default.</p><h2>Option 2: Homebrew</h2><p>If you use Homebrew, run this in Terminal:</p><pre><code>brew install --cask apoorvdarshan/tap/coincide</code></pre><p>Homebrew downloads the app and puts it in Applications. Open Coincide from there when it finishes. The cask comes from the <code>apoorvdarshan/tap</code> tap, which the command above names in full, so there is no separate step to add it.</p><h2>Option 3: npm</h2><p>If you have Node and npm, run:</p><pre><code>npm install -g coincide-mail</code></pre><p>The installer downloads the same signed app, checks its checksum, and copies it to Applications. It also gives you three commands:</p><ul><li><code>coincide-mail</code></li><li><code>coincide-mail update</code> to get the newest version</li><li><code>coincide-mail uninstall</code> to remove the app</li></ul><h2>After installing: turn it on in Mail</h2><p>Installing the app does not start filtering. Mail has to be told to use the extension.</p><ol><li>Open Mail.</li><li>Choose Mail &gt; Settings &gt; Extensions.</li><li>Select Coincide.</li><li>Open Coincide and look at the Overview page. It shows "Linked to Mail" once the extension is on.</li></ol><p>Then open the Model page and choose the model that will read your mail. If you are not sure which one, read <a href="/guides/choose-a-model">how to choose a model</a>. If the status does not change to linked, see <a href="/guides/not-linked-to-mail">the troubleshooting guide</a>.</p><p>From then on, Mail calls Coincide as each new Inbox message downloads. Mail needs to be running on the Mac for that to happen.</p>
+<h2>Questions</h2><details><summary>Which install method should I use?</summary><p>They all install the same signed app. Use the download if you have no package manager, Homebrew if you already manage apps with it, and npm if you prefer that.</p></details><details><summary>Does Coincide run on an Intel Mac?</summary><p>Yes. The app is universal and runs on Apple silicon and Intel Macs with macOS 26 or later. The Apple Intelligence model needs Apple silicon, but the other model choices do not.</p></details><details><summary>Do I need to enter my email password?</summary><p>No. Mail does the moving, so Coincide never needs an account password.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/turn-on-in-mail"><span class="eyebrow">Guides</span><h3>Turn on Coincide in Mail</h3><p>Enable the Coincide extension in Mail's settings and confirm the app shows Linked to Mail.</p></a><a class="card link" href="/guides/choose-a-model"><span class="eyebrow">Guides</span><h3>Choose a model</h3><p>Compare the model choices in Coincide: Apple Intelligence, local servers, your own API key, and command-line tools.</p></a><a class="card link" href="/guides/first-week"><span class="eyebrow">Guides</span><h3>Your first week with Coincide</h3><p>A careful way to start: run in Watch Only, read the reasons in Activity, adjust rules, then let Coincide move mail to Junk.</p></a><a class="card link" href="/guides/update"><span class="eyebrow">Guides</span><h3>Update Coincide</h3><p>Coincide updates itself by default. You can also update with Homebrew, npm, or a fresh download.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

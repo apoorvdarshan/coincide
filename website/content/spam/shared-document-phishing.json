@@ -1,0 +1,34 @@
+{
+  "title": "Shared document phishing: fake file share emails",
+  "description": "Fake \"a document was shared with you\" emails lead to bogus sign-in pages. Learn the signs and how Coincide checks where links lead.",
+  "h1": "Shared document phishing",
+  "lede": "Someone has shared a file with you: an invoice, a contract, a scan, a voicemail. To view it, just sign in.",
+  "sections": [
+    {
+      "h2": "What this phishing looks like",
+      "html": "<p>The email copies the notification a file-sharing, e-signature or office service sends when someone shares a document. It shows a file name, a sender and a button to open it.</p><p>The button leads to a page that asks you to sign in with your email account \"to view the document\". There is no document. The page records the password, and sometimes the one-time code too. A second kind attaches a file, often an HTML page or a PDF containing a link, that does the same thing when opened.</p><p>These emails sometimes arrive from the real, taken-over account of a person you know, which makes them much harder to judge by the sender alone.</p><p>A typical subject: <em>\"A. Morgan shared a file with you: Q3_Payment_Remittance.pdf\"</em></p>"
+    },
+    {
+      "h2": "Signs to look for",
+      "html": "<ul><li>You were not expecting a file from this person, or do not know them.</li><li>The file name is generic and about money: remittance, invoice, payroll, statement.</li><li>Opening it requires you to sign in again, even though you are already signed in to that service.</li><li>The sign-in page offers a choice of several mail providers.</li><li>The link goes to a domain that is not the sharing service's own.</li><li>The service's name is in the display name, with an address on an unrelated domain.</li><li>The attachment is an HTML file.</li><li>It says the link expires soon.</li></ul>"
+    },
+    {
+      "h2": "What to do if you get one",
+      "html": "<ul><li>Do not click the button or open the attachment.</li><li>If it appears to be from someone you know, ask them by another channel whether they sent it. Do not reply to the email to ask, since the reply may go to whoever controls the account.</li><li>To check for a real share, open the file service yourself and look at what has been shared with you there.</li><li>If you entered your password, change it on the real site at once and turn on two-step sign-in.</li><li>Report the message as junk or phishing in your mail app.</li></ul>"
+    },
+    {
+      "h2": "How Coincide handles it",
+      "html": "<p>Document-shared notices are named in Coincide's <strong>phishing</strong> verdict. Phishing is always caught, and by default the message is moved to Junk.</p><p>The fact that matters most here is one Coincide checks in code: where the links lead, and whether that differs from the sender's site. It also checks for raw-number addresses and look-alike characters in links, a well-known brand name in the display name while the address is on an unrelated domain, a Reply-To on a different domain, and the SPF, DKIM and DMARC results. The model gets all of these along with the sender, subject and the first part of the text.</p>"
+    },
+    {
+      "h2": "Limits to know about",
+      "html": "<p>Attachments are never sent to the model. If the trap is inside an attached file and the message body says almost nothing, Coincide has less to go on.</p><p>A message sent from a real person's taken-over account can pass the sender checks, because it really did come from that account. Coincide is built to catch these emails, but no model is perfect. Real share notices from services you use are legitimate mail, and the same caution applies to anything that reaches you: open shared files from inside the service, not from an email.</p>"
+    }
+  ],
+  "related": [
+    "features/phishing-protection",
+    "features/checked-facts",
+    "spam/password-expiry-phishing",
+    "spam/fake-invoices"
+  ]
+}

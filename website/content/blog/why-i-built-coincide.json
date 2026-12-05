@@ -1,0 +1,31 @@
+{
+  "title": "Why I built Coincide",
+  "description": "Mail's junk filter kept letting cold pitches, scams and phishing through. I wanted a filter that reads mail the way a person would.",
+  "h1": "Why I built Coincide",
+  "lede": "The junk filter in Apple Mail was not catching the mail I most wanted gone. So I built a filter that works differently.",
+  "date": "2026-12-05",
+  "author": "Apoorv Darshan",
+  "sections": [
+    {
+      "h2": "What kept getting through",
+      "html": "<p>The junk filter in Mail let cold pitches, scams and phishing through to my Inbox.</p><p>The cold pitches bothered me most, because they are the hardest kind to describe to a filter. A stranger offering lead generation, SEO, web design or a guest post is not sending classic spam. The message is written like a normal email. Nothing about it is technically broken. It is just mail I never asked for, from someone who wants something.</p><p>Scams and phishing have the same quality. A fake invoice or an account-suspended notice is built to look like ordinary mail. That is the whole point of it.</p>"
+    },
+    {
+      "h2": "Reading mail like a person would",
+      "html": "<p>When I look at one of these messages, I know what it is at a glance. I am not matching keywords. I am reading it: who is this, do I know them, what do they want from me, does the story hold together.</p><p>Language models can read in that way. So the idea behind Coincide is simple. As each new Inbox message downloads, Mail hands it to Coincide. A model reads it and says whether it is legitimate, a cold pitch, spam, a scam or phishing, with a one-sentence reason. If it is unwanted, Coincide tells Mail to move it to Junk.</p><p>I wanted the reason as much as the verdict. A filter that hides mail without saying why is hard to trust. In Coincide, every decision is listed in Activity with its reason, so I can see what it was thinking and correct it with a rule or a sender list.</p>"
+    },
+    {
+      "h2": "A choice of model, including one that stays on the Mac",
+      "html": "<p>Email is private. I did not want to build something that forces your mail through one company's servers, mine included. Coincide has no server of its own, no account and no analytics.</p><p>Instead, you choose the model. One of the choices is Apple Intelligence, which runs on the Mac. It is free, needs no key, and nothing leaves the Mac. If you run local models with Ollama or LM Studio, those work too. If you prefer a hosted service, you can use your own API key, or a command-line tool you are already signed in to, like Claude Code, Codex or OpenCode.</p><p>I did not want to pick for you. People weigh privacy, cost and speed differently, and that choice should be yours.</p>"
+    },
+    {
+      "h2": "Open source, so you can check it",
+      "html": "<p>A spam filter sees your mail. You should not have to take my word for what it does with it. Coincide is open source, and the code is at <a href=\"https://github.com/apoorvdarshan/coincide\">github.com/apoorvdarshan/coincide</a>. Anyone can read it, and anyone can <a href=\"/guides/build-from-source\">build it themselves</a>.</p><p>It is also free.</p>"
+    },
+    {
+      "h2": "What it is not",
+      "html": "<p>I want to be straight about the limits. No model is perfect. Coincide will sometimes leave junk in the Inbox, and now and then it will move something you wanted. That is why there is a Watch Only mode that flags mail and moves nothing, why a failed answer from the model always leaves the message in the Inbox, and why I say plainly that you should look in Junk now and then.</p><p>It works with Apple Mail on the Mac only. Mail on iPhone and iPad has no extensions, so the Mac does the filtering.</p><p>If that sounds useful, <a href=\"/guides/install\">install it</a> and try a few messages on the Test page first. I wrote more about the mechanics in <a href=\"/blog/how-coincide-decides\">how Coincide decides</a>.</p>"
+    }
+  ],
+  "related": ["blog/how-coincide-decides", "blog/running-a-spam-filter-on-apple-intelligence", "compare/apple-mail-junk-filter", "guides/install"]
+}

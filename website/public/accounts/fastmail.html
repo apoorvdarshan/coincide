@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI spam filter for Fastmail in Apple Mail - Coincide</title>
+<meta name="description" content="Use Coincide with a Fastmail account in Apple Mail on the Mac, with a setup that keeps your mail on your own machine.">
+<link rel="canonical" href="https://coincide.dev/accounts/fastmail">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="AI spam filter for Fastmail in Apple Mail - Coincide">
+<meta property="og:description" content="Use Coincide with a Fastmail account in Apple Mail on the Mac, with a setup that keeps your mail on your own machine.">
+<meta property="og:url" content="https://coincide.dev/accounts/fastmail">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does Coincide send my Fastmail mail to its own servers?", "acceptedAnswer": {"@type": "Answer", "text": "No. Coincide has no server. Mail goes only to the model you choose, and with Apple Intelligence or a local model it does not leave your Mac or local network."}}, {"@type": "Question", "name": "Do I need to change anything in Fastmail?", "acceptedAnswer": {"@type": "Answer", "text": "No. The account only needs to be set up in Apple Mail on the Mac."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Mail accounts","item":"https://coincide.dev/accounts"},{"@type":"ListItem","position":3,"name":"Use Coincide with Fastmail in Apple Mail","item":"https://coincide.dev/accounts/fastmail"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/accounts">Mail accounts</a></nav>
+<h1>Use Coincide with Fastmail in Apple Mail</h1>
+
+<p class="lede">Fastmail is a paid mail service many people choose for privacy. Coincide can filter a Fastmail account in Apple Mail without adding another company to the picture.</p>
+<h2>How it fits together</h2><p>Add your Fastmail account to Apple Mail, turn on the Coincide extension, and you are set. Mail offers each new Inbox message to Coincide as it downloads. A model you choose decides what the message is, and Coincide tells Mail to move unwanted mail to the account's Junk mailbox.</p><p>Coincide works with accounts Apple Mail can open and never needs the account password, because Mail does the moving. The move happens on the mail server, so Fastmail's own apps and website show the message in the junk folder too.</p><h2>Keeping the privacy you chose Fastmail for</h2><p>If you pay for mail to keep it away from advertising companies, you will want to know what a filter does with it. Coincide's part is simple: no account, no server of its own, no analytics. Settings, keys and history stay on the Mac. The Mail extension, the only part that reads mail, is sandboxed.</p><p>The model is the part to choose with care:</p><ul><li><strong>Apple Intelligence:</strong> on the Mac, nothing leaves it. Needs Apple silicon.</li><li><strong>Ollama or LM Studio:</strong> a local model. Mail stays on the Mac or your local network.</li><li><strong>A hosted service or command-line tool:</strong> the first part of each new message goes to that service, and its terms govern it.</li></ul><p>With a hosted model you can still limit what is sent. Shorten the text length, or switch off message text under Rules. Attachments are never sent. <a href="/guides/keep-mail-private">The most private setup</a> goes through this step by step.</p><h2>With Fastmail's own filtering</h2><p>Fastmail filters spam on its servers before mail reaches your Inbox. Coincide checks what arrives after that. It does not change anything in your Fastmail settings.</p><p>Coincide adds a category most spam filters do not have: the cold pitch. That is unsolicited sales and outreach from strangers, such as lead generation, SEO, backlink and guest-post requests, and mass recruiter mail. If you want those in your Inbox, switch the category off. Spam, scams and phishing are always caught.</p><h2>Aliases and your own domain</h2><p>Many Fastmail users receive mail at several addresses or at their own domain. In Apple Mail these arrive in the same account, and Coincide checks them all.</p><p>The model receives the recipients of each message along with the sender and subject. So a rule of your own, written in a plain sentence, can refer to the address a message was sent to. Try such a rule on the <a href="/features/test-an-email">Test page</a> with a real message before relying on it. Nothing is moved there. The Never Spam and Always Spam lists work on sender addresses and domains.</p><h2>Limits</h2><p>Filtering runs on the Mac while Mail is running. Mail that arrives while the Mac is asleep may not be offered to the extension. No model is perfect, so look in Junk now and then.</p>
+<h2>Questions</h2><details><summary>Does Coincide send my Fastmail mail to its own servers?</summary><p>No. Coincide has no server. Mail goes only to the model you choose, and with Apple Intelligence or a local model it does not leave your Mac or local network.</p></details><details><summary>Do I need to change anything in Fastmail?</summary><p>No. The account only needs to be set up in Apple Mail on the Mac.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/keep-mail-private"><span class="eyebrow">Guides</span><h3>Keep your mail private</h3><p>Set up Coincide so no email leaves your Mac: an on-device model, a local fallback, and control over what the model is given.</p></a><a class="card link" href="/accounts/custom-domain"><span class="eyebrow">Mail accounts</span><h3>Use Coincide with mail on your own domain</h3><p>Use Coincide with mail on your own domain, on a hosted or self-run IMAP server, in Apple Mail on the Mac.</p></a><a class="card link" href="/features/cold-pitch-blocker"><span class="eyebrow">Features</span><h3>Block cold pitches, or let them through</h3><p>Coincide moves unsolicited sales and outreach email to Junk: lead generation, SEO, guest posts, mass recruiter mail. One switch turns it off.</p></a><a class="card link" href="/features/custom-rules"><span class="eyebrow">Features</span><h3>Your own rules, in plain sentences</h3><p>Tell Coincide what you want kept or caught by writing rules in plain sentences. No filter syntax, no conditions to build.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

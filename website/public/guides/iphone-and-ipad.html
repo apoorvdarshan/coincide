@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coincide with iPhone and iPad - Coincide</title>
+<meta name="description" content="There is no iPhone or iPad app. Your Mac does the filtering, and the move to Junk shows up on your other devices.">
+<link rel="canonical" href="https://coincide.dev/guides/iphone-and-ipad">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Coincide with iPhone and iPad - Coincide">
+<meta property="og:description" content="There is no iPhone or iPad app. Your Mac does the filtering, and the move to Junk shows up on your other devices.">
+<meta property="og:url" content="https://coincide.dev/guides/iphone-and-ipad">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will there be an iPhone app?", "acceptedAnswer": {"@type": "Answer", "text": "Mail on iPhone and iPad has no extensions, so Coincide has nothing to connect to there. There is no iPhone or iPad app."}}, {"@type": "Question", "name": "Does this work if I use a different mail app on my phone?", "acceptedAnswer": {"@type": "Answer", "text": "The move to Junk happens on the mail server for IMAP, iCloud, Gmail and Exchange accounts, so other devices show the message in Junk. The filtering itself only happens in Apple Mail on the Mac."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://coincide.dev/guides"},{"@type":"ListItem","position":3,"name":"What happens on iPhone and iPad","item":"https://coincide.dev/guides/iphone-and-ipad"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a></nav>
+<h1>What happens on iPhone and iPad</h1>
+
+<p class="lede">Coincide runs on the Mac only. Your phone and tablet still benefit, because the Mac moves unwanted mail on the mail server and every device sees the result.</p>
+<h2>There is no iPhone or iPad app</h2><p>Mail on iPhone and iPad has no extensions, so there is nothing for Coincide to plug into there. Coincide is a Mac app that contains a Mail extension, and it works with Apple Mail on the Mac only.</p><p>You do not install or set up anything on your phone or tablet.</p><h2>How the Mac filters for every device</h2><p>When a new message downloads in Mail on your Mac, Mail calls Coincide. If the model judges the message unwanted, Coincide tells Mail to move it to that account's Junk mailbox.</p><p>For IMAP, iCloud, Gmail and Exchange accounts, that move happens on the mail server. Your other devices read the same server, so they show the message in Junk too. This is true for any mail app on those devices, since the move is in the account itself.</p><h2>What you will notice on the phone</h2><ul><li><strong>The Mac has to be doing the work.</strong> Filtering happens on the Mac, and Mail must be running there. If the Mac is off or Mail is closed, nothing is filtered and your phone shows all new mail in the Inbox.</li><li><strong>Sleep matters.</strong> Mail offers a message to the extension when it downloads it. Mail that arrives while the Mac is asleep may not be offered. This is a Mail limit, not specific to Coincide.</li><li><strong>The phone does not wait for the Mac.</strong> Your phone fetches mail from the server by itself. An unwanted message can show up in the phone's Inbox before the Mac has judged and moved it.</li></ul><h2>Set up the Mac for the best result</h2><ol><li>On the Mac, open Mail and choose Mail &gt; Settings &gt; Extensions, then select Coincide.</li><li>Check that the Overview page in Coincide shows "Linked to Mail".</li><li>On the Rules page, choose Move to Junk. This is the default. Watch Only flags mail on the Mac and moves nothing, so it does not clear unwanted mail from your phone's Inbox.</li><li>On the General page, leave open at login on. It is on by default.</li><li>Keep Mail running on the Mac.</li></ol><p>More on background use in <a href="/guides/run-in-background">this guide</a>.</p><h2>Rescuing mail from the phone</h2><p>Because the move is on the server, you can look in the Junk mailbox on your phone and move a wanted message back to the Inbox from there.</p><p>That fixes the one message. To stop it happening again, go to the Mac later: open Activity in Coincide, find the decision, and add the sender to Never Spam, or write a rule. Coincide does not learn from corrections automatically. The full steps are in <a href="/guides/rescue-mail-from-junk">the rescue guide</a>.</p>
+<h2>Questions</h2><details><summary>Will there be an iPhone app?</summary><p>Mail on iPhone and iPad has no extensions, so Coincide has nothing to connect to there. There is no iPhone or iPad app.</p></details><details><summary>Does this work if I use a different mail app on my phone?</summary><p>The move to Junk happens on the mail server for IMAP, iCloud, Gmail and Exchange accounts, so other devices show the message in Junk. The filtering itself only happens in Apple Mail on the Mac.</p></details>
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/guides/run-in-background"><span class="eyebrow">Guides</span><h3>Run Coincide in the background</h3><p>How Coincide starts at login, when its Dock icon shows, the optional menu bar icon, and what has to be running for mail to be filtered.</p></a><a class="card link" href="/guides/rescue-mail-from-junk"><span class="eyebrow">Guides</span><h3>Rescue a wanted email from Junk</h3><p>Move the message back, read why Coincide judged it that way, and stop it from happening again with Never Spam or a rule.</p></a><a class="card link" href="/accounts/icloud"><span class="eyebrow">Mail accounts</span><h3>Use Coincide with iCloud Mail</h3><p>Use Coincide with iCloud Mail in Apple Mail. Unwanted mail moves to Junk and stays there on your iPhone and iPad too.</p></a><a class="card link" href="/accounts/multiple-accounts"><span class="eyebrow">Mail accounts</span><h3>Use Coincide with several mail accounts</h3><p>Coincide filters every account set up in Apple Mail on the Mac at once, moving unwanted mail to each account's own Junk.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>

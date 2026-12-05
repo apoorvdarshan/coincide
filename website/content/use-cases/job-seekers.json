@@ -1,0 +1,39 @@
+{
+  "title": "A spam filter for job seekers on the Mac - Coincide",
+  "description": "Job hunting brings fake job offers and mass recruiter mail, and one missed reply can cost an interview. How to set up Coincide while you search.",
+  "h1": "Coincide for job seekers",
+  "lede": "While you are applying, mail from companies you have never dealt with is exactly what you are waiting for. It is also what job scams look like.",
+  "sections": [
+    {
+      "h2": "What a job search does to your inbox",
+      "html": "<p>Once your resume is on job sites, three kinds of mail arrive together:</p><ul><li>Replies from employers you applied to. You cannot afford to miss one.</li><li>Mass recruiter mail, sent to many people at once, often for roles that do not fit.</li><li>Fake job offers, which use your hope of a reply against you.</li></ul><p>Coincide gives each of these a different verdict.</p>"
+    },
+    {
+      "h2": "How Coincide sorts them",
+      "html": "<table><thead><tr><th>Mail</th><th>Verdict</th><th>What happens</th></tr></thead><tbody><tr><td>An employer replying to your own job application</td><td>Legitimate</td><td>Stays in the Inbox</td></tr><tr><td>Mass recruiter mail</td><td>Cold pitch</td><td>Junk, unless you switch cold pitches off</td></tr><tr><td>Fake job offers</td><td>Scam</td><td>Always moved to Junk</td></tr></tbody></table><p>Each decision comes with a one-sentence reason on the Activity page.</p>"
+    },
+    {
+      "h2": "Decide about recruiter mail",
+      "html": "<p>Mass recruiter mail counts as a <a href=\"/features/cold-pitch-blocker\">cold pitch</a>. While you are looking, you may want to see it. You have three choices on the Rules page:</p><ul><li>Switch cold pitches off. All cold outreach stays in the Inbox. Spam, scams and phishing are still caught.</li><li>Keep the switch on and write a <a href=\"/features/custom-rules\">rule in a plain sentence</a>. This is an example, so word yours to fit: <em>I am looking for a product design job. Keep recruiter mail about design roles.</em></li><li>Use Watch Only mode for the length of your search. Unwanted mail is flagged orange and nothing is moved.</li></ul><p>When you have a job, switch cold pitches back on.</p>"
+    },
+    {
+      "h2": "Make sure replies arrive",
+      "html": "<p>For every company you apply to, add its domain to <a href=\"/features/sender-lists\">Never Spam</a>. A domain entry covers whoever replies, whether that is a recruiter, a hiring manager or a scheduling system on the company's own domain.</p><p>Then keep two habits during the search. Look in Junk every day, not just now and then, because no model is perfect and the cost of a miss is high. And keep Mail running on your Mac, since that is where filtering happens. Mail that arrives while the Mac is asleep may not be offered to the extension, so it can stay unfiltered in the Inbox.</p>"
+    },
+    {
+      "h2": "Signs of a fake offer",
+      "html": "<p>Fake job offers get the scam verdict. Coincide checks facts that often give them away: a message sent from a free personal mail address, a well-known company name in the display name while the address is on an unrelated domain, and a Reply-To on a different domain than the sender.</p><p>A filter is one layer. If an offer that reaches your Inbox asks for money, gift cards or bank details, treat it as suspect whatever its verdict. <a href=\"/spam/job-offer-scams\">Job offer scams</a> describes this mail in more detail.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Coincide move a real recruiter's email to Junk?",
+      "a": "Mass recruiter mail counts as a cold pitch and goes to Junk unless you switch cold pitches off. An employer replying to your own application counts as legitimate."
+    },
+    {
+      "q": "Does Coincide filter mail on my iPhone while I am out?",
+      "a": "Filtering happens on the Mac, with Mail running there. For server-based accounts the move to Junk shows on your other devices too."
+    }
+  ],
+  "related": ["spam/job-offer-scams", "spam/recruiter-spam", "features/cold-pitch-blocker", "features/sender-lists"]
+}

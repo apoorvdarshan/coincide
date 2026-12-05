@@ -1,0 +1,39 @@
+{
+  "title": "Coincide vs Apple Mail's junk filter",
+  "description": "How Coincide differs from the junk filter built into Mail on the Mac, how the two work together, and when the built-in filter is all you need.",
+  "h1": "Coincide and Apple Mail's junk filter",
+  "lede": "Mail on the Mac already has a junk filter. Coincide does not replace it. It adds a second check that reads each new message with a language model you choose.",
+  "sections": [
+    {
+      "h2": "What Mail's own filter does",
+      "html": "<p>The junk filter is built into Mail on the Mac. It is free and there is nothing to install. You set it under <strong>Mail &gt; Settings &gt; Junk Mail</strong>.</p><p>It learns when you mark messages as junk or not junk. It can mark junk and leave it in the Inbox, or move it to the Junk mailbox. Your mail provider also filters on its servers before Mail sees the mail.</p><p>Details about Apple Mail's junk filter are from its own public pages as of December 2026 and may have changed.</p>"
+    },
+    {
+      "h2": "What Coincide adds",
+      "html": "<p>Coincide is a free, open-source Mac app that contains a Mail extension. Mail calls the extension as each new Inbox message downloads. A language model you choose decides what the message is, and Coincide tells Mail to move unwanted mail to that account's Junk mailbox.</p><ul><li><strong>Five verdicts.</strong> Legitimate, cold pitch, spam, scam and phishing, each with a one-sentence reason you can read on the Activity page.</li><li><strong>Cold pitches.</strong> Unsolicited sales and outreach from strangers can be caught, or you can switch that off.</li><li><strong>Your own rules.</strong> You write rules in plain sentences and keep Never Spam and Always Spam lists.</li><li><strong>Facts checked in code.</strong> Coincide checks things such as SPF, DKIM and DMARC results and where links lead, and gives them to the model. See <a href=\"/features/checked-facts\">checked facts</a>.</li></ul><p>Coincide does not learn from your corrections automatically. You steer it with your rules and sender lists.</p>"
+    },
+    {
+      "h2": "Side by side",
+      "html": "<table><thead><tr><th></th><th>Apple Mail's junk filter</th><th>Coincide</th></tr></thead><tbody><tr><td>Price</td><td>Free, built into Mail</td><td>Free, open source</td></tr><tr><td>Install</td><td>Nothing to install</td><td>Install the app, then select it under Mail &gt; Settings &gt; Extensions</td></tr><tr><td>Where you set it</td><td>Mail &gt; Settings &gt; Junk Mail</td><td>The Coincide app</td></tr><tr><td>How you steer it</td><td>It learns when you mark messages as junk or not junk</td><td>Your own rules and sender lists; it does not learn from corrections automatically</td></tr><tr><td>What it does with junk</td><td>Marks it and leaves it in the Inbox, or moves it to the Junk mailbox</td><td>Moves it to the account's Junk mailbox, or flags it orange in Watch Only mode</td></tr><tr><td>What decides</td><td>Mail's built-in filter</td><td>A language model you choose</td></tr><tr><td>Requires</td><td>Mail on the Mac</td><td>macOS 26 or later</td></tr></tbody></table>"
+    },
+    {
+      "h2": "When the built-in filter is the better pick",
+      "html": "<p>Stay with Mail's own filter, and nothing else, if any of these describe you:</p><ul><li>Little unwanted mail reaches your Inbox. Your provider and Mail are already doing the job.</li><li>You do not want to install anything or choose a model.</li><li>Your Mac runs a version of macOS older than 26. Coincide will not run there.</li><li>You like a filter that learns from the messages you mark, with no rules to write.</li><li>You want something long established. Coincide was first released in December 2026 and is newer and less proven.</li></ul>"
+    },
+    {
+      "h2": "Using both",
+      "html": "<p>Coincide works alongside Mail's junk filter, not instead of it. Your provider filters first on its servers, and Mail's filter stays where you set it. Coincide is one more check on new Inbox messages.</p><p>If you want to see what Coincide would do before it moves anything, start in <a href=\"/features/watch-only\">Watch Only</a> mode. It flags unwanted mail orange and leaves it in the Inbox. No model is perfect, so look in Junk now and then whichever filters you use.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does Coincide replace Mail's junk filter?",
+      "a": "No. Coincide works alongside it. Your mail provider and Mail's own filter keep working as before."
+    },
+    {
+      "q": "Does Coincide learn when I mark a message as junk?",
+      "a": "No. Coincide does not learn from your corrections automatically. You steer it with your own rules and the Never Spam and Always Spam lists."
+    }
+  ],
+  "related": ["features/checked-facts", "features/watch-only", "guides/first-week", "guides/turn-on-in-mail"]
+}

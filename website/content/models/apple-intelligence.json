@@ -1,0 +1,52 @@
+{
+  "title": "Apple Intelligence spam filter for Mail - Coincide",
+  "description": "Use Apple Intelligence as the model behind Coincide. Free, no key, and no mail leaves your Mac.",
+  "h1": "Use Apple Intelligence with Coincide",
+  "lede": "Apple Intelligence runs on your Mac. With it, Coincide sorts your mail without a key, without a bill, and without sending anything off the Mac.",
+  "sections": [
+    {
+      "h2": "What it is in Coincide",
+      "html": "<p>Coincide needs a language model to decide what each new message is: legitimate, cold pitch, spam, scam or phishing. Apple Intelligence is the on-device option. The model is part of macOS, so there is nothing to download from a provider and no account to create.</p><p>Coincide is not affiliated with Apple. It uses the model that your Mac already has.</p>"
+    },
+    {
+      "h2": "What you need",
+      "html": "<ul><li>A Mac with Apple silicon. Coincide itself also runs on Intel Macs, but Apple Intelligence does not.</li><li>Apple Intelligence turned on in System Settings.</li><li>macOS 26 or later, which Coincide requires anyway.</li></ul><p>Then open Coincide, go to the Model page and choose Apple Intelligence. There is no key to paste and no address to enter.</p>"
+    },
+    {
+      "h2": "Where your mail goes",
+      "html": "<p>Nowhere. The message is read on the Mac and the verdict is made on the Mac. Coincide has no server of its own, no account and no analytics, so with Apple Intelligence nothing about your mail leaves the machine. If privacy is your main reason for choosing a model, see <a href=\"/guides/keep-mail-private\">the most private setup</a>.</p>"
+    },
+    {
+      "h2": "Limits you should know",
+      "html": "<p>Apple Intelligence reads about the first 3,000 characters of a message. For most mail that is enough to tell what it is, but a long message is judged on its opening.</p><p>It also declines some kinds of mail. When that happens, Coincide does not guess. The message stays in your Inbox and shows as Not Checked in Activity. The page on <a href=\"/guides/not-checked\">Not Checked</a> explains what you can do about it.</p><p>You can also set a <a href=\"/features/fallback-model\">fallback model</a>, a second model that is asked when the first fails, is over its limit, or times out.</p>"
+    },
+    {
+      "h2": "Speed and cost",
+      "html": "<p>It is free. On an M4 Mac, Apple Intelligence took about 1 to 5 seconds a message. Other Macs were not measured, so expect your own times to differ.</p><p>In a made-up test set of 20 emails, 11 unwanted and 9 wanted, Apple Intelligence sorted all of them correctly. That is a small test, not an accuracy rate. No model is perfect, so look in Junk now and then.</p>"
+    },
+    {
+      "h2": "When it is a good choice",
+      "html": "<p>Pick Apple Intelligence if you have an Apple silicon Mac and want to start without paying anyone or deciding which provider to trust. It is also the simplest choice when your mail must not leave the Mac. If you find too many messages marked Not Checked, compare the other options in <a href=\"/guides/choose-a-model\">which model to pick</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an API key for Apple Intelligence?",
+      "a": "No. Choose Apple Intelligence on the Model page. There is no key and no sign-in in Coincide."
+    },
+    {
+      "q": "Does it work on an Intel Mac?",
+      "a": "Coincide runs on Intel Macs, but Apple Intelligence needs Apple silicon. On an Intel Mac, pick a local model server, your own API key, or a command-line tool instead."
+    },
+    {
+      "q": "What happens when Apple Intelligence declines a message?",
+      "a": "The message stays in the Inbox and shows as Not Checked. Nothing is moved on a failed answer."
+    }
+  ],
+  "related": [
+    "guides/not-checked",
+    "features/fallback-model",
+    "guides/keep-mail-private",
+    "guides/choose-a-model"
+  ]
+}

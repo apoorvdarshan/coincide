@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared document phishing: fake file share emails</title>
+<meta name="description" content="Fake &quot;a document was shared with you&quot; emails lead to bogus sign-in pages. Learn the signs and how Coincide checks where links lead.">
+<link rel="canonical" href="https://coincide.dev/spam/shared-document-phishing">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coincide">
+<meta property="og:title" content="Shared document phishing: fake file share emails">
+<meta property="og:description" content="Fake &quot;a document was shared with you&quot; emails lead to bogus sign-in pages. Learn the signs and how Coincide checks where links lead.">
+<meta property="og:url" content="https://coincide.dev/spam/shared-document-phishing">
+<meta property="og:image" content="https://coincide.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@apoorvdarshan">
+<meta name="theme-color" content="#8b1e2d">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://coincide.dev/"},{"@type":"ListItem","position":2,"name":"Spam types","item":"https://coincide.dev/spam"},{"@type":"ListItem","position":3,"name":"Shared document phishing","item":"https://coincide.dev/spam/shared-document-phishing"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/"><img src="/icon.png" alt="" width="34" height="34">Coincide</a>
+  <nav class="main" aria-label="Main"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  <a class="btn primary small dl" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg">Download</a>
+  <details class="menu"><summary aria-label="Menu"><span></span><span></span><span></span></summary>
+    <nav aria-label="All sections"><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a><a href="/security">Security</a><a href="/changelog">Changelog</a><a href="https://github.com/apoorvdarshan/coincide">GitHub</a></nav>
+  </details>
+</div></header>
+<main id="main">
+
+<article class="doc"><div class="wrap narrow">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/spam">Spam types</a></nav>
+<h1>Shared document phishing</h1>
+
+<p class="lede">Someone has shared a file with you: an invoice, a contract, a scan, a voicemail. To view it, just sign in.</p>
+<h2>What this phishing looks like</h2><p>The email copies the notification a file-sharing, e-signature or office service sends when someone shares a document. It shows a file name, a sender and a button to open it.</p><p>The button leads to a page that asks you to sign in with your email account "to view the document". There is no document. The page records the password, and sometimes the one-time code too. A second kind attaches a file, often an HTML page or a PDF containing a link, that does the same thing when opened.</p><p>These emails sometimes arrive from the real, taken-over account of a person you know, which makes them much harder to judge by the sender alone.</p><p>A typical subject: <em>"A. Morgan shared a file with you: Q3_Payment_Remittance.pdf"</em></p><h2>Signs to look for</h2><ul><li>You were not expecting a file from this person, or do not know them.</li><li>The file name is generic and about money: remittance, invoice, payroll, statement.</li><li>Opening it requires you to sign in again, even though you are already signed in to that service.</li><li>The sign-in page offers a choice of several mail providers.</li><li>The link goes to a domain that is not the sharing service's own.</li><li>The service's name is in the display name, with an address on an unrelated domain.</li><li>The attachment is an HTML file.</li><li>It says the link expires soon.</li></ul><h2>What to do if you get one</h2><ul><li>Do not click the button or open the attachment.</li><li>If it appears to be from someone you know, ask them by another channel whether they sent it. Do not reply to the email to ask, since the reply may go to whoever controls the account.</li><li>To check for a real share, open the file service yourself and look at what has been shared with you there.</li><li>If you entered your password, change it on the real site at once and turn on two-step sign-in.</li><li>Report the message as junk or phishing in your mail app.</li></ul><h2>How Coincide handles it</h2><p>Document-shared notices are named in Coincide's <strong>phishing</strong> verdict. Phishing is always caught, and by default the message is moved to Junk.</p><p>The fact that matters most here is one Coincide checks in code: where the links lead, and whether that differs from the sender's site. It also checks for raw-number addresses and look-alike characters in links, a well-known brand name in the display name while the address is on an unrelated domain, a Reply-To on a different domain, and the SPF, DKIM and DMARC results. The model gets all of these along with the sender, subject and the first part of the text.</p><h2>Limits to know about</h2><p>Attachments are never sent to the model. If the trap is inside an attached file and the message body says almost nothing, Coincide has less to go on.</p><p>A message sent from a real person's taken-over account can pass the sender checks, because it really did come from that account. Coincide is built to catch these emails, but no model is perfect. Real share notices from services you use are legitimate mail, and the same caution applies to anything that reaches you: open shared files from inside the service, not from an email.</p>
+
+<div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
+<a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a></div>
+</div></article>
+<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three"><a class="card link" href="/features/phishing-protection"><span class="eyebrow">Features</span><h3>Phishing protection for Apple Mail</h3><p>Coincide checks sender names, link destinations and SPF, DKIM and DMARC in code, then a model you choose decides whether a message is phishing.</p></a><a class="card link" href="/features/checked-facts"><span class="eyebrow">Features</span><h3>Facts checked in code, then given to the model</h3><p>Before a model sees your email, Coincide's code checks sender domains, Reply-To, SPF, DKIM, DMARC, link destinations, thread replies and bulk headers.</p></a><a class="card link" href="/spam/password-expiry-phishing"><span class="eyebrow">Spam types</span><h3>Password expiry phishing</h3><p>&quot;Your password expires today&quot; emails pose as IT or your mail provider. See the signs, what to do, and how Coincide handles them.</p></a><a class="card link" href="/spam/fake-invoices"><span class="eyebrow">Spam types</span><h3>Fake invoice emails</h3><p>Fake invoices and payment requests try to get you to pay or call. See the signs, what to do, and how Coincide treats them as scams.</p></a></div></div></section>
+
+</main>
+<footer class="site"><div class="wrap">
+  <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
+    <p>An open-source AI spam filter for Apple Mail.</p>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+  <nav aria-label="Product"><strong>Product</strong><a href="/features">Features</a><a href="/models">Models</a><a href="/accounts">Mail accounts</a><a href="/guides">Guides</a><a href="/spam">Spam types</a><a href="/compare">Compare</a><a href="/use-cases">Use cases</a><a href="/blog">Blog</a></nav>
+  <nav aria-label="Project"><strong>Project</strong>
+    <a href="https://github.com/apoorvdarshan/coincide">Source on GitHub</a><a href="https://github.com/apoorvdarshan/coincide/releases">Releases</a><a href="/changelog">Changelog</a>
+    <a href="/security">Security</a><a href="https://github.com/apoorvdarshan/coincide/issues/new">Report a bug</a></nav>
+  <nav aria-label="More"><strong>More</strong>
+    <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://x.com/apoorvdarshan">X</a>
+    <a href="https://www.instagram.com/apoorvxi">Instagram</a><a href="https://ko-fi.com/apoorvdarshan">Ko-fi</a></nav>
+</div></footer>
+</body>
+</html>
