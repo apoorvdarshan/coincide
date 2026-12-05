@@ -26,7 +26,9 @@ final class Updater {
     private static let teamIdentifier = "23RV7FYH36"
     private static let authority = "Authority=Developer ID Application: Apoorv Darshan (23RV7FYH36)"
 
-    private(set) var state: State = .idle
+    private(set) var state: State = .idle {
+        didSet { if state != oldValue { NSLog("Coincide updater: %@", String(describing: state)) } }
+    }
     private(set) var lastChecked: Date?
     private var staged: (app: URL, destination: URL)?
 
@@ -132,7 +134,10 @@ final class Updater {
         init(_ message: String) { errorDescription = message }
     }
 
+    /// The site's small release file is asked first, because GitHub limits how often one network
+    /// address may use its API, and many people share an address. GitHub is the fallback.
     private func latestRelease() async throws -> Release {
+        if let release = try? await releaseFromSite() { return release }
         var request = URLRequest(url: URL(string: "https://api.github.com/repos/\(Self.repository)/releases/latest")!)
         request.timeoutInterval = 20
         request.cachePolicy = .reloadIgnoringLocalCacheData
@@ -140,9 +145,33 @@ final class Updater {
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-            throw Failure("GitHub did not return the latest release.")
+            throw Failure("The update server could not be reached. Coincide will try again later.")
         }
         return try JSONDecoder().decode(Release.self, from: data)
+    }
+
+    private struct SiteRelease: Decodable {
+        let version: String
+        let url: URL
+        let sha256: String
+    }
+
+    private func releaseFromSite() async throws -> Release {
+        var request = URLRequest(url: URL(string: "https://coincide.dev/latest.json")!)
+        request.timeoutInterval = 15
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw Failure("No release file.") }
+        let site = try JSONDecoder().decode(SiteRelease.self, from: data)
+        // The download itself must still come from this project's GitHub releases.
+        guard AppVersion.parse(tag: site.version) != nil,
+              site.url.scheme == "https", site.url.host == "github.com",
+              site.url.path.hasPrefix("/\(Self.repository)/releases/download/"),
+              site.sha256.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil else {
+            throw Failure("The release file is not valid.")
+        }
+        let asset = Asset(name: "Coincide-\(site.version).dmg", downloadURL: site.url, digest: "sha256:" + site.sha256)
+        return Release(tagName: "v" + site.version, assets: [asset])
     }
 
     // MARK: Download and checks

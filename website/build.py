@@ -308,6 +308,8 @@ page("terms", "Terms - Coincide", "The terms for using the Coincide app and webs
 page("404", "Page not found - Coincide", "That page does not exist.",
      '<div class="doc"><div class="wrap narrow"><h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page.</a></p></div></div>')
 
+# The app's updater reads this file. scripts/release notes: update website/latest.json at each release.
+(OUT / "latest.json").write_text((pathlib.Path(__file__).parent / "latest.json").read_text())
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 urls = "".join(f"<url><loc>{SITE}{p}</loc><lastmod>{TODAY}</lastmod></url>" for p in ("/", "/privacy", "/terms"))
 (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

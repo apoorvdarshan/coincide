@@ -1,6 +1,6 @@
 {
   "name": "coincide-mail",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Coincide: an open-source AI spam filter for Apple Mail. This package installs the signed Mac app.",
   "bin": {
     "coincide-mail": "bin/coincide-mail.js"
@@ -18,7 +18,7 @@
     "node": ">=18"
   },
   "coincide": {
-    "sha256": "d450c6fb9eaec627f36107163be56d663d4d6f1a191b71822590a6be0c71c146"
+    "sha256": "fdcddb180bebb3d02fc19cc0ea480b4cb113ec6109dde45070f6661e6117ef93"
   },
   "repository": {
     "type": "git",
