@@ -1,0 +1,42 @@
+{
+  "name": "coincide-mail",
+  "version": "0.1.0",
+  "description": "Coincide: an open-source AI spam filter for Apple Mail. This package installs the signed Mac app.",
+  "bin": {
+    "coincide-mail": "bin/coincide-mail.js"
+  },
+  "scripts": {
+    "postinstall": "node bin/coincide-mail.js postinstall"
+  },
+  "files": [
+    "bin/"
+  ],
+  "os": [
+    "darwin"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "coincide": {
+    "sha256": "8a454dffc36096a92b8e3bd020ba3c1b2e8a59986a9b93dc9d76e0077bbd5110"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/apoorvdarshan/coincide.git",
+    "directory": "npm"
+  },
+  "homepage": "https://coincide.dev",
+  "bugs": {
+    "url": "https://github.com/apoorvdarshan/coincide/issues"
+  },
+  "keywords": [
+    "apple-mail",
+    "spam-filter",
+    "macos",
+    "mailkit",
+    "ai",
+    "phishing"
+  ],
+  "author": "Apoorv Darshan (https://apoorvdarshan.com)",
+  "license": "UNLICENSED"
+}

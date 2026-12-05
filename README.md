@@ -26,7 +26,17 @@ If the model fails, is slow or gives an unreadable answer, the fallback model is
 - macOS 26 or later.
 - Apple Intelligence needs an Apple silicon Mac with it turned on in System Settings. The other models work without it.
 
-## Build and install
+## Install
+
+Website: https://coincide.dev
+
+- **Download:** [Coincide.dmg](https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg), then drag Coincide to Applications.
+- **Homebrew:** `brew install --cask apoorvdarshan/tap/coincide`
+- **npm:** `npm install -g coincide-mail`
+
+All three install the same app, signed with Developer ID and notarized by Apple. Then in Mail choose **Mail > Settings > Extensions** and select **Coincide**.
+
+## Build from source
 
 You need Xcode 26 or later and a code-signing identity. No provisioning profile is needed.
 
@@ -100,5 +110,8 @@ The app is for settings and history; Mail filters whether or not it is open. By 
 - `App`: the SwiftUI app (Overview, Activity, Model, Rules, General, Test, About).
 - `Extension`: the Mail extension.
 - `Samples`: test emails.
+- `website`: the site at coincide.dev. `python3 website/build.py` writes the pages.
+- `npm`: the `coincide-mail` package, which installs the released app.
+- `scripts/build-dmg.sh`: builds, signs and notarizes the release DMG.
 
 Provider logos are from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The marks belong to their owners and only identify each service.

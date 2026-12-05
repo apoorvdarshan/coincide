@@ -7,3 +7,4 @@ build/
 Config/Local.xcconfig
 .build/
 *.xcodeproj/project.xcworkspace/xcuserdata/
+dist/

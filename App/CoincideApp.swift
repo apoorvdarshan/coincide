@@ -110,7 +110,7 @@ struct MenuBarContent: View {
 }
 
 enum Page: String, CaseIterable, Identifiable {
-    case overview, activity, model, rules, general, test, about
+    case overview, activity, model, rules, general, test, support, about
 
     var id: String { rawValue }
 
@@ -122,6 +122,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .rules: "Rules"
         case .general: "General"
         case .test: "Test"
+        case .support: "Support"
         case .about: "About"
         }
     }
@@ -134,6 +135,7 @@ enum Page: String, CaseIterable, Identifiable {
         case .rules: "slider.horizontal.3"
         case .general: "gearshape"
         case .test: "flask"
+        case .support: "heart"
         case .about: "info.circle"
         }
     }
@@ -158,6 +160,9 @@ struct RootView: View {
                 }
                 Section {
                     sidebarRow(.test)
+                }
+                Section {
+                    sidebarRow(.support)
                     sidebarRow(.about)
                 }
             }
@@ -173,6 +178,7 @@ struct RootView: View {
                 case .rules: RulesView()
                 case .general: GeneralView()
                 case .test: TestView()
+                case .support: SupportView()
                 case .about: AboutView()
                 }
             }

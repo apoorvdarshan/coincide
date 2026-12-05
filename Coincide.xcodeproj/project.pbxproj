@@ -24,6 +24,7 @@
 		CC4E8F45A9FE6460801677BF /* ModelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5900ADC3AC251A61E1119194 /* ModelView.swift */; };
 		F87C14D04E7255EDEF9833BB /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDCBC96E4669437EE60C65C /* ActivityView.swift */; };
 		FBFB50AFD42711A78BE7EA29 /* CoincideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82745E11B8ACE8684926D7E1 /* CoincideApp.swift */; };
+		FD9CA17A21E1D847282BF1E6 /* SupportView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4062C540F8FCF1E15C7883 /* SupportView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +63,7 @@
 		7BDCBC96E4669437EE60C65C /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
 		82745E11B8ACE8684926D7E1 /* CoincideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincideApp.swift; sourceTree = "<group>"; };
 		8911DD62F3D05C77CB4A39AC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8B4062C540F8FCF1E15C7883 /* SupportView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupportView.swift; sourceTree = "<group>"; };
 		8FD6C48126D5EE57A1BF6ADB /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
 		933CE311ECDAE3D73A018CDD /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		B360BDB6F319FC31020419B2 /* CoincideCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CoincideCore; path = Packages/CoincideCore; sourceTree = SOURCE_ROOT; };
@@ -120,6 +122,7 @@
 				5900ADC3AC251A61E1119194 /* ModelView.swift */,
 				8FD6C48126D5EE57A1BF6ADB /* OverviewView.swift */,
 				F59F44D5748512D4B0470383 /* RulesView.swift */,
+				8B4062C540F8FCF1E15C7883 /* SupportView.swift */,
 				43D3DF82FC99030F408FB9E8 /* TestView.swift */,
 			);
 			path = App;
@@ -284,6 +287,7 @@
 				CC4E8F45A9FE6460801677BF /* ModelView.swift in Sources */,
 				616777B98F2B6D28A6336DC7 /* OverviewView.swift in Sources */,
 				8AAA01E073B2C897ED8625C7 /* RulesView.swift in Sources */,
+				FD9CA17A21E1D847282BF1E6 /* SupportView.swift in Sources */,
 				0165DC53D5882238990C423D /* TestView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

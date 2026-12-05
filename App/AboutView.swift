@@ -1,7 +1,8 @@
 import SwiftUI
 
 struct AboutView: View {
-    private static let repository = "https://github.com/apoorvdarshan/coincide"
+    static let repository = "https://github.com/apoorvdarshan/coincide"
+    static let website = "https://coincide.dev"
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -26,6 +27,7 @@ struct AboutView: View {
             }
 
             section("Project") {
+                LinkRow(title: "Website", detail: "coincide.dev", symbol: "globe", url: Self.website)
                 LinkRow(title: "Source code on GitHub", detail: "apoorvdarshan/coincide", symbol: "chevron.left.forwardslash.chevron.right", url: Self.repository)
                 LinkRow(title: "Report a bug", detail: "Opens a new GitHub issue", symbol: "ladybug", url: Self.repository + "/issues/new")
                 LinkRow(title: "Releases", detail: "New versions and what changed", symbol: "shippingbox", url: Self.repository + "/releases")
@@ -34,12 +36,12 @@ struct AboutView: View {
             section("Follow") {
                 LinkRow(title: "X", detail: "@apoorvdarshan", symbol: "at", url: "https://x.com/apoorvdarshan")
                 LinkRow(title: "Instagram", detail: "@apoorvxi", symbol: "camera", url: "https://www.instagram.com/apoorvxi")
-                LinkRow(title: "Website", detail: "apoorvdarshan.com", symbol: "globe", url: "https://apoorvdarshan.com")
+                LinkRow(title: "Made by Apoorv Darshan", detail: "apoorvdarshan.com", symbol: "person", url: "https://apoorvdarshan.com")
             }
 
-            section("Support") {
-                LinkRow(title: "Ko-fi", detail: "Buy me a coffee", symbol: "cup.and.saucer", url: "https://ko-fi.com/apoorvdarshan")
-                LinkRow(title: "GitHub Sponsors", detail: "Sponsor the work", symbol: "heart", url: "https://github.com/sponsors/apoorvdarshan")
+            section("Legal") {
+                LinkRow(title: "Privacy Policy", detail: "coincide.dev/privacy", symbol: "hand.raised", url: Self.website + "/privacy")
+                LinkRow(title: "Terms", detail: "coincide.dev/terms", symbol: "doc.text", url: Self.website + "/terms")
             }
 
             Text("Coincide has no server, account or analytics. Your settings, keys and history stay on this Mac.")
@@ -49,10 +51,20 @@ struct AboutView: View {
     }
 
     private func section<Content: View>(_ title: LocalizedStringKey, @ViewBuilder rows: () -> Content) -> some View {
+        LinkSection(title: title) { rows() }
+    }
+}
+
+/// A titled panel of link rows.
+struct LinkSection<Content: View>: View {
+    let title: LocalizedStringKey
+    @ViewBuilder var rows: Content
+
+    var body: some View {
         Group_(title: title) {
             Card(padding: 0) {
                 VStack(spacing: 0) {
-                    _VariadicDividers { rows() }
+                    _VariadicDividers { rows }
                 }
             }
         }
