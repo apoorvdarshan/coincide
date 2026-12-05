@@ -40,18 +40,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func windowChanged(_ notification: Notification) {
         guard let window = notification.object as? NSWindow, Self.isMain(window) else { return }
         let closing = notification.name == NSWindow.willCloseNotification ? window : nil
-        DispatchQueue.main.async { Self.applyDockSetting(closing: closing) }
+        DispatchQueue.main.async {
+            Self.applyDockSetting(closing: closing)
+            // An update that was waiting for the window to close goes in now.
+            if closing != nil, Updater.shared.isReady, Updater.shared.automatic {
+                Updater.shared.restart(inBackground: true)
+            }
+        }
     }
 
     func applicationWillFinishLaunching(_ notification: Notification) {
         let event = NSAppleEventManager.shared().currentAppleEvent
         launchedAtLogin = event?.eventID == kAEOpenApplication
             && event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+        // After an update installed in the background, the app comes back without a window too.
+        if CommandLine.arguments.contains("--background") { launchedAtLogin = true }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Self.applyDockSetting()
         Appearance.applySaved()
+        Updater.shared.start()
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(windowChanged), name: NSWindow.willCloseNotification, object: nil)
         center.addObserver(self, selector: #selector(windowChanged), name: NSWindow.didBecomeKeyNotification, object: nil)

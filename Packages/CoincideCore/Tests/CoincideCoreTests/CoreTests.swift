@@ -539,3 +539,17 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(!EmailSignals.describe(email).joined().contains("reply"))
     }
 }
+
+@Suite struct AppVersionTests {
+    @Test func tagsAndOrdering() {
+        #expect(AppVersion.parse(tag: "v0.1.1") == "0.1.1")
+        #expect(AppVersion.parse(tag: "1.20.3") == "1.20.3")
+        #expect(AppVersion.parse(tag: "v1.2") == nil)
+        #expect(AppVersion.parse(tag: "v1.2.3-beta") == nil)
+        #expect(AppVersion.parse(tag: "latest; rm -rf") == nil)
+        #expect(AppVersion.isNewer("0.10.0", than: "0.9.9"))
+        #expect(AppVersion.isNewer("0.1.1", than: "0.1.0"))
+        #expect(!AppVersion.isNewer("0.1.0", than: "0.1.0"))
+        #expect(!AppVersion.isNewer("0.1.0", than: "0.2.0"))
+    }
+}

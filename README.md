@@ -95,6 +95,8 @@ Coincide can judge mail with Claude Code, Codex or OpenCode if one is installed 
 
 ## The app
 
+The app updates itself from the GitHub releases, on by default. A download is checked against GitHub's SHA-256 for the file, must be signed by the same Developer ID and accepted by Gatekeeper, and is swapped in after the app quits, with the old version put back if that fails.
+
 The app is for settings and history; Mail filters whether or not it is open. By default it opens at login in the background, keeps running when its window is closed, and leaves the Dock while the window is closed. A menu bar icon is optional. The app is not sandboxed, so that it can ask macOS whether the extension is switched on in Mail. The extension, which is what reads mail, is sandboxed.
 
 ## Known limits

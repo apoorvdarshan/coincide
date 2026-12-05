@@ -38,6 +38,19 @@ struct GeneralView: View {
     @AppStorage("showInMenuBar") private var showInMenuBar = false
     @AppStorage("showInDock") private var showInDock = false
 
+    private var updater: Updater { Updater.shared }
+
+    private var updateStatus: String {
+        switch updater.state {
+        case .idle: "Not checked yet."
+        case .checking: "Checking for updates…"
+        case .upToDate: "Coincide is up to date."
+        case .downloading(let version): "Downloading version \(version)…"
+        case .ready(let version): "Version \(version) is ready to install."
+        case .failed(let why): "Could not update: \(why)"
+        }
+    }
+
     var body: some View {
         @Bindable var model = model
         PageScroll(title: "General", subtitle: "How Coincide looks and runs.") {
@@ -48,6 +61,35 @@ struct GeneralView: View {
                             appearance = option.rawValue
                             Appearance.applySaved()
                         }
+                    }
+                }
+            }
+
+            Group_(title: "Updates") {
+                Card(padding: 0) {
+                    VStack(spacing: 0) {
+                        SettingRow(title: "Install updates automatically",
+                                   detail: "New versions are checked against Apple's and GitHub's signatures, then installed when the window is closed.",
+                                   isOn: Binding(get: { updater.automatic }, set: { updater.automatic = $0; if $0 { Task { await updater.check(install: true) } } }))
+                        RowDivider()
+                        HStack(spacing: 12) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Version \(updater.currentVersion)")
+                                Text(updateStatus).font(.callout).foregroundStyle(.secondary)
+                            }
+                            Spacer()
+                            if updater.state == .checking { ProgressView().controlSize(.small) }
+                            if case .downloading = updater.state { ProgressView().controlSize(.small) }
+                            if updater.isReady {
+                                Button("Restart to Update") { updater.restart(inBackground: false) }
+                                    .buttonStyle(.borderedProminent)
+                            } else {
+                                Button("Check Now") { Task { await updater.check(install: true) } }
+                                    .disabled(updater.state == .checking)
+                            }
+                        }
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 12)
                     }
                 }
             }
