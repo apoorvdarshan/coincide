@@ -353,3 +353,14 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(store.apiKey(account: "openrouter.ai") == "k2")
     }
 }
+
+@Suite struct HeartbeatTests {
+    @Test func beatIsRecorded() {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("coincide-tests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let heartbeat = ExtensionHeartbeat(directory: dir)
+        #expect(heartbeat.lastBeat == nil)
+        heartbeat.beat()
+        #expect(abs((heartbeat.lastBeat ?? .distantPast).timeIntervalSinceNow) < 5)
+    }
+}

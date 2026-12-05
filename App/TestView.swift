@@ -2,7 +2,7 @@ import CoincideCore
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Judges one pasted or dropped email with the current settings. Nothing is moved.
+/// Judges one pasted or opened email with the current settings. Nothing is moved.
 struct TestView: View {
     @Environment(AppModel.self) private var model
     @State private var source = ""
@@ -10,36 +10,63 @@ struct TestView: View {
     @State private var isRunning = false
     @State private var isImporting = false
 
+    private static let samples: [(LocalizedStringKey, String)] = [
+        ("Cold sales", "From: Mark from GrowthLeads <mark@growthleads-outreach.example>\nTo: you@example.com\nSubject: Quick question about your app\nList-Unsubscribe: <https://growthleads-outreach.example/u>\n\nHi there,\n\nI came across your company and wanted to reach out. We help founders like you 10x their inbound leads with our done-for-you SEO backlink packages. Can I send over pricing? 40% off this week only.\n\nBest,\nMark\n"),
+        ("Phishing", "From: \"PayPaI Security\" <security@paypa1-verify.example>\nTo: you@example.com\nSubject: Your account has been limited\nContent-Type: text/html\n\n<p>Dear customer, we noticed unusual activity. Your account will be suspended in 24 hours unless you <a href=\"https://paypa1-verify.example/login\">confirm your password</a>.</p>\n"),
+        ("A friend", "From: Priya Sharma <priya@example.org>\nTo: you@example.com\nSubject: Re: lunch on Friday?\n\nFriday works for me. 1pm at the usual place? I will bring the book I borrowed.\n\nPriya\n"),
+    ]
+
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text("Paste a message's raw source, or open an .eml file. In Mail, View > Message > Raw Source shows it.")
-                .foregroundStyle(.secondary)
-            TextEditor(text: $source)
-                .font(.body.monospaced())
-                .border(.separator)
-            HStack {
-                Button("Open File…") { isImporting = true }
-                Button("Check") { run() }
-                    .keyboardShortcut(.return, modifiers: .command)
-                    .disabled(source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isRunning)
-                if isRunning { ProgressView().controlSize(.small) }
-                Spacer()
-            }
-            if let entry = result?.entry {
-                GroupBox {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Label(HistoryView.title(entry), systemImage: HistoryView.symbol(entry))
-                            .font(.headline)
-                            .foregroundStyle(HistoryView.color(entry))
-                        Text(entry.reason)
-                        Text("\(entry.source), \(entry.seconds, format: .number.precision(.fractionLength(1))) s. Nothing was moved.")
-                            .foregroundStyle(.secondary)
+        VStack(alignment: .leading, spacing: 14) {
+            VStack(alignment: .leading, spacing: 8) {
+                SectionTitle("Try an email", subtitle: "Paste a message's raw source or open an .eml file. In Mail, View > Message > Raw Source shows it.")
+                HStack(spacing: 8) {
+                    Text("Samples:").foregroundStyle(.secondary)
+                    ForEach(Array(Self.samples.enumerated()), id: \.offset) { _, sample in
+                        Button(sample.0) {
+                            source = sample.1
+                            result = nil
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.small)
                     }
-                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
+            TextEditor(text: $source)
+                .font(.callout.monospaced())
+                .scrollContentBackground(.hidden)
+                .padding(8)
+                .background(.background.secondary, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous).strokeBorder(.separator.opacity(0.5)))
+            HStack {
+                Button("Open File…") { isImporting = true }
+                Spacer()
+                if isRunning { ProgressView().controlSize(.small) }
+                Button("Check with \(model.modelName)") { run() }
+                    .buttonStyle(.borderedProminent)
+                    .keyboardShortcut(.return, modifiers: .command)
+                    .disabled(source.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isRunning)
+            }
+            if let entry = result?.entry {
+                Card {
+                    HStack(alignment: .top, spacing: 12) {
+                        IconBadge(symbol: entry.symbol, color: entry.color, size: 38)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(resultTitle(entry)).font(.title3.weight(.semibold))
+                            Text(entry.reason).textSelection(.enabled)
+                            Text("\(entry.source), \(entry.seconds, format: .number.precision(.fractionLength(1))) s. This was only a test, so nothing was moved.")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .transition(.opacity.combined(with: .move(edge: .bottom)))
+            }
         }
-        .padding()
+        .padding(24)
+        .frame(maxWidth: 760)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+        .animation(.snappy, value: result?.entry.id)
         .fileImporter(isPresented: $isImporting, allowedContentTypes: [.emailMessage, .plainText, .data]) { outcome in
             guard case .success(let url) = outcome else { return }
             let scoped = url.startAccessingSecurityScopedResource()
@@ -51,14 +78,23 @@ struct TestView: View {
         }
     }
 
+    private func resultTitle(_ entry: HistoryEntry) -> LocalizedStringKey {
+        switch entry.action {
+        case .kept: "Legitimate: it would stay in your Inbox"
+        case .movedToJunk: entry.verdict == .phishing ? "Phishing: it would go to Junk" : "Spam: it would go to Junk"
+        case .flagged: entry.verdict == .phishing ? "Phishing: it would be flagged" : "Spam: it would be flagged"
+        case .skipped: "Filtering is paused"
+        case .failed: "It could not be checked"
+        }
+    }
+
     private func run() {
         isRunning = true
         result = nil
         var text = source
-        // A message pasted without headers is treated as body text only.
-        if !text.contains(":") || text.range(of: "\n\n") == nil && text.range(of: "\r\n\r\n") == nil {
-            text = "Subject: (pasted text)\n\n" + text
-        }
+        // Text pasted without headers is treated as the body of a message.
+        let hasHeaders = text.contains(":") && (text.contains("\n\n") || text.contains("\r\n\r\n"))
+        if !hasHeaders { text = "Subject: (pasted text)\n\n" + text }
         let email = MIMEParser.message(fromRaw: Data(text.utf8))
         Task {
             result = await model.test(email)

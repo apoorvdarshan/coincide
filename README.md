@@ -8,7 +8,7 @@ You choose the model:
 - **A local model** through Ollama, LM Studio or any OpenAI-compatible server on your Mac or network.
 - **Your own API key** for OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or any other OpenAI-compatible service.
 
-> **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so check Junk and the History tab while you get used to it.
+> **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so check Junk and the Activity page while you get used to it.
 
 ## How it works
 
@@ -18,7 +18,7 @@ You choose the model:
 4. The model answers `legitimate`, `spam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
 5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
 
-If the model fails, is slow or gives an unreadable answer, the message stays in the Inbox. Every decision is listed in the app's History tab, which stays on your Mac.
+If the model fails, is slow or gives an unreadable answer, the message stays in the Inbox. Every decision is listed on the app's Activity page, which stays on your Mac.
 
 ## Requirements
 
@@ -82,5 +82,6 @@ swift run coincide-check message.eml
 ## Layout
 
 - `Packages/CoincideCore`: settings, prompt, model backends, email parsing, the decision engine, and tests.
-- `App`: the SwiftUI app (Setup, Rules, History, Test).
+- `App`: the SwiftUI app (Overview, Activity, Model, Rules, Test, About).
+- `Tools/make-icon.swift`: draws the app icon.
 - `Extension`: the Mail extension.

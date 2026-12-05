@@ -10,13 +10,17 @@
 		0165DC53D5882238990C423D /* TestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D3DF82FC99030F408FB9E8 /* TestView.swift */; };
 		3119BA0548DCD84AF7B776BF /* MailKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3662D7D25DABA8215C99C2FD /* MailKit.framework */; };
 		44BA91FC1537ABD1C4EC2F17 /* MailExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F98A92DC05C19F29622B3F /* MailExtension.swift */; };
-		52B03AA176271DE07A566BF9 /* SetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B835AB5AC685B12DC3F1AC8E /* SetupView.swift */; };
 		59A1C32B0A835A5874D02205 /* CoincideCore in Frameworks */ = {isa = PBXBuildFile; productRef = AAD5E7407B53C34A9F4F8D69 /* CoincideCore */; };
-		5ED31F9DAC3AA5959E4A03EF /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCEDF92114696DF2A3E7672A /* HistoryView.swift */; };
+		616777B98F2B6D28A6336DC7 /* OverviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FD6C48126D5EE57A1BF6ADB /* OverviewView.swift */; };
+		618356BF67D81D477791A77E /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 8911DD62F3D05C77CB4A39AC /* Assets.xcassets */; };
 		6E1385C87D5160A2221BE033 /* CoincideCore in Frameworks */ = {isa = PBXBuildFile; productRef = AEB4EC37B36EC57F610C872A /* CoincideCore */; };
 		8AAA01E073B2C897ED8625C7 /* RulesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F59F44D5748512D4B0470383 /* RulesView.swift */; };
+		902E025B844EEE1027B207B2 /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A925144EE0EDFE464D4FEC5 /* Components.swift */; };
 		9B98D62E19FB226445AF4318 /* CoincideMailExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C9617395803655637ABB7441 /* CoincideMailExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B4EC536FA7A9AA0F787592D8 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D234846F08E91D69D6CB278C /* AboutView.swift */; };
 		C3DE99C6A89813DC32141BF2 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5551303F258FE13C51ECE07B /* AppModel.swift */; };
+		CC4E8F45A9FE6460801677BF /* ModelView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5900ADC3AC251A61E1119194 /* ModelView.swift */; };
+		F87C14D04E7255EDEF9833BB /* ActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BDCBC96E4669437EE60C65C /* ActivityView.swift */; };
 		FBFB50AFD42711A78BE7EA29 /* CoincideApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82745E11B8ACE8684926D7E1 /* CoincideApp.swift */; };
 /* End PBXBuildFile section */
 
@@ -46,21 +50,25 @@
 
 /* Begin PBXFileReference section */
 		16F98A92DC05C19F29622B3F /* MailExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailExtension.swift; sourceTree = "<group>"; };
+		1A925144EE0EDFE464D4FEC5 /* Components.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Components.swift; sourceTree = "<group>"; };
 		3662D7D25DABA8215C99C2FD /* MailKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MailKit.framework; path = System/Library/Frameworks/MailKit.framework; sourceTree = SDKROOT; };
 		43D3DF82FC99030F408FB9E8 /* TestView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TestView.swift; sourceTree = "<group>"; };
 		5551303F258FE13C51ECE07B /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		5900ADC3AC251A61E1119194 /* ModelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelView.swift; sourceTree = "<group>"; };
 		79E397E7BF62157A69036EFA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7BDCBC96E4669437EE60C65C /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
 		82745E11B8ACE8684926D7E1 /* CoincideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincideApp.swift; sourceTree = "<group>"; };
+		8911DD62F3D05C77CB4A39AC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		8FD6C48126D5EE57A1BF6ADB /* OverviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OverviewView.swift; sourceTree = "<group>"; };
 		933CE311ECDAE3D73A018CDD /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
 		B360BDB6F319FC31020419B2 /* CoincideCore */ = {isa = PBXFileReference; lastKnownFileType = folder; name = CoincideCore; path = Packages/CoincideCore; sourceTree = SOURCE_ROOT; };
-		B835AB5AC685B12DC3F1AC8E /* SetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SetupView.swift; sourceTree = "<group>"; };
 		BB8A82C7AEF23240BF39100C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		C9617395803655637ABB7441 /* CoincideMailExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CoincideMailExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		D11DFC2505426B7E7E54D0DE /* Coincide.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Coincide.entitlements; sourceTree = "<group>"; };
+		D234846F08E91D69D6CB278C /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		E0B8EC590B59BEF2A3A44F65 /* CoincideMailExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CoincideMailExtension.entitlements; sourceTree = "<group>"; };
 		E73BBEB1D5FFD051B51A4749 /* Coincide.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Coincide.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		F59F44D5748512D4B0470383 /* RulesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RulesView.swift; sourceTree = "<group>"; };
-		FCEDF92114696DF2A3E7672A /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,13 +103,17 @@
 		2D4B345256DBF6768305863B /* App */ = {
 			isa = PBXGroup;
 			children = (
+				D234846F08E91D69D6CB278C /* AboutView.swift */,
+				7BDCBC96E4669437EE60C65C /* ActivityView.swift */,
 				5551303F258FE13C51ECE07B /* AppModel.swift */,
+				8911DD62F3D05C77CB4A39AC /* Assets.xcassets */,
 				D11DFC2505426B7E7E54D0DE /* Coincide.entitlements */,
 				82745E11B8ACE8684926D7E1 /* CoincideApp.swift */,
-				FCEDF92114696DF2A3E7672A /* HistoryView.swift */,
+				1A925144EE0EDFE464D4FEC5 /* Components.swift */,
 				79E397E7BF62157A69036EFA /* Info.plist */,
+				5900ADC3AC251A61E1119194 /* ModelView.swift */,
+				8FD6C48126D5EE57A1BF6ADB /* OverviewView.swift */,
 				F59F44D5748512D4B0470383 /* RulesView.swift */,
-				B835AB5AC685B12DC3F1AC8E /* SetupView.swift */,
 				43D3DF82FC99030F408FB9E8 /* TestView.swift */,
 			);
 			path = App;
@@ -181,6 +193,7 @@
 			buildConfigurationList = 995FB23CF1CD1C247214FFA1 /* Build configuration list for PBXNativeTarget "Coincide" */;
 			buildPhases = (
 				1549039EEBA554C2A3CBC8E0 /* Sources */,
+				A9B19EF13434777F1A426B3D /* Resources */,
 				A302EC90003FBC753CBDDD51 /* Frameworks */,
 				AC7898160CC3D114702198C5 /* Embed Foundation Extensions */,
 			);
@@ -239,16 +252,30 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		A9B19EF13434777F1A426B3D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				618356BF67D81D477791A77E /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		1549039EEBA554C2A3CBC8E0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B4EC536FA7A9AA0F787592D8 /* AboutView.swift in Sources */,
+				F87C14D04E7255EDEF9833BB /* ActivityView.swift in Sources */,
 				C3DE99C6A89813DC32141BF2 /* AppModel.swift in Sources */,
 				FBFB50AFD42711A78BE7EA29 /* CoincideApp.swift in Sources */,
-				5ED31F9DAC3AA5959E4A03EF /* HistoryView.swift in Sources */,
+				902E025B844EEE1027B207B2 /* Components.swift in Sources */,
+				CC4E8F45A9FE6460801677BF /* ModelView.swift in Sources */,
+				616777B98F2B6D28A6336DC7 /* OverviewView.swift in Sources */,
 				8AAA01E073B2C897ED8625C7 /* RulesView.swift in Sources */,
-				52B03AA176271DE07A566BF9 /* SetupView.swift in Sources */,
 				0165DC53D5882238990C423D /* TestView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

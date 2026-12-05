@@ -100,3 +100,21 @@ public final class HistoryStore: @unchecked Sendable {
         try? FileManager.default.removeItem(at: fileURL)
     }
 }
+
+/// A small file the Mail extension touches whenever Mail calls it, so the app can tell the extension is on.
+public struct ExtensionHeartbeat: Sendable {
+    public let fileURL: URL
+
+    public init(directory: URL) {
+        fileURL = directory.appendingPathComponent("extension-seen")
+    }
+
+    public func beat() {
+        try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try? Data(ISO8601DateFormatter().string(from: Date()).utf8).write(to: fileURL, options: .atomic)
+    }
+
+    public var lastBeat: Date? {
+        (try? FileManager.default.attributesOfItem(atPath: fileURL.path))?[.modificationDate] as? Date
+    }
+}

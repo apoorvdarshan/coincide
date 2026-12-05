@@ -15,6 +15,7 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
     private let directory = SharedGroup.directory()
     private lazy var settingsStore = SettingsStore(directory: directory)
     private lazy var history = HistoryStore(directory: directory)
+    private lazy var heartbeat = ExtensionHeartbeat(directory: directory)
 
     /// Messages we already asked Mail to send again with their text, so we ask only once.
     private var askedForBody = Set<String>()
@@ -27,6 +28,7 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
     }
 
     func decideAction(for message: MEMessage, completionHandler: @escaping (MEMessageActionDecision?) -> Void) {
+        heartbeat.beat()
         let settings = settingsStore.load()
         guard settings.enabled, message.state == .received else {
             completionHandler(nil)
