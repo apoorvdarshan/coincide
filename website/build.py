@@ -75,7 +75,8 @@ def page(path, title, description, body, schema="", crumbs=None):
 <meta property="og:image" content="{SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@apoorvdarshan">
-<meta name="theme-color" content="#8b1e2d">
+<meta name="theme-color" content="#16233f">
+<link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
@@ -143,79 +144,70 @@ faq_schema = ",".join(
 
 explore_cards = "".join(f'<a class="card link" href="/{k}"><h3>{n}</h3><p>{d}</p></a>' for k, n, d in SECTIONS)
 
-def mail_row(sender, subject, verdict, tone, reason, delay):
-    return (f'<li class="mail {tone}" style="--d:{delay}s"><div class="mail-top"><strong>{sender}</strong>'
-            f'<span class="chip {tone}">{verdict}</span></div><p class="mail-subject">{subject}</p><p class="mail-why">{reason}</p></li>')
+def letter(sender, subject, note, stamp, sub, kept, delay):
+    kind = "mark kept" if kept else "mark"
+    return (f'<li class="letter"><p class="from">{sender}</p><p class="subject">{subject}</p><p class="note">{note}</p>'
+            f'<span class="{kind}" style="--d:{delay}s">{stamp}<small>{sub}</small></span></li>')
 
 
-inbox = "".join([
-    mail_row("Priya Sharma", "Re: lunch on Friday?", "Kept", "ok", "A real reply in a thread you started.", 0.2),
-    mail_row("&ldquo;Account Security Team&rdquo;", "Your account has been limited", "Phishing", "bad", "Well-known name on an unrelated domain, and a sign-in link that leads elsewhere.", 0.9),
-    mail_row("Mark from GrowthLeads", "Quick question about your app", "Cold pitch", "warn", "A stranger selling SEO backlinks and asking for a call.", 1.6),
-    mail_row("GitHub", "Run failed: CI on main", "Kept", "ok", "Sender checks pass and the links lead to its own site.", 2.3),
-    mail_row("Accounts Dept", "Invoice #88213: $399.99 charged today", "Scam", "bad", "A charge you never made and a phone number to call.", 3.0),
+pile = "".join([
+    letter("Priya Sharma", "Re: lunch on Friday?", "A real reply in a thread you started.", "Kept", "legitimate", True, 0.35),
+    letter("&ldquo;Account Security Team&rdquo;", "Your account has been limited", "A known name on an unrelated address, and a sign-in link that leads elsewhere.", "Junk", "phishing", False, 0.75),
+    letter("Mark from GrowthLeads", "Quick question about your app", "A stranger selling SEO backlinks and asking for a call.", "Junk", "cold pitch", False, 1.15),
+    letter("GitHub", "Run failed: CI on main", "Sender checks pass and the links lead to its own site.", "Kept", "legitimate", True, 1.55),
+    letter("Accounts Dept", "Invoice #88213: $399.99 charged today", "A charge you never made, and a phone number to call.", "Junk", "scam", False, 1.95),
 ])
 
 
-def catch(tone, glyph, title, text, example):
-    return (f'<div class="card catch {tone}"><div class="glyph">{icon(glyph)}</div><h3>{title}</h3><p>{text}</p>'
-            f'<p class="example">&ldquo;{example}&rdquo;</p><a class="more" href="/features/{{slug}}">How it works</a></div>')
+def row(slug, name, what, example):
+    return f'<a class="row" href="/features/{slug}"><h3>{name}</h3><p class="what">{what}</p><p class="eg">&ldquo;{example}&rdquo;</p></a>'
 
 
-logos = "".join(f'<span class="tile"><img src="/{l}.svg" alt="{n}" width="22" height="22"></span>' for l, n in [
-    ("logo-ollama", "Ollama"), ("logo-lmstudio", "LM Studio"), ("logo-openai", "OpenAI"), ("logo-anthropic", "Anthropic"),
-    ("logo-gemini", "Google Gemini"), ("logo-openrouter", "OpenRouter"), ("logo-deepseek", "DeepSeek"),
-    ("logo-claude", "Claude Code"), ("logo-codex", "Codex"), ("logo-opencode", "OpenCode")])
+def model(slug, logo, name):
+    mark = icon("lock") if logo is None else f'<img src="/{logo}.svg" alt="" width="22" height="22">'
+    return f'<li><a href="/models/{slug}">{mark}{name}</a></li>'
+
+
+index_links = "".join(f'<a href="/{k}"><strong>{n}</strong><span>{d}</span></a>' for k, n, d in SECTIONS)
 
 home = f"""
 <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy">
-    <a class="pill" href="/changelog"><span>New</span>Version 0.1.2 updates itself</a>
-    <h1>Spam stops<br>at the <em>seal</em>.</h1>
-    <p class="lede">Coincide is an open-source spam filter for Apple Mail. An AI model reads each new message and moves spam, scams, phishing and cold pitches to Junk. You choose the model, including one that never leaves your Mac.</p>
-    <div class="cta">
-      <a class="btn primary big" href="{DMG}">{icon("download")}Download for Mac</a>
-      <a class="btn big" href="{REPO}">{icon("github")}View on GitHub</a>
+  <div>
+    <h1>Spam stops at the seal.</h1>
+    <p class="lede">Coincide is a spam filter for Apple Mail. An AI model you choose reads each new message and sends spam, scams, phishing and cold pitches to Junk. It is free, open source, and can run entirely on your Mac.</p>
+    <div class="actions">
+      <a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a>
+      <a class="textlink" href="{REPO}">Read the source on GitHub</a>
     </div>
-    <p class="fine">Free and open source · macOS 26 or later · Signed and notarized by Apple</p>
+    <p class="fine">Needs macOS 26 or later. Signed and notarized by Apple.</p>
   </div>
-  <div class="inbox" aria-label="An example Inbox being sorted">
-    <div class="inbox-bar"><span></span><span></span><span></span><strong>Inbox</strong><em>judged by Coincide</em></div>
-    <ul>{inbox}</ul>
-  </div>
-</div></section>
-
-<section class="strip"><div class="wrap">
-  <div><strong>5</strong><span>verdicts, each with a reason</span></div>
-  <div><strong>12</strong><span>models to choose from</span></div>
-  <div><strong>0</strong><span>servers of ours see your mail</span></div>
-  <div><strong>100%</strong><span>open source</span></div>
+  <ol class="pile" aria-label="Five example messages and what Coincide did with each">{pile}</ol>
 </div></section>
 
 <section id="catches"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">What it catches</span><h2>The mail a normal junk filter lets through.</h2>
-  <p>Old filters count words. Coincide reads the message the way you would, and checks the facts a scammer can't easily fake.</p></div>
-  <div class="grid four reveal">
-    {catch("bad", "bin", "Spam", "Bulk junk, pills, gambling, fake giveaways and newsletters you never signed up for.", "You have been selected for a free prize").replace("{slug}", "spam-filter")}
-    {catch("bad", "octagon", "Scams", "Fake invoices, job offers that want your bank details, blackmail and crypto schemes.", "Your subscription renewed for $399.99").replace("{slug}", "scam-detection")}
-    {catch("bad", "shield", "Phishing", "Fake sign-in, delivery and payment notices pretending to be a company you know.", "Your password expires in 2 hours").replace("{slug}", "phishing-protection")}
-    {catch("warn", "megaphone", "Cold pitches", "Sales, SEO and outreach mail from strangers, even the polite ones. Switch this off if you want them.", "Quick question about your app").replace("{slug}", "cold-pitch-blocker")}
+  <div class="head"><h2>Four kinds of mail it sends to Junk.</h2>
+  <p>An ordinary junk filter counts words. Coincide reads the message the way you would, and checks the things a scammer can't easily fake.</p></div>
+  <div class="ledger">
+    {row("spam-filter", "Spam", "Bulk junk, pills, gambling, fake giveaways and newsletters you never signed up for.", "You have been selected for a free prize")}
+    {row("scam-detection", "Scams", "Fake invoices, job offers that want your bank details, blackmail and crypto schemes.", "Your subscription renewed for $399.99")}
+    {row("phishing-protection", "Phishing", "Fake sign-in, delivery and payment notices pretending to be a company you know.", "Your password expires in 2 hours")}
+    {row("cold-pitch-blocker", "Cold pitches", "Sales, SEO and outreach mail from strangers, even the polite ones. Turn this one off if you want them.", "Quick question about your app")}
   </div>
 </div></section>
 
-<section id="how" class="tint"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">How it works</span><h2>Inside Mail, the moment mail arrives.</h2></div>
-  <ol class="flow reveal">
-    <li><span>1</span><h3>Mail hands over the message</h3><p>Coincide is a Mail extension, so Mail calls it as each message downloads.</p></li>
-    <li><span>2</span><h3>Coincide checks the facts</h3><p>A famous name on an unrelated address, failed sender checks, links that lead elsewhere, a faked &ldquo;Re:&rdquo;.</p></li>
-    <li><span>3</span><h3>The model decides</h3><p>Legitimate, cold pitch, spam, scam or phishing, with a one-sentence reason.</p></li>
-    <li><span>4</span><h3>Unwanted mail goes to Junk</h3><p>On every device, because the move happens on your mail server. Anything uncertain stays put.</p></li>
+<section id="how"><div class="wrap">
+  <div class="head"><h2>What happens to one message.</h2></div>
+  <ol class="route">
+    <li><h3>Mail hands it over</h3><p>Coincide is a Mail extension, so Mail calls it as each message downloads.</p></li>
+    <li><h3>Coincide checks the facts</h3><p>A famous name on an unrelated address, failed sender checks, links that lead elsewhere, a faked &ldquo;Re:&rdquo;.</p></li>
+    <li><h3>The model decides</h3><p>Legitimate, cold pitch, spam, scam or phishing, with one sentence saying why.</p></li>
+    <li><h3>Junk goes to Junk</h3><p>On every device, because the move happens on your mail server. Anything uncertain stays in your Inbox.</p></li>
   </ol>
 </div></section>
 
 <section id="app"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">The app</span><h2>See every decision, and overrule any of them.</h2></div>
-  <div class="showcase reveal">
+  <div class="head"><h2>It tells you why, and you can overrule it.</h2></div>
+  <div class="showcase">
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-shot="overview">Overview</button>
       <button role="tab" aria-selected="false" data-shot="model">Model</button>
@@ -227,62 +219,61 @@ home = f"""
       <img data-name="rules" hidden src="/shots/rules-dark.png" alt="The Rules page: move to Junk or watch only, and what to catch" width="1600" height="1128" loading="lazy">
     </div>
   </div>
-  <div class="grid three reveal" style="margin-top:28px">
-    {card("clock", "A reason for every message", "Activity lists every decision with the model's one-line reason. It stays on your Mac.")}
-    {card("pen", "Rules in plain words", "Write what you count as unwanted: &ldquo;Recruiter outreach is unwanted. Anything from my bank is fine.&rdquo;")}
-    {card("list", "Never and Always lists", "Senders and whole domains that skip the model. Add one from Activity with a click.")}
-    {card("flag", "Watch Only", "Flags what it would move and moves nothing, so you can check its work first.")}
-    {card("branch", "A fallback model", "A second model is asked when the first one fails, is over its limit or takes too long.")}
-    {card("download", "Updates itself", "New versions are checked against a checksum and Apple's signature before they are installed.")}
+  <div class="twocol">
+    <div><h3>A reason for every message</h3><p>Activity lists every decision with the model's one-line reason. It stays on your Mac.</p></div>
+    <div><h3>Rules in your own words</h3><p>Write what you count as unwanted: &ldquo;Recruiter outreach is unwanted. Anything from my bank is fine.&rdquo;</p></div>
+    <div><h3>Never and Always lists</h3><p>Senders and whole domains that skip the model. Add one from Activity with a click.</p></div>
+    <div><h3>Watch Only</h3><p>Flags what it would move and moves nothing, so you can check its work first.</p></div>
+    <div><h3>A fallback model</h3><p>A second model is asked when the first one fails, is over its limit or takes too long.</p></div>
+    <div><h3>It updates itself</h3><p>New versions are checked against a checksum and Apple's signature before they are installed.</p></div>
   </div>
 </div></section>
 
-<section id="models" class="tint"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Models</span><h2>Your mail, your choice of model.</h2>
-  <p>Start free with the model already on your Mac. Switch whenever you like, and set a fallback for when the first one is down.</p></div>
-  <div class="logo-cloud reveal">{logos}</div>
-  <div class="models reveal">
-    <a class="card link" href="/models/apple-intelligence"><h3>On your Mac</h3><p>Apple Intelligence, Ollama or LM Studio. Free and private: no email leaves your Mac or network.</p></a>
-    <a class="card link" href="/models"><h3>With your own key</h3><p>OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server.</p></a>
-    <a class="card link" href="/models/claude-code"><h3>Command-line tools</h3><p>Already signed in to Claude Code, Codex or OpenCode? Coincide can use it, with no key to enter.</p></a>
+<section id="models"><div class="wrap">
+  <div class="head"><h2>You pick what reads your mail.</h2>
+  <p>Start free with the model already on your Mac. Change it whenever you like.</p></div>
+  <div class="roster">
+    <div><h3>On your Mac</h3><p>Free and private. No email leaves your Mac or network.</p><ul>
+      {model("apple-intelligence", None, "Apple Intelligence")}{model("ollama", "logo-ollama", "Ollama")}{model("lm-studio", "logo-lmstudio", "LM Studio")}</ul></div>
+    <div><h3>With your own key</h3><p>Or any OpenAI-compatible server.</p><ul>
+      {model("openai", "logo-openai", "OpenAI")}{model("anthropic", "logo-anthropic", "Anthropic")}{model("google-gemini", "logo-gemini", "Google Gemini")}{model("openrouter", "logo-openrouter", "OpenRouter")}{model("deepseek", "logo-deepseek", "DeepSeek")}</ul></div>
+    <div><h3>A tool you already use</h3><p>Signed in to one of these? No key to enter.</p><ul>
+      {model("claude-code", "logo-claude", "Claude Code")}{model("codex", "logo-codex", "Codex")}{model("opencode", "logo-opencode", "OpenCode")}</ul></div>
   </div>
 </div></section>
 
-<section class="quote"><div class="wrap narrow reveal">
-  <div class="glyph">{icon("lock")}</div>
+<section class="statement"><div class="wrap">
   <h2>No account. No server of ours. No analytics.</h2>
   <p class="lede">Your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
-  <div class="cta"><a class="btn" href="/privacy">Read the privacy policy</a><a class="btn" href="/security">How it's built to be safe</a></div>
+  <div class="actions"><a class="textlink" href="/privacy">Privacy policy</a><a class="textlink" href="/security">How it's built to be safe</a></div>
 </div></section>
 
-<section id="install" class="tint"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Install</span><h2>Three ways to get it.</h2>
-  <p>Every build is signed and checked by Apple. After installing, open Mail, choose <strong>Mail &rsaquo; Settings &rsaquo; Extensions</strong> and select <strong>Coincide</strong>.</p></div>
-  <div class="install reveal">
-    <div class="card"><h3>Download</h3><p>Open the disk image and drag Coincide to Applications.</p>
+<section id="install"><div class="wrap">
+  <div class="head"><h2>Three ways to install it.</h2>
+  <p>All three give you the same signed app. Afterwards, open Mail, choose Mail &rsaquo; Settings &rsaquo; Extensions and select Coincide.</p></div>
+  <div class="ways">
+    <div><h3>Download</h3><p>Open the disk image and drag Coincide to Applications.</p>
       <a class="btn primary" href="{DMG}">{icon("download")}Coincide.dmg</a></div>
-    <div class="card"><h3>Homebrew</h3><p>Installs it alongside your other apps.</p>
+    <div><h3>Homebrew</h3><p>Installs it alongside your other apps.</p>
       <div class="copy"><pre>brew install --cask apoorvdarshan/tap/coincide</pre><button type="button" data-copy="brew install --cask apoorvdarshan/tap/coincide">Copy</button></div></div>
-    <div class="card"><h3>npm</h3><p>Downloads the same signed app and puts it in Applications.</p>
+    <div><h3>npm</h3><p>Downloads the same app and puts it in Applications.</p>
       <div class="copy"><pre>npm install -g coincide-mail</pre><button type="button" data-copy="npm install -g coincide-mail">Copy</button></div></div>
   </div>
 </div></section>
 
 <section id="explore"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Learn more</span><h2>Everything, in detail.</h2></div>
-  <div class="explore reveal">{explore_cards}</div>
+  <div class="head"><h2>Read more.</h2></div>
+  <div class="index-links">{index_links}</div>
 </div></section>
 
-<section id="faq" class="tint"><div class="wrap narrow">
-  <div class="head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+<section id="faq"><div class="wrap narrow">
+  <div class="head"><h2>Questions people ask.</h2></div>
   {faq_html}
 </div></section>
 
-<section class="closing"><div class="wrap reveal">
-  <img class="seal" src="/icon.png" alt="" width="96" height="96">
+<section class="closing"><div class="wrap">
   <h2>Take your Inbox back.</h2>
-  <p class="lede" style="margin:14px auto 0">Free, open source, and yours to read line by line.</p>
-  <div class="cta"><a class="btn primary big" href="{DMG}">{icon("download")}Download for Mac</a><a class="btn big" href="{REPO}">{icon("github")}Star on GitHub</a></div>
+  <div class="actions"><a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a><a class="textlink" href="{REPO}">Star it on GitHub</a></div>
 </div></section>
 """
 
@@ -420,8 +411,8 @@ def render_doc(slug, doc):
     related = [r for r in doc.get("related", []) if r in docs and r != slug][:4]
     related_block = ""
     if related:
-        cards = "".join(f'<a class="card link" href="/{r}"><span class="eyebrow">{esc(SECTION_NAMES.get(r.split("/")[0], "More"))}</span><h3>{esc(docs[r]["h1"])}</h3><p>{esc(docs[r]["description"])}</p></a>' for r in related)
-        related_block = f'<section class="tint related"><div class="wrap"><h2>Keep reading</h2><div class="grid three">{cards}</div></div></section>'
+        rows = "".join(f'<a href="/{r}"><strong>{esc(docs[r]["h1"])}</strong><span>{esc(docs[r]["description"])}</span></a>' for r in related)
+        related_block = f'<section class="related"><div class="wrap"><h2>Keep reading</h2><div class="listing">{rows}</div></div></section>'
     html = f"""
 <article class="doc"><div class="wrap narrow">
 <nav class="crumbs" aria-label="Breadcrumb">{trail}</nav>
@@ -447,10 +438,10 @@ for key, name, blurb in SECTIONS:
         continue
     if key == "blog":
         items.sort(key=lambda it: it[1].get("date", ""), reverse=True)
-    cards = "".join(f'<a class="card link" href="/{slug}"><h3>{esc(d["h1"])}</h3><p>{esc(d["description"])}</p></a>' for slug, d in items)
+    rows = "".join(f'<a href="/{slug}"><strong>{esc(d["h1"])}</strong><span>{esc(d["description"])}</span></a>' for slug, d in items)
     page(key, f"{name} - Coincide", blurb,
          f'<section class="index"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>'
-         f'<div class="head"><h1>{name}</h1><p>{blurb}</p></div><div class="grid three">{cards}</div></div></section>',
+         f'<div class="head"><h1>{name}</h1><p class="lede">{blurb}</p></div><div class="listing">{rows}</div></div></section>',
          crumbs=[(name, "/" + key)])
 
 # The app's updater reads this file. Update website/latest.json at each release.

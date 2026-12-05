@@ -1,4 +1,4 @@
-// Small touches only: copy buttons, the screenshot tabs, and fade-in on scroll.
+// Copy buttons, the screenshot tabs, and the one moment of motion: the stamps landing on load.
 document.querySelectorAll('[data-copy]').forEach((button) => {
   button.addEventListener('click', async () => {
     try {
@@ -18,12 +18,6 @@ document.querySelectorAll('.showcase').forEach((showcase) => {
   }));
 });
 
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('motion');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add('in'); observer.unobserve(entry.target); }
-    });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.reveal').forEach((element) => observer.observe(element));
 }

@@ -14,7 +14,8 @@
 <meta property="og:image" content="https://coincide.dev/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@apoorvdarshan">
-<meta name="theme-color" content="#8b1e2d">
+<meta name="theme-color" content="#16233f">
+<link rel="preload" href="/fonts/display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="/icon.png">
 <link rel="apple-touch-icon" href="/icon.png">
 <link rel="alternate" type="application/rss+xml" title="Coincide blog" href="/feed.xml">
@@ -37,53 +38,42 @@
 <main id="main">
 
 <section class="hero"><div class="wrap hero-grid">
-  <div class="hero-copy">
-    <a class="pill" href="/changelog"><span>New</span>Version 0.1.2 updates itself</a>
-    <h1>Spam stops<br>at the <em>seal</em>.</h1>
-    <p class="lede">Coincide is an open-source spam filter for Apple Mail. An AI model reads each new message and moves spam, scams, phishing and cold pitches to Junk. You choose the model, including one that never leaves your Mac.</p>
-    <div class="cta">
-      <a class="btn primary big" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a>
-      <a class="btn big" href="https://github.com/apoorvdarshan/coincide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.300a12 12 0 0 0-6 0C6.700 3.700 5.600 4 5.600 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V22" /></svg>View on GitHub</a>
+  <div>
+    <h1>Spam stops at the seal.</h1>
+    <p class="lede">Coincide is a spam filter for Apple Mail. An AI model you choose reads each new message and sends spam, scams, phishing and cold pitches to Junk. It is free, open source, and can run entirely on your Mac.</p>
+    <div class="actions">
+      <a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a>
+      <a class="textlink" href="https://github.com/apoorvdarshan/coincide">Read the source on GitHub</a>
     </div>
-    <p class="fine">Free and open source · macOS 26 or later · Signed and notarized by Apple</p>
+    <p class="fine">Needs macOS 26 or later. Signed and notarized by Apple.</p>
   </div>
-  <div class="inbox" aria-label="An example Inbox being sorted">
-    <div class="inbox-bar"><span></span><span></span><span></span><strong>Inbox</strong><em>judged by Coincide</em></div>
-    <ul><li class="mail ok" style="--d:0.2s"><div class="mail-top"><strong>Priya Sharma</strong><span class="chip ok">Kept</span></div><p class="mail-subject">Re: lunch on Friday?</p><p class="mail-why">A real reply in a thread you started.</p></li><li class="mail bad" style="--d:0.9s"><div class="mail-top"><strong>&ldquo;Account Security Team&rdquo;</strong><span class="chip bad">Phishing</span></div><p class="mail-subject">Your account has been limited</p><p class="mail-why">Well-known name on an unrelated domain, and a sign-in link that leads elsewhere.</p></li><li class="mail warn" style="--d:1.6s"><div class="mail-top"><strong>Mark from GrowthLeads</strong><span class="chip warn">Cold pitch</span></div><p class="mail-subject">Quick question about your app</p><p class="mail-why">A stranger selling SEO backlinks and asking for a call.</p></li><li class="mail ok" style="--d:2.3s"><div class="mail-top"><strong>GitHub</strong><span class="chip ok">Kept</span></div><p class="mail-subject">Run failed: CI on main</p><p class="mail-why">Sender checks pass and the links lead to its own site.</p></li><li class="mail bad" style="--d:3.0s"><div class="mail-top"><strong>Accounts Dept</strong><span class="chip bad">Scam</span></div><p class="mail-subject">Invoice #88213: $399.99 charged today</p><p class="mail-why">A charge you never made and a phone number to call.</p></li></ul>
-  </div>
-</div></section>
-
-<section class="strip"><div class="wrap">
-  <div><strong>5</strong><span>verdicts, each with a reason</span></div>
-  <div><strong>12</strong><span>models to choose from</span></div>
-  <div><strong>0</strong><span>servers of ours see your mail</span></div>
-  <div><strong>100%</strong><span>open source</span></div>
+  <ol class="pile" aria-label="Five example messages and what Coincide did with each"><li class="letter"><p class="from">Priya Sharma</p><p class="subject">Re: lunch on Friday?</p><p class="note">A real reply in a thread you started.</p><span class="mark kept" style="--d:0.35s">Kept<small>legitimate</small></span></li><li class="letter"><p class="from">&ldquo;Account Security Team&rdquo;</p><p class="subject">Your account has been limited</p><p class="note">A known name on an unrelated address, and a sign-in link that leads elsewhere.</p><span class="mark" style="--d:0.75s">Junk<small>phishing</small></span></li><li class="letter"><p class="from">Mark from GrowthLeads</p><p class="subject">Quick question about your app</p><p class="note">A stranger selling SEO backlinks and asking for a call.</p><span class="mark" style="--d:1.15s">Junk<small>cold pitch</small></span></li><li class="letter"><p class="from">GitHub</p><p class="subject">Run failed: CI on main</p><p class="note">Sender checks pass and the links lead to its own site.</p><span class="mark kept" style="--d:1.55s">Kept<small>legitimate</small></span></li><li class="letter"><p class="from">Accounts Dept</p><p class="subject">Invoice #88213: $399.99 charged today</p><p class="note">A charge you never made, and a phone number to call.</p><span class="mark" style="--d:1.95s">Junk<small>scam</small></span></li></ol>
 </div></section>
 
 <section id="catches"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">What it catches</span><h2>The mail a normal junk filter lets through.</h2>
-  <p>Old filters count words. Coincide reads the message the way you would, and checks the facts a scammer can't easily fake.</p></div>
-  <div class="grid four reveal">
-    <div class="card catch bad"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V5h6v2m-8 0 1 12h8l1-12" /></svg></div><h3>Spam</h3><p>Bulk junk, pills, gambling, fake giveaways and newsletters you never signed up for.</p><p class="example">&ldquo;You have been selected for a free prize&rdquo;</p><a class="more" href="/features/spam-filter">How it works</a></div>
-    <div class="card catch bad"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 3h7L21 8.5v7L15.5 21h-7L3 15.5v-7zM12 8v5m0 3h.01" /></svg></div><h3>Scams</h3><p>Fake invoices, job offers that want your bank details, blackmail and crypto schemes.</p><p class="example">&ldquo;Your subscription renewed for $399.99&rdquo;</p><a class="more" href="/features/scam-detection">How it works</a></div>
-    <div class="card catch bad"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6zM12 9v4m0 3h.01" /></svg></div><h3>Phishing</h3><p>Fake sign-in, delivery and payment notices pretending to be a company you know.</p><p class="example">&ldquo;Your password expires in 2 hours&rdquo;</p><a class="more" href="/features/phishing-protection">How it works</a></div>
-    <div class="card catch warn"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3l8 4V6l-8 4zm14-1a4 4 0 0 1 0 6" /></svg></div><h3>Cold pitches</h3><p>Sales, SEO and outreach mail from strangers, even the polite ones. Switch this off if you want them.</p><p class="example">&ldquo;Quick question about your app&rdquo;</p><a class="more" href="/features/cold-pitch-blocker">How it works</a></div>
+  <div class="head"><h2>Four kinds of mail it sends to Junk.</h2>
+  <p>An ordinary junk filter counts words. Coincide reads the message the way you would, and checks the things a scammer can't easily fake.</p></div>
+  <div class="ledger">
+    <a class="row" href="/features/spam-filter"><h3>Spam</h3><p class="what">Bulk junk, pills, gambling, fake giveaways and newsletters you never signed up for.</p><p class="eg">&ldquo;You have been selected for a free prize&rdquo;</p></a>
+    <a class="row" href="/features/scam-detection"><h3>Scams</h3><p class="what">Fake invoices, job offers that want your bank details, blackmail and crypto schemes.</p><p class="eg">&ldquo;Your subscription renewed for $399.99&rdquo;</p></a>
+    <a class="row" href="/features/phishing-protection"><h3>Phishing</h3><p class="what">Fake sign-in, delivery and payment notices pretending to be a company you know.</p><p class="eg">&ldquo;Your password expires in 2 hours&rdquo;</p></a>
+    <a class="row" href="/features/cold-pitch-blocker"><h3>Cold pitches</h3><p class="what">Sales, SEO and outreach mail from strangers, even the polite ones. Turn this one off if you want them.</p><p class="eg">&ldquo;Quick question about your app&rdquo;</p></a>
   </div>
 </div></section>
 
-<section id="how" class="tint"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">How it works</span><h2>Inside Mail, the moment mail arrives.</h2></div>
-  <ol class="flow reveal">
-    <li><span>1</span><h3>Mail hands over the message</h3><p>Coincide is a Mail extension, so Mail calls it as each message downloads.</p></li>
-    <li><span>2</span><h3>Coincide checks the facts</h3><p>A famous name on an unrelated address, failed sender checks, links that lead elsewhere, a faked &ldquo;Re:&rdquo;.</p></li>
-    <li><span>3</span><h3>The model decides</h3><p>Legitimate, cold pitch, spam, scam or phishing, with a one-sentence reason.</p></li>
-    <li><span>4</span><h3>Unwanted mail goes to Junk</h3><p>On every device, because the move happens on your mail server. Anything uncertain stays put.</p></li>
+<section id="how"><div class="wrap">
+  <div class="head"><h2>What happens to one message.</h2></div>
+  <ol class="route">
+    <li><h3>Mail hands it over</h3><p>Coincide is a Mail extension, so Mail calls it as each message downloads.</p></li>
+    <li><h3>Coincide checks the facts</h3><p>A famous name on an unrelated address, failed sender checks, links that lead elsewhere, a faked &ldquo;Re:&rdquo;.</p></li>
+    <li><h3>The model decides</h3><p>Legitimate, cold pitch, spam, scam or phishing, with one sentence saying why.</p></li>
+    <li><h3>Junk goes to Junk</h3><p>On every device, because the move happens on your mail server. Anything uncertain stays in your Inbox.</p></li>
   </ol>
 </div></section>
 
 <section id="app"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">The app</span><h2>See every decision, and overrule any of them.</h2></div>
-  <div class="showcase reveal">
+  <div class="head"><h2>It tells you why, and you can overrule it.</h2></div>
+  <div class="showcase">
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-shot="overview">Overview</button>
       <button role="tab" aria-selected="false" data-shot="model">Model</button>
@@ -95,54 +85,55 @@
       <img data-name="rules" hidden src="/shots/rules-dark.png" alt="The Rules page: move to Junk or watch only, and what to catch" width="1600" height="1128" loading="lazy">
     </div>
   </div>
-  <div class="grid three reveal" style="margin-top:28px">
-    <div class="card"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2m6-2a9 9 0 1 1-18 0 9 9 0 0 1 18 0" /></svg></div><h3>A reason for every message</h3><p>Activity lists every decision with the model's one-line reason. It stays on your Mac.</p></div>
-    <div class="card"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4" /></svg></div><h3>Rules in plain words</h3><p>Write what you count as unwanted: &ldquo;Recruiter outreach is unwanted. Anything from my bank is fine.&rdquo;</p></div>
-    <div class="card"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" /></svg></div><h3>Never and Always lists</h3><p>Senders and whole domains that skip the model. Add one from Activity with a click.</p></div>
-    <div class="card"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h11l-2 4 2 4H5" /></svg></div><h3>Watch Only</h3><p>Flags what it would move and moves nothing, so you can check its work first.</p></div>
-    <div class="card"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16M7 9c6 0 10 0 10 6m0 0-3-2m3 2 2-3" /></svg></div><h3>A fallback model</h3><p>A second model is asked when the first one fails, is over its limit or takes too long.</p></div>
-    <div class="card"><div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg></div><h3>Updates itself</h3><p>New versions are checked against a checksum and Apple's signature before they are installed.</p></div>
+  <div class="twocol">
+    <div><h3>A reason for every message</h3><p>Activity lists every decision with the model's one-line reason. It stays on your Mac.</p></div>
+    <div><h3>Rules in your own words</h3><p>Write what you count as unwanted: &ldquo;Recruiter outreach is unwanted. Anything from my bank is fine.&rdquo;</p></div>
+    <div><h3>Never and Always lists</h3><p>Senders and whole domains that skip the model. Add one from Activity with a click.</p></div>
+    <div><h3>Watch Only</h3><p>Flags what it would move and moves nothing, so you can check its work first.</p></div>
+    <div><h3>A fallback model</h3><p>A second model is asked when the first one fails, is over its limit or takes too long.</p></div>
+    <div><h3>It updates itself</h3><p>New versions are checked against a checksum and Apple's signature before they are installed.</p></div>
   </div>
 </div></section>
 
-<section id="models" class="tint"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Models</span><h2>Your mail, your choice of model.</h2>
-  <p>Start free with the model already on your Mac. Switch whenever you like, and set a fallback for when the first one is down.</p></div>
-  <div class="logo-cloud reveal"><span class="tile"><img src="/logo-ollama.svg" alt="Ollama" width="22" height="22"></span><span class="tile"><img src="/logo-lmstudio.svg" alt="LM Studio" width="22" height="22"></span><span class="tile"><img src="/logo-openai.svg" alt="OpenAI" width="22" height="22"></span><span class="tile"><img src="/logo-anthropic.svg" alt="Anthropic" width="22" height="22"></span><span class="tile"><img src="/logo-gemini.svg" alt="Google Gemini" width="22" height="22"></span><span class="tile"><img src="/logo-openrouter.svg" alt="OpenRouter" width="22" height="22"></span><span class="tile"><img src="/logo-deepseek.svg" alt="DeepSeek" width="22" height="22"></span><span class="tile"><img src="/logo-claude.svg" alt="Claude Code" width="22" height="22"></span><span class="tile"><img src="/logo-codex.svg" alt="Codex" width="22" height="22"></span><span class="tile"><img src="/logo-opencode.svg" alt="OpenCode" width="22" height="22"></span></div>
-  <div class="models reveal">
-    <a class="card link" href="/models/apple-intelligence"><h3>On your Mac</h3><p>Apple Intelligence, Ollama or LM Studio. Free and private: no email leaves your Mac or network.</p></a>
-    <a class="card link" href="/models"><h3>With your own key</h3><p>OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server.</p></a>
-    <a class="card link" href="/models/claude-code"><h3>Command-line tools</h3><p>Already signed in to Claude Code, Codex or OpenCode? Coincide can use it, with no key to enter.</p></a>
+<section id="models"><div class="wrap">
+  <div class="head"><h2>You pick what reads your mail.</h2>
+  <p>Start free with the model already on your Mac. Change it whenever you like.</p></div>
+  <div class="roster">
+    <div><h3>On your Mac</h3><p>Free and private. No email leaves your Mac or network.</p><ul>
+      <li><a href="/models/apple-intelligence"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z" /></svg>Apple Intelligence</a></li><li><a href="/models/ollama"><img src="/logo-ollama.svg" alt="" width="22" height="22">Ollama</a></li><li><a href="/models/lm-studio"><img src="/logo-lmstudio.svg" alt="" width="22" height="22">LM Studio</a></li></ul></div>
+    <div><h3>With your own key</h3><p>Or any OpenAI-compatible server.</p><ul>
+      <li><a href="/models/openai"><img src="/logo-openai.svg" alt="" width="22" height="22">OpenAI</a></li><li><a href="/models/anthropic"><img src="/logo-anthropic.svg" alt="" width="22" height="22">Anthropic</a></li><li><a href="/models/google-gemini"><img src="/logo-gemini.svg" alt="" width="22" height="22">Google Gemini</a></li><li><a href="/models/openrouter"><img src="/logo-openrouter.svg" alt="" width="22" height="22">OpenRouter</a></li><li><a href="/models/deepseek"><img src="/logo-deepseek.svg" alt="" width="22" height="22">DeepSeek</a></li></ul></div>
+    <div><h3>A tool you already use</h3><p>Signed in to one of these? No key to enter.</p><ul>
+      <li><a href="/models/claude-code"><img src="/logo-claude.svg" alt="" width="22" height="22">Claude Code</a></li><li><a href="/models/codex"><img src="/logo-codex.svg" alt="" width="22" height="22">Codex</a></li><li><a href="/models/opencode"><img src="/logo-opencode.svg" alt="" width="22" height="22">OpenCode</a></li></ul></div>
   </div>
 </div></section>
 
-<section class="quote"><div class="wrap narrow reveal">
-  <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z" /></svg></div>
+<section class="statement"><div class="wrap">
   <h2>No account. No server of ours. No analytics.</h2>
   <p class="lede">Your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
-  <div class="cta"><a class="btn" href="/privacy">Read the privacy policy</a><a class="btn" href="/security">How it's built to be safe</a></div>
+  <div class="actions"><a class="textlink" href="/privacy">Privacy policy</a><a class="textlink" href="/security">How it's built to be safe</a></div>
 </div></section>
 
-<section id="install" class="tint"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Install</span><h2>Three ways to get it.</h2>
-  <p>Every build is signed and checked by Apple. After installing, open Mail, choose <strong>Mail &rsaquo; Settings &rsaquo; Extensions</strong> and select <strong>Coincide</strong>.</p></div>
-  <div class="install reveal">
-    <div class="card"><h3>Download</h3><p>Open the disk image and drag Coincide to Applications.</p>
+<section id="install"><div class="wrap">
+  <div class="head"><h2>Three ways to install it.</h2>
+  <p>All three give you the same signed app. Afterwards, open Mail, choose Mail &rsaquo; Settings &rsaquo; Extensions and select Coincide.</p></div>
+  <div class="ways">
+    <div><h3>Download</h3><p>Open the disk image and drag Coincide to Applications.</p>
       <a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Coincide.dmg</a></div>
-    <div class="card"><h3>Homebrew</h3><p>Installs it alongside your other apps.</p>
+    <div><h3>Homebrew</h3><p>Installs it alongside your other apps.</p>
       <div class="copy"><pre>brew install --cask apoorvdarshan/tap/coincide</pre><button type="button" data-copy="brew install --cask apoorvdarshan/tap/coincide">Copy</button></div></div>
-    <div class="card"><h3>npm</h3><p>Downloads the same signed app and puts it in Applications.</p>
+    <div><h3>npm</h3><p>Downloads the same app and puts it in Applications.</p>
       <div class="copy"><pre>npm install -g coincide-mail</pre><button type="button" data-copy="npm install -g coincide-mail">Copy</button></div></div>
   </div>
 </div></section>
 
 <section id="explore"><div class="wrap">
-  <div class="head reveal"><span class="eyebrow">Learn more</span><h2>Everything, in detail.</h2></div>
-  <div class="explore reveal"><a class="card link" href="/features"><h3>Features</h3><p>What Coincide does, one piece at a time.</p></a><a class="card link" href="/models"><h3>Models</h3><p>Every model Coincide can use, and how to set each one up.</p></a><a class="card link" href="/accounts"><h3>Mail accounts</h3><p>Using Coincide with the accounts you have in Apple Mail.</p></a><a class="card link" href="/guides"><h3>Guides</h3><p>Step-by-step help, from installing to fixing a wrong call.</p></a><a class="card link" href="/spam"><h3>Spam types</h3><p>The kinds of unwanted mail, how to spot each, and how Coincide handles it.</p></a><a class="card link" href="/compare"><h3>Compare</h3><p>How Coincide differs from other ways to filter mail on a Mac.</p></a><a class="card link" href="/use-cases"><h3>Use cases</h3><p>Who Coincide suits, and the settings that fit.</p></a><a class="card link" href="/blog"><h3>Blog</h3><p>Notes from building Coincide.</p></a></div>
+  <div class="head"><h2>Read more.</h2></div>
+  <div class="index-links"><a href="/features"><strong>Features</strong><span>What Coincide does, one piece at a time.</span></a><a href="/models"><strong>Models</strong><span>Every model Coincide can use, and how to set each one up.</span></a><a href="/accounts"><strong>Mail accounts</strong><span>Using Coincide with the accounts you have in Apple Mail.</span></a><a href="/guides"><strong>Guides</strong><span>Step-by-step help, from installing to fixing a wrong call.</span></a><a href="/spam"><strong>Spam types</strong><span>The kinds of unwanted mail, how to spot each, and how Coincide handles it.</span></a><a href="/compare"><strong>Compare</strong><span>How Coincide differs from other ways to filter mail on a Mac.</span></a><a href="/use-cases"><strong>Use cases</strong><span>Who Coincide suits, and the settings that fit.</span></a><a href="/blog"><strong>Blog</strong><span>Notes from building Coincide.</span></a></div>
 </div></section>
 
-<section id="faq" class="tint"><div class="wrap narrow">
-  <div class="head"><span class="eyebrow">Questions</span><h2>Good to know.</h2></div>
+<section id="faq"><div class="wrap narrow">
+  <div class="head"><h2>Questions people ask.</h2></div>
   <details><summary>Is it really free?</summary><p>Yes. Coincide is free and open source. With Apple Intelligence or a local model there is nothing to pay at all. With a hosted service you pay that service for what your own key uses.</p></details>
 <details><summary>Does my mail leave my Mac?</summary><p>Only if you choose a model that runs somewhere else. Apple Intelligence, Ollama and LM Studio keep every message on your Mac or your network. A hosted service or a command-line tool receives each new message's sender, subject, a few headers and, unless you turn it off, its text.</p></details>
 <details><summary>Which mail accounts does it work with?</summary><p>Every account you have in Apple Mail: iCloud, Gmail, Outlook, Exchange, Fastmail or your own server. Mail itself does the moving, so Coincide never needs your account password.</p></details>
@@ -153,11 +144,9 @@
 <details><summary>Which Macs does it run on?</summary><p>Any Mac on macOS 26 or later. Apple Intelligence needs Apple silicon and has to be turned on in System Settings. The other models work without it.</p></details>
 </div></section>
 
-<section class="closing"><div class="wrap reveal">
-  <img class="seal" src="/icon.png" alt="" width="96" height="96">
+<section class="closing"><div class="wrap">
   <h2>Take your Inbox back.</h2>
-  <p class="lede" style="margin:14px auto 0">Free, open source, and yours to read line by line.</p>
-  <div class="cta"><a class="btn primary big" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a><a class="btn big" href="https://github.com/apoorvdarshan/coincide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.300a12 12 0 0 0-6 0C6.700 3.700 5.600 4 5.600 4a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 10.500c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V22" /></svg>Star on GitHub</a></div>
+  <div class="actions"><a class="btn primary" href="https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" /></svg>Download for Mac</a><a class="textlink" href="https://github.com/apoorvdarshan/coincide">Star it on GitHub</a></div>
 </div></section>
 
 </main>
