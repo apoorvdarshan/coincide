@@ -1,0 +1,16 @@
+From: Shipboard <hello@shipboard.example>
+To: sam@example.com
+Subject: Your launch of tidy-cli is live
+List-Unsubscribe: <https://shipboard.example/settings/email>
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Hi Sam,
+
+The launch you scheduled for tidy-cli went live at 12:01 a.m. Your launch page is here: https://shipboard.example/launches/tidy-cli
+
+Reply to comments early in the day, and share the page with people who already use tidy-cli.
+
+You can edit your launch or change email settings from your dashboard.
+
+The Shipboard team

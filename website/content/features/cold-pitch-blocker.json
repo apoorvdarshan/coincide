@@ -6,7 +6,7 @@
   "sections": [
     {
       "h2": "What counts as a cold pitch",
-      "html": "<p>A cold pitch is unsolicited sales or outreach mail from a stranger. Coincide uses the verdict for:</p><ul><li>Lead generation offers</li><li>SEO, web design and app development services</li><li>Outsourcing offers</li><li>Backlink and guest-post requests</li><li>Sponsorship pitches</li><li>Investor or partnership feelers</li><li>Mass recruiter mail</li></ul><p>When catching cold pitches is on, these go to the account's Junk mailbox like any other unwanted mail.</p>"
+      "html": "<p>A cold pitch is unsolicited sales or outreach mail from a stranger. Coincide uses the verdict for:</p><ul><li>Lead generation offers</li><li>SEO, web design and app development services</li><li>Outsourcing offers</li><li>Backlink and guest-post requests</li><li>Sponsorship pitches</li><li>Investor or partnership feelers</li><li>Mass recruiter mail</li><li>Directories and launch sites that list your project without asking, then ask you to claim the listing, add their badge or buy a better spot</li></ul><p>When catching cold pitches is on, these go to the account's Junk mailbox like any other unwanted mail.</p>"
     },
     {
       "h2": "The switch",
@@ -18,7 +18,7 @@
     },
     {
       "h2": "What is not a cold pitch",
-      "html": "<p>Mail from strangers is not unwanted just because you do not know the sender. These count as legitimate:</p><ul><li>Users of your own product writing with a bug or a question</li><li>An employer replying to your own job application</li><li>Replies in a conversation you are part of</li><li>Newsletters and promotions you plausibly signed up for</li></ul><p>Coincide checks in code whether a message is a real reply inside an existing thread, or only has a subject that starts with \"Re:\" without replying to anything. Fake replies are a common trick in follow-up sales mail.</p>"
+      "html": "<p>Mail from strangers is not unwanted just because you do not know the sender. These count as legitimate:</p><ul><li>Users of your own product writing with a bug or a question</li><li>An employer replying to your own job application</li><li>Replies in a conversation you are part of</li><li>Newsletters and promotions you plausibly signed up for</li><li>Notices from platforms you chose to use, such as the app store or package registry you publish to, or a launch site where you posted your product</li></ul><p>Coincide checks in code whether a message is a real reply inside an existing thread, or only has a subject that starts with \"Re:\" without replying to anything. Fake replies are a common trick in follow-up sales mail.</p>"
     },
     {
       "h2": "Checking its work",

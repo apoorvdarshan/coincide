@@ -1,0 +1,11 @@
+From: Package Registry <support@registry.example>
+To: sam@example.com
+Subject: Successfully published tidy-cli@2.3.0
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Hi sam,
+
+A new version of the package tidy-cli (2.3.0) was published at 2026-12-07T09:14:22Z from 203.0.113.8. The shasum of this package was 4b1c0e6f.
+
+If you did not publish this package, contact support and revoke your access tokens.

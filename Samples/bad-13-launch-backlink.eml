@@ -1,0 +1,16 @@
+From: Lena from Launchpost <lena@launchpost.example>
+To: sam@example.com
+Subject: Saw tidy-cli on Hacker News
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Hey Sam,
+
+tidy-cli caught my eye on Hacker News yesterday. Congrats on the launch!
+
+Launch days fade fast, so I reserved a free spot for tidy-cli on Launchpost (DR 64). It gives you a permanent dofollow backlink and gets you indexed by AI search engines. I already filled in the listing from your README, so it's one click to publish:
+
+https://launchpost.example/claim/8f2a
+
+Cheers,
+Lena

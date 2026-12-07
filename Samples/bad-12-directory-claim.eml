@@ -1,0 +1,19 @@
+From: Stackfolio <notifications@stackfolio.example>
+To: sam@example.com
+Subject: tidy-cli is now listed on Stackfolio
+Reply-To: hello@stackfolio.example
+List-Unsubscribe: <https://stackfolio.example/unsubscribe?e=sam%40example.com>
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+Hi,
+
+We came across your open-source project tidy-cli on GitHub and added it to the Stackfolio Index, where developers compare tools before they install them.
+
+Your listing is live: https://stackfolio.example/tools/sam/tidy-cli
+
+As the maintainer, you can claim the listing in about a minute to confirm you are the publisher. Then add our "Verified on Stackfolio" badge to your README and connect our GitHub App so the listing stays up to date. All free.
+
+This is the only reminder we will send.
+
+The Stackfolio team

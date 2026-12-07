@@ -112,6 +112,13 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(Prompt.instructions(for: s, wantJSON: true).contains("Recruiter mail is spam."))
         #expect(!Prompt.instructions(for: s, wantJSON: false).contains("JSON"))
     }
+
+    /// A directory that lists someone's project unasked, then asks them to claim it, once passed as a notification.
+    @Test func unaskedListingsAreColdPitches() {
+        let text = Prompt.instructions(for: Settings(), wantJSON: true)
+        #expect(text.contains("claim the listing"))
+        #expect(text.contains("Ask who started the relationship."))
+    }
 }
 
 @Suite struct RemoteClassifierTests {
