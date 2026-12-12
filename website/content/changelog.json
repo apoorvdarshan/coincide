@@ -1,9 +1,13 @@
 {
   "title": "Changelog - Coincide",
-  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.1.5.",
+  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.1.6.",
   "h1": "Changelog",
   "lede": "Every release of Coincide, newest first. The app updates itself by default, so you most likely already have the latest version.",
   "sections": [
+    {
+      "h2": "0.1.6 (December 12, 2026)",
+      "html": "<ul><li><strong>Fewer real emails in Junk.</strong> Three kinds of real mail were sometimes moved to Junk and are now kept: account notices from a company writing from its own domain, such as a request to verify your email address; notifications from GitHub and similar platforms when someone promotes their own tool in a thread you follow; and mail whose DMARC check fails while SPF or DKIM pass, which is normal for forwarded mail.</li><li><strong>Look-alike domains are still caught.</strong> An address such as <code>paypal-security.com</code> is now called out as not being PayPal's, even when it passes every sender check.</li><li>Coincide is now released under the MIT license.</li></ul>"
+    },
     {
       "h2": "0.1.5 (December 7, 2026)",
       "html": "<ul><li><strong>Catches more cold pitches.</strong> Directories, launch sites and other catalogs that list your app, website or repository without asking, then ask you to claim the listing, add their badge or pay for a better spot, now count as cold pitches. Notices from platforms you chose to use, such as the app store or package registry you publish to, are still kept.</li><li>The <code>coincide-check</code> tool in the source can now test emails against the model you set up in the app.</li></ul>"
