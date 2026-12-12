@@ -155,14 +155,21 @@ public enum EmailSignals {
         }
 
         let isReply = !(email.headers["in-reply-to"] ?? "").isEmpty || !(email.headers["references"] ?? "").isEmpty
+        let isBulk = email.headers["list-unsubscribe"] != nil
         let saysReply = email.subject.lowercased().hasPrefix("re:")
-        if isReply {
+        // A real thread plus an unsubscribe header is how a code host, forum or issue tracker
+        // relays somebody else's comment. The words are the commenter's; the person chose to
+        // follow the thread, so the message itself is one they asked for.
+        if isReply, isBulk {
+            facts.append("This is a notification from \(senderSite) about a thread the person takes part in, and the words below were written by somebody else, not by \(senderSite). "
+                + "The person chose to follow this thread, so judge whether they deal with \(senderSite), not what the forwarded words are selling.")
+        } else if isReply {
             facts.append("This is a real reply inside an existing email thread, so the person very likely wrote to this sender first.")
         } else if saysReply, email.headers["message-id"] != nil {
             facts.append("The subject starts with \"Re:\" but the email is not a reply to anything, a common trick to look like a conversation.")
         }
 
-        if email.headers["list-unsubscribe"] != nil {
+        if isBulk, !isReply {
             facts.append("Has an unsubscribe header, so it was sent in bulk.")
         }
         return facts

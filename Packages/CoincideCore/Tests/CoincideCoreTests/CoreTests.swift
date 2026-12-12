@@ -619,6 +619,30 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
 }
 
 @Suite struct ReplySignalTests {
+    /// A code host relaying someone else's comment on a thread the person follows.
+    /// A real thread plus an unsubscribe header is what tells it apart from a cold pitch.
+    @Test func platformNotificationsSayWhoWroteTheWords() {
+        let email = EmailMessage(from: "Trace <notifications@github.com>", subject: "Re: [acme/app] Issue #88",
+                                 headers: ["in-reply-to": "<acme/app/issues/88@github.com>",
+                                           "references": "<acme/app/issues/88@github.com>",
+                                           "list-unsubscribe": "<https://github.com/notifications/unsubscribe/abc>"],
+                                 body: "We built our own tool for this: https://tracepoint.example")
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("written by somebody else"))
+        #expect(facts.contains("not what the forwarded words are selling"))
+        // The bulk note would pull the other way, so it is left out for these.
+        #expect(!facts.contains("sent in bulk"))
+    }
+
+    /// A bulk pitch with no thread behind it keeps reading as bulk.
+    @Test func bulkWithoutAThreadIsStillBulk() {
+        let email = EmailMessage(from: "Nora <nora@gettoolfound.com>", subject: "Priority listing",
+                                 headers: ["list-unsubscribe": "<https://gettoolfound.com/u>"])
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("sent in bulk"))
+        #expect(!facts.contains("written by somebody else"))
+    }
+
     @Test func realRepliesAndFakedOnes() {
         var email = EmailMessage(from: "Dana <dana@startup.example>", subject: "Re: Your application",
                                  headers: ["message-id": "<1@startup.example>", "in-reply-to": "<me@example.com>"])

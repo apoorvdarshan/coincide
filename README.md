@@ -126,4 +126,8 @@ The app is for settings and history; Mail filters whether or not it is open. By 
 - `npm`: the `coincide-mail` package, which installs the released app.
 - `scripts/build-dmg.sh`: builds, signs and notarizes the release DMG.
 
+## License
+
+[MIT](LICENSE).
+
 Provider logos are from [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT). The marks belong to their owners and only identify each service.
