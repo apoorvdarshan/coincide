@@ -1,0 +1,11 @@
+From: OpenAI <noreply@tm.openai.com>
+To: sam@example.com
+Subject: Verify your business email
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+You asked to add sam@example.com to your workspace. Confirm it to finish setting up.
+
+Verify: https://openai.com/account/verify?token=9f3a
+
+If you did not ask for this, you can ignore this message.

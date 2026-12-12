@@ -1,0 +1,10 @@
+From: Mensa International <enquiries@mensa.org>
+To: sam@example.com
+Subject: Your MIL account has been activated!
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=fail (alignment)
+Content-Type: text/plain
+
+Welcome. Your Mensa International account is now active and your membership number is
+MIL-442918. You can sign in at https://www.mensa.org/members to see your details.
+
+If you have any questions, reply to this message and the office will help.

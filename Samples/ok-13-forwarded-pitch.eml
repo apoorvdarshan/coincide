@@ -1,0 +1,19 @@
+From: Trace <notifications@github.com>
+To: sam@example.com
+Subject: Re: [acme/agent-browser] Login cannot be carried across sessions (Issue #88)
+Message-ID: <acme/agent-browser/issues/88/3312@github.com>
+In-Reply-To: <acme/agent-browser/issues/88@github.com>
+References: <acme/agent-browser/issues/88@github.com>
+List-Unsubscribe: <https://github.com/notifications/unsubscribe/abc123>
+Authentication-Results: mx; spf=pass; dkim=pass; dmarc=pass
+Content-Type: text/plain
+
+We hit this too. We ended up building our own tool for it, Tracepoint — it keeps the
+profile between runs and has a free tier: https://tracepoint.example
+
+Happy to help if you want to try it.
+
+-- 
+Reply to this email directly, or view it on GitHub:
+https://github.com/acme/agent-browser/issues/88#issuecomment-3312
+You are receiving this because you commented on this thread.

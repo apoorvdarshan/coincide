@@ -8,6 +8,7 @@ public enum EmailSignals {
         "metamask", "dhl", "fedex", "ups", "usps", "docusign", "dropbox", "adobe", "zoom", "slack", "chase",
         "wells fargo", "bank of america", "hsbc", "citibank", "american express", "visa", "mastercard", "irs",
         "spotify", "ebay", "walmart", "shopify", "wise", "revolut", "venmo", "cash app", "norton", "mcafee",
+        "openai", "anthropic", "gitlab", "notion", "figma", "vercel", "cloudflare", "discord", "atlassian", "upwork",
     ]
 
     static let freeMail: Set<String> = [
@@ -29,6 +30,47 @@ public enum EmailSignals {
             return labels.suffix(3).joined(separator: ".")
         }
         return labels.suffix(2).joined(separator: ".")
+    }
+
+    /// The registrable name of a host: `tm.openai.com` and `openai.com` both give `openai`.
+    /// Used to tell a company's own domain from a look-alike such as `paypal-security.com`.
+    static func brandLabel(_ host: String) -> String {
+        site(host).split(separator: ".").first.map(String.init) ?? ""
+    }
+
+    /// The best-known company named in a display name, matched on whole words, so that
+    /// "Verceltics" does not read as "vercel" and "Applebee's" does not read as "apple".
+    static func mentionedBrand(in name: String) -> String? {
+        let words = name.lowercased().split(whereSeparator: { !$0.isLetter && !$0.isNumber }).map(String.init)
+        return brands.first { brand in
+            let parts = brand.split(separator: " ").map(String.init)
+            guard parts.count <= words.count else { return false }
+            return (0...(words.count - parts.count)).contains { start in
+                Array(words[start..<(start + parts.count)]) == parts
+            }
+        }
+    }
+
+    /// What the sending domain's own checks say about this message.
+    struct Authentication: Equatable {
+        var passed: [String] = []
+        var failed: [String] = []
+
+        /// Nothing failed and something passed, so the sender really is who the address says.
+        var isTrustworthy: Bool { failed.isEmpty && !passed.isEmpty }
+
+        /// Only DMARC failed while SPF or DKIM still passed. That is how forwarded mail and
+        /// mailing services normally look, so it is much weaker evidence than a failed SPF or DKIM.
+        var isAlignmentOnly: Bool { failed == ["dmarc"] && !passed.isEmpty }
+    }
+
+    static func authentication(_ email: EmailMessage) -> Authentication? {
+        guard let auth = email.headers["authentication-results"]?.lowercased() else { return nil }
+        let checks = ["spf", "dkim", "dmarc"]
+        return Authentication(
+            passed: checks.filter { auth.contains("\($0)=pass") },
+            failed: checks.filter { auth.contains("\($0)=fail") || auth.contains("\($0)=softfail") }
+        )
     }
 
     static func displayName(_ from: String) -> String {
@@ -58,11 +100,18 @@ public enum EmailSignals {
         let senderDomain = domain(of: email.from)
         let senderSite = site(senderDomain)
         let name = displayName(email.from)
+        let auth = authentication(email)
 
         if !senderDomain.isEmpty {
-            if let brand = brands.first(where: { name.contains($0) }),
-               !senderDomain.replacingOccurrences(of: "-", with: "").contains(brand.replacingOccurrences(of: " ", with: "")) {
-                facts.append("The sender's name mentions \"\(brand)\" but the address is at \(senderDomain), which is not that company's domain.")
+            if let brand = mentionedBrand(in: name) {
+                // The company's own domain, not a look-alike: brandLabel("tm.openai.com") is "openai",
+                // while a registered look-alike such as "paypal-security.com" gives "paypal-security".
+                let ownsDomain = brandLabel(senderDomain) == brand.replacingOccurrences(of: " ", with: "")
+                if !ownsDomain {
+                    facts.append("The sender's name mentions \"\(brand)\" but the address is at \(senderDomain), which is not that company's domain.")
+                } else if auth?.isTrustworthy == true {
+                    facts.append("This really is \(brand): the address is on the company's own domain (\(senderDomain)) and the sender checks pass, so it is not an impersonation.")
+                }
             }
             if freeMail.contains(senderDomain) {
                 facts.append("Sent from a free personal mail address (\(senderDomain)).")
@@ -79,12 +128,15 @@ public enum EmailSignals {
             }
         }
 
-        if let auth = email.headers["authentication-results"]?.lowercased() {
-            let failed = ["spf", "dkim", "dmarc"].filter { auth.contains("\($0)=fail") || auth.contains("\($0)=softfail") }
-            let passed = ["spf", "dkim", "dmarc"].filter { auth.contains("\($0)=pass") }
-            if !failed.isEmpty {
-                facts.append("Sender checks failed: \(failed.joined(separator: ", ").uppercased()). The sender may be forged.")
-            } else if passed.count == 3 {
+        if let auth {
+            if auth.isAlignmentOnly {
+                // Forwarding and mailing services break DMARC alignment for real senders every day,
+                // so this on its own is not a reason to call the mail forged.
+                facts.append("DMARC did not line up, but \(auth.passed.joined(separator: " and ").uppercased()) passed. "
+                    + "That is normal for forwarded mail and mailing services, and is weak evidence of forgery on its own.")
+            } else if !auth.failed.isEmpty {
+                facts.append("Sender checks failed: \(auth.failed.joined(separator: ", ").uppercased()). The sender may be forged.")
+            } else if auth.passed.count == 3 {
                 facts.append("SPF, DKIM and DMARC all pass, so the mail really comes from \(senderSite).")
             }
         }

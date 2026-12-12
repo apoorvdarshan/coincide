@@ -114,6 +114,14 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
     }
 
     /// A directory that lists someone's project unasked, then asks them to claim it, once passed as a notification.
+    @Test func platformNotificationsAreJudgedByTheSender() {
+        let text = Prompt.instructions(for: Settings(), wantJSON: true)
+        #expect(text.contains("passes on what somebody else wrote"))
+        #expect(text.contains("still a notification the person signed up for"))
+        #expect(text.contains("its routine account mail is legitimate"))
+        #expect(text.contains("DMARC failing on its own"))
+    }
+
     @Test func unaskedListingsAreColdPitches() {
         let text = Prompt.instructions(for: Settings(), wantJSON: true)
         #expect(text.contains("claim the listing"))
@@ -532,6 +540,81 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         let facts = EmailSignals.describe(email).joined(separator: "\n")
         #expect(facts.contains("mentions \"amazon\""))
         #expect(facts.contains("free personal mail address"))
+    }
+
+    /// A real account notice from a company on its own domain is not an impersonation.
+    /// Taken from an OpenAI "Verify your business email" that was moved to Junk.
+    @Test func aCompanyOnItsOwnDomainIsVouchedFor() {
+        let email = EmailMessage(from: "OpenAI <noreply@tm.openai.com>", subject: "Verify your business email",
+                                 headers: ["authentication-results": "mx; spf=pass; dkim=pass; dmarc=pass"],
+                                 body: "Confirm at https://openai.com/verify")
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("This really is openai"))
+        #expect(!facts.contains("not that company's domain"))
+    }
+
+    /// A look-alike domain must never be vouched for, however well it authenticates.
+    @Test func lookAlikeDomainsAreStillCalledOut() {
+        for host in ["paypal-security.example", "secure-paypal.example", "paypal.evil.example"] {
+            let email = EmailMessage(from: "PayPal <service@\(host)>", subject: "Act now",
+                                     headers: ["authentication-results": "mx; spf=pass; dkim=pass; dmarc=pass"])
+            let facts = EmailSignals.describe(email).joined(separator: "\n")
+            #expect(facts.contains("not that company's domain"), "\(host) should not be treated as PayPal's own")
+            #expect(!facts.contains("This really is"))
+        }
+    }
+
+    /// Forwarding and mailing services break DMARC alignment for real senders every day.
+    /// Taken from a Mensa International activation notice that was moved to Junk as phishing.
+    @Test func dmarcAloneIsNotForgery() {
+        let email = EmailMessage(from: "Mensa International <enquiries@mensa.org>", subject: "Your account is active",
+                                 headers: ["authentication-results": "mx; spf=pass; dkim=pass; dmarc=fail"])
+        let facts = EmailSignals.describe(email).joined(separator: "\n")
+        #expect(facts.contains("DMARC did not line up"))
+        #expect(facts.contains("weak evidence of forgery"))
+        #expect(!facts.contains("may be forged"))
+    }
+
+    /// A failed SPF or DKIM is still reported as possible forgery, with or without DMARC.
+    @Test func realAuthFailuresAreStillForgery() {
+        for header in ["mx; spf=fail; dkim=pass; dmarc=fail", "mx; spf=pass; dkim=fail", "mx; spf=softfail"] {
+            let email = EmailMessage(from: "Someone <a@b.example>", subject: "s",
+                                     headers: ["authentication-results": header])
+            let facts = EmailSignals.describe(email).joined(separator: "\n")
+            #expect(facts.contains("may be forged"), "\(header) should still read as possible forgery")
+            #expect(!facts.contains("weak evidence"))
+        }
+    }
+
+    /// A brand must be named as a whole word, so the user's own products and unrelated
+    /// companies are not read as impersonations of a famous one.
+    @Test func brandsMatchWholeWordsOnly() {
+        #expect(EmailSignals.mentionedBrand(in: "verceltics") == nil)
+        #expect(EmailSignals.mentionedBrand(in: "applebee's grill") == nil)
+        #expect(EmailSignals.mentionedBrand(in: "notional systems") == nil)
+        #expect(EmailSignals.mentionedBrand(in: "") == nil)
+        #expect(EmailSignals.mentionedBrand(in: "paypal security") == "paypal")
+        #expect(EmailSignals.mentionedBrand(in: "openai") == "openai")
+        #expect(EmailSignals.mentionedBrand(in: "wells fargo online") == "wells fargo")
+        #expect(EmailSignals.mentionedBrand(in: "metamask") == "metamask")
+
+        // The real product, not an impersonation of Vercel.
+        let own = EmailMessage(from: "Verceltics <hello@verceltics.com>", subject: "Your site is live",
+                               headers: ["authentication-results": "mx; spf=pass; dkim=pass; dmarc=pass"])
+        #expect(!EmailSignals.describe(own).joined().contains("not that company's domain"))
+    }
+
+    @Test func authenticationIsReadFromTheHeader() {
+        let none = EmailMessage(from: "a@b.example", subject: "s")
+        #expect(EmailSignals.authentication(none) == nil)
+        let both = EmailMessage(from: "a@b.example", subject: "s",
+                                headers: ["authentication-results": "mx; spf=pass; dkim=pass; dmarc=fail"])
+        let auth = EmailSignals.authentication(both)
+        #expect(auth?.isAlignmentOnly == true)
+        #expect(auth?.isTrustworthy == false)
+        #expect(EmailSignals.brandLabel("tm.openai.com") == "openai")
+        #expect(EmailSignals.brandLabel("mail.shop.co.uk") == "shop")
+        #expect(EmailSignals.brandLabel("paypal-security.example") == "paypal-security")
     }
 }
 
