@@ -205,6 +205,10 @@ footer.site nav { display: grid; gap: 9px; align-content: start; }
 footer.site nav strong { color: var(--text); font-weight: 600; margin-bottom: 4px; }
 .foot-brand .brand { color: var(--text); }
 .foot-brand p { margin-top: 12px; max-width: 24em; }
+/* Visitor count, filled in by site.js. Its line is reserved, so nothing moves when it arrives. */
+.foot-brand .visits { min-height: 1.6em; }
+.foot-brand .visits.shown { animation: fade 0.5s ease both; }
+@keyframes fade { from { opacity: 0; } }
 
 /* Content pages */
 .doc { padding: 64px 0 96px; }
@@ -282,7 +286,7 @@ section.index .listing { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .js .msg.show, .js .msg.gone { animation: none; }
+  .js .msg.show, .js .msg.gone, .foot-brand .visits.shown { animation: none; }
 }
 
 /* Message row placement */

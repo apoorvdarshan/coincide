@@ -94,3 +94,27 @@ document.querySelectorAll('.showcase').forEach((showcase) => {
     showcase.querySelectorAll('.frame img').forEach((image) => { image.hidden = image.dataset.name !== tab.dataset.shot; });
   }));
 });
+
+// The visitor count in the footer, from the counter at visits.apoorvdarshan.com. A browser is counted at most once a
+// day and only on the deployed site; until a count arrives, or if it never does, the line stays empty.
+(() => {
+  const box = document.querySelector('footer.site .visits');
+  if (!box || location.protocol !== 'https:' || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+  const today = new Date().toISOString().slice(0, 10);
+  let counted;
+  try {
+    counted = localStorage.getItem('visit-day') === today;
+  } catch (_) {
+    counted = true; // storage is blocked: only read the count, so this browser can't inflate it
+  }
+  const url = 'https://visits.apoorvdarshan.com/v1/coincide';
+  fetch(url, { method: counted ? 'GET' : 'POST', headers: { Accept: 'application/json' } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data || typeof data.visits !== 'number' || !(data.visits > 0)) return;
+      try { localStorage.setItem('visit-day', today); } catch (_) { /* the count still shows */ }
+      box.textContent = new Intl.NumberFormat('en-US').format(data.visits) + (data.visits === 1 ? ' visitor' : ' visitors');
+      box.classList.add('shown');
+    })
+    .catch(() => {});
+})();

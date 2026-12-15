@@ -12,6 +12,7 @@ import hashlib
 # Changes whenever the stylesheet or script does, so browsers never pair new pages with old styles.
 ASSET = hashlib.sha256((OUT / "styles.css").read_bytes() + (OUT / "site.js").read_bytes()).hexdigest()[:10]
 UPDATED = "December 5, 2026"
+PRIVACY_UPDATED = "December 15, 2026"
 
 ICONS = {
     "bin": '<path d="M4 7h16M9 7V5h6v2m-8 0 1 12h8l1-12" />',
@@ -109,7 +110,8 @@ def page(path, title, description, body, schema="", crumbs=None):
 <footer class="site"><div class="wrap">
   <div class="foot-brand"><a class="brand" href="/"><img src="/icon.png" alt="" width="30" height="30">Coincide</a>
     <p>An open-source AI spam filter for Apple Mail.</p>
-    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p></div>
+    <p>Made by <a href="https://apoorvdarshan.com">Apoorv Darshan</a></p>
+    <p class="visits"></p></div>
   <nav aria-label="Product"><strong>Product</strong>{foot_cols}</nav>
   <nav aria-label="Project"><strong>Project</strong>
     <a href="{REPO}">Source on GitHub</a><a href="{REPO}/releases">Releases</a><a href="/changelog">Changelog</a>
@@ -345,7 +347,7 @@ page("index", "Coincide: an open-source AI spam filter for Apple Mail",
 privacy = f"""
 <div class="doc"><div class="wrap narrow">
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated {UPDATED}</p>
+<p class="updated">Last updated {PRIVACY_UPDATED}</p>
 <p>Coincide is a spam filter for Apple Mail that runs on your Mac. This page says exactly what happens to your mail and your data.</p>
 
 <h2>The short version</h2>
@@ -378,7 +380,7 @@ privacy = f"""
 </ul>
 
 <h2>This website</h2>
-<p>coincide.dev is a static site served by Cloudflare. It sets no cookies and runs no analytics or tracking scripts. Cloudflare, like any host, processes your IP address to deliver the page. Downloads are served by GitHub.</p>
+<p>coincide.dev is a static site served by Cloudflare. It sets no cookies and runs no analytics or tracking scripts. Cloudflare, like any host, processes your IP address to deliver the page. The visitor count in the footer uses no cookies: your browser keeps only the date of its last counted visit, and the counter keeps a running total plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours. Downloads are served by GitHub.</p>
 
 <h2>Children</h2>
 <p>Coincide is a general-purpose tool and is not directed at children.</p>
