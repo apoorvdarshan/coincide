@@ -56,6 +56,7 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 
 ## Privacy
 - No account, no server of Coincide's, no analytics. Settings, API keys and history stay on the Mac. API keys are stored in a file only the person's user account can read.
+- That is the app. The website, coincide.dev, uses Cloudflare Web Analytics (no cookies, nothing stored on the device, totals only) and a footer visitor counter. Never say the website has no analytics.
 - With a hosted service, what happens to the mail there is governed by that service.
 - The app is not sandboxed, so it can ask macOS whether the extension is on and run command-line tools. The Mail extension, the only part that reads mail, is sandboxed.
 

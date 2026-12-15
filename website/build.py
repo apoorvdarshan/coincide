@@ -304,7 +304,7 @@ home = f"""
 <section class="statement"><div class="wrap">
   <img class="seal" src="/icon.png" alt="" width="132" height="132">
   <h2>No account. No server of ours. No analytics.</h2>
-  <p class="lede">Your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
+  <p class="lede">That's the app: your settings, keys and history stay on your Mac, and your mail goes only to the model you pick. The code is public, so you don't have to take that on trust.</p>
   <div class="actions"><a class="textlink" href="/privacy">Privacy policy</a><a class="textlink" href="/security">How it's built to be safe</a></div>
 </div></section>
 
@@ -352,7 +352,7 @@ privacy = f"""
 
 <h2>The short version</h2>
 <ul>
-<li><strong>We collect nothing.</strong> Coincide has no account, no server of ours and no analytics. We never see your mail, your settings or your keys.</li>
+<li><strong>The app collects nothing.</strong> Coincide has no account, no server of ours and no analytics. We never see your mail, your settings or your keys.</li>
 <li><strong>Your mail goes only where you send it.</strong> The model you pick is the only thing that reads a message, and you choose whether that model runs on your Mac or somewhere else.</li>
 </ul>
 
@@ -380,7 +380,9 @@ privacy = f"""
 </ul>
 
 <h2>This website</h2>
-<p>coincide.dev is a static site served by Cloudflare. It sets no cookies and runs no analytics or tracking scripts. Cloudflare, like any host, processes your IP address to deliver the page. The visitor count in the footer uses no cookies: your browser keeps only the date of its last counted visit, and the counter keeps a running total plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours. Downloads are served by GitHub.</p>
+<p>coincide.dev is a static site served by Cloudflare. It sets no cookies. Cloudflare, like any host, processes your IP address to deliver the page.</p>
+<p>This website uses Cloudflare Web Analytics to see how many people visit and which pages they view. Cloudflare Web Analytics sets no cookies, stores nothing on your device and doesn't follow you to other sites. We only see totals, such as page views, referring sites, countries, browser and device types, and page load times.</p>
+<p>The visitor count in the footer uses no cookies: your browser keeps only the date of its last counted visit, and the counter keeps a running total plus a salted hash of your IP address and browser, used only to avoid counting the same visitor twice within six hours. Downloads are served by GitHub.</p>
 
 <h2>Children</h2>
 <p>Coincide is a general-purpose tool and is not directed at children.</p>
@@ -393,7 +395,7 @@ privacy = f"""
 </div></div>
 """
 page("privacy", "Privacy Policy - Coincide",
-     "Coincide collects nothing. Your mail goes only to the model you choose, and your settings, keys and history stay on your Mac.", privacy)
+     "The Coincide app collects nothing. Your mail goes only to the model you choose, and your settings, keys and history stay on your Mac.", privacy)
 
 terms = f"""
 <div class="doc"><div class="wrap narrow">
