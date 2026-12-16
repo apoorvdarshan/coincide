@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		0165DC53D5882238990C423D /* TestView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D3DF82FC99030F408FB9E8 /* TestView.swift */; };
+		1472466642897EC029C8FB1E /* MailLocations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F7C517B9CF767E74B780405 /* MailLocations.swift */; };
 		3119BA0548DCD84AF7B776BF /* MailKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3662D7D25DABA8215C99C2FD /* MailKit.framework */; };
 		44BA91FC1537ABD1C4EC2F17 /* MailExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16F98A92DC05C19F29622B3F /* MailExtension.swift */; };
 		59A1C32B0A835A5874D02205 /* CoincideCore in Frameworks */ = {isa = PBXBuildFile; productRef = AAD5E7407B53C34A9F4F8D69 /* CoincideCore */; };
@@ -63,6 +64,7 @@
 		5900ADC3AC251A61E1119194 /* ModelView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelView.swift; sourceTree = "<group>"; };
 		599E339B8DCDFA0545595003 /* GeneralView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeneralView.swift; sourceTree = "<group>"; };
 		5D7CD2BCA36C63EB2ED4157D /* MailRestart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailRestart.swift; sourceTree = "<group>"; };
+		6F7C517B9CF767E74B780405 /* MailLocations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MailLocations.swift; sourceTree = "<group>"; };
 		79E397E7BF62157A69036EFA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7BDCBC96E4669437EE60C65C /* ActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActivityView.swift; sourceTree = "<group>"; };
 		82745E11B8ACE8684926D7E1 /* CoincideApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoincideApp.swift; sourceTree = "<group>"; };
@@ -123,6 +125,7 @@
 				1A925144EE0EDFE464D4FEC5 /* Components.swift */,
 				599E339B8DCDFA0545595003 /* GeneralView.swift */,
 				79E397E7BF62157A69036EFA /* Info.plist */,
+				6F7C517B9CF767E74B780405 /* MailLocations.swift */,
 				5D7CD2BCA36C63EB2ED4157D /* MailRestart.swift */,
 				5900ADC3AC251A61E1119194 /* ModelView.swift */,
 				8FD6C48126D5EE57A1BF6ADB /* OverviewView.swift */,
@@ -290,6 +293,7 @@
 				FBFB50AFD42711A78BE7EA29 /* CoincideApp.swift in Sources */,
 				902E025B844EEE1027B207B2 /* Components.swift in Sources */,
 				754D6792D0AC70FBCD368818 /* GeneralView.swift in Sources */,
+				1472466642897EC029C8FB1E /* MailLocations.swift in Sources */,
 				ADAA71986DDA50DFA4F11494 /* MailRestart.swift in Sources */,
 				CC4E8F45A9FE6460801677BF /* ModelView.swift in Sources */,
 				616777B98F2B6D28A6336DC7 /* OverviewView.swift in Sources */,

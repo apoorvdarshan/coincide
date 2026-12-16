@@ -8,5 +8,7 @@
 	<array>
 		<string>$(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)</string>
 	</array>
+	<key>com.apple.security.automation.apple-events</key>
+	<true/>
 </dict>
 </plist>

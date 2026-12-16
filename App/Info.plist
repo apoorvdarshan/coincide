@@ -33,6 +33,8 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>Coincide looks at which messages you moved into or out of Junk, to learn from your corrections. It reads only where messages are, not what they say.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Coincide connects to a model server on your Mac or local network when you choose one.</string>
 </dict>

@@ -73,7 +73,8 @@ public struct FilterEngine: Sendable {
     public func evaluate(_ email: EmailMessage) async -> Decision {
         func entry(_ verdict: VerdictKind?, _ reason: String, _ action: ActionTaken, _ source: String, _ seconds: Double = 0) -> HistoryEntry {
             HistoryEntry(sender: email.from, subject: email.subject, verdict: verdict, reason: reason,
-                         action: action, source: source, seconds: seconds)
+                         action: action, source: source, seconds: seconds,
+                         messageID: email.headers["message-id"].map(Corrections.normalizedMessageID).flatMap { $0.isEmpty ? nil : $0 })
         }
         guard settings.enabled else {
             return Decision(outcome: .keep, entry: entry(nil, "Filtering is paused.", .skipped, "Coincide"))

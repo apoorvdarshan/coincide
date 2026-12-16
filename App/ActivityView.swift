@@ -109,14 +109,56 @@ struct ActivityView: View {
             Text("Judged by \(entry.source) in \(entry.seconds, format: .number.precision(.fractionLength(1))) s")
                 .font(.callout)
                 .foregroundStyle(.tertiary)
+            correctionBar(entry)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.card)
     }
 
+    /// Lets the person say a decision was wrong, so the model sees it as an example next time.
+    @ViewBuilder
+    private func correctionBar(_ entry: HistoryEntry) -> some View {
+        HStack(spacing: 10) {
+            if let correction = model.correction(for: entry) {
+                Label(correction.wanted ? "You said this should be kept" : "You said this is spam",
+                      systemImage: correction.wanted ? "hand.thumbsup.fill" : "hand.thumbsdown.fill")
+                    .foregroundStyle(correction.wanted ? .green : .red)
+                if correction.origin == .mail {
+                    Text("(you moved it in Mail)").foregroundStyle(.secondary)
+                }
+                Button("Undo") { model.removeCorrection(correction.id) }
+            } else {
+                Text("Wrong?").foregroundStyle(.secondary)
+                correctionButtons(entry)
+                    .buttonStyle(.bordered)
+            }
+            Spacer()
+        }
+        .font(.callout)
+        if model.correction(for: entry) == nil {
+            Text("Coincide learns from this for next time. It does not move this message, so move it in Mail yourself if needed.")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+        }
+    }
+
+    @ViewBuilder
+    private func correctionButtons(_ entry: HistoryEntry) -> some View {
+        if entry.action != .kept {
+            Button("Should Be Kept", systemImage: "hand.thumbsup") { model.correct(entry, wanted: true) }
+        }
+        if !entry.isCaught {
+            Button("Should Be Spam", systemImage: "hand.thumbsdown") { model.correct(entry, wanted: false) }
+        }
+    }
+
     @ViewBuilder
     private func senderActions(_ entry: HistoryEntry) -> some View {
+        if model.correction(for: entry) == nil {
+            correctionButtons(entry)
+            Divider()
+        }
         Button("Never Mark \(entry.senderAddress) as Spam") { model.add(entry.sender, to: .never) }
         Button("Always Mark \(entry.senderAddress) as Spam") { model.add(entry.sender, to: .always) }
     }

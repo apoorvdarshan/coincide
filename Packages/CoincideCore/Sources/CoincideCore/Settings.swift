@@ -53,6 +53,10 @@ public struct Settings: Codable, Equatable, Sendable {
     public var maxBodyCharacters = 4000
     /// The person's own rules. The ones switched on are added to the instructions.
     public var customRules: [CustomRule] = []
+    /// Emails the person said were judged wrongly, oldest first. Recent ones are shown to the model as examples.
+    public var corrections: [Correction] = []
+    /// Count moving mail into or out of Junk in Mail as a correction. Read by the app, which asks Mail.
+    public var learnFromMail = false
     /// Addresses or domains that are never judged.
     public var neverSpam: [String] = []
     /// Addresses or domains that are always treated as spam.
@@ -86,6 +90,8 @@ public struct Settings: Codable, Equatable, Sendable {
             let legacy = try decoder.container(keyedBy: LegacyKeys.self)
             customRules = CustomRule.fromLegacyText(try legacy.decodeIfPresent(String.self, forKey: .customInstructions) ?? "")
         }
+        corrections = try c.decodeIfPresent([Correction].self, forKey: .corrections) ?? d.corrections
+        learnFromMail = try c.decodeIfPresent(Bool.self, forKey: .learnFromMail) ?? d.learnFromMail
         neverSpam = try c.decodeIfPresent([String].self, forKey: .neverSpam) ?? d.neverSpam
         alwaysSpam = try c.decodeIfPresent([String].self, forKey: .alwaysSpam) ?? d.alwaysSpam
         fallbackEnabled = try c.decodeIfPresent(Bool.self, forKey: .fallbackEnabled) ?? d.fallbackEnabled

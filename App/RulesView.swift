@@ -47,6 +47,11 @@ struct RulesView: View {
                 CustomRulesEditor(rules: $model.settings.customRules)
             }
 
+            Group_(title: "Learning from your corrections",
+                   subtitle: "Emails you corrected are shown to the model as examples, so it judges similar mail your way.") {
+                CorrectionsEditor()
+            }
+
             Group_(title: "Senders", subtitle: "These skip the model. An address wins over its domain.") {
                 HStack(alignment: .top, spacing: 12) {
                     SenderListEditor(title: "Never Spam", symbol: "checkmark.circle.fill", color: .green, entries: $model.settings.neverSpam)
@@ -97,6 +102,74 @@ struct SettingRowBody: View {
         VStack(alignment: .leading, spacing: 2) {
             Text(title)
             Text(detail).font(.callout).foregroundStyle(.secondary)
+        }
+    }
+}
+
+/// The learn-from-Mail switch and the list of corrections, each removable.
+struct CorrectionsEditor: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        Card(padding: 0) {
+            VStack(spacing: 0) {
+                SettingRow(title: "Learn from what I do in Mail",
+                           detail: "When you move a message Coincide judged into or out of Junk, that counts as a correction. Coincide looks every 30 minutes while it runs, and Mail asks once for permission. If Mail's own junk filter is on, its moves count too.",
+                           isOn: $model.settings.learnFromMail)
+                if model.settings.learnFromMail {
+                    HStack(spacing: 8) {
+                        if let problem = model.mailLearningProblem {
+                            Label(problem, systemImage: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+                        } else if let last = model.lastMailCheck {
+                            Text("Last looked \(last.formatted(date: .omitted, time: .shortened)).").foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Button(model.isCheckingMail ? "Looking…" : "Look Now") {
+                            Task { await model.checkMailMoves() }
+                        }
+                        .disabled(model.isCheckingMail)
+                    }
+                    .font(.callout)
+                    .padding(.horizontal, 18)
+                    .padding(.bottom, 12)
+                }
+                RowDivider()
+                if model.settings.corrections.isEmpty {
+                    Text("No corrections yet. Choose Should Be Spam or Should Be Kept on a message in Activity.")
+                        .font(.callout)
+                        .foregroundStyle(.tertiary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 12)
+                }
+                ForEach(model.settings.corrections.reversed()) { correction in
+                    HStack(spacing: 12) {
+                        Image(systemName: correction.wanted ? "hand.thumbsup.fill" : "hand.thumbsdown.fill")
+                            .foregroundStyle(correction.wanted ? .green : .red)
+                            .frame(width: 18)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(correction.subject.isEmpty ? "(no subject)" : correction.subject).lineLimit(1)
+                            Text("\(correction.wanted ? "Should be kept" : "Spam") · \(SenderRules.bareAddress(correction.sender))\(correction.origin == .mail ? " · from Mail" : "")")
+                                .font(.callout)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(1)
+                        }
+                        Spacer()
+                        Button("Remove correction", systemImage: "minus.circle.fill") {
+                            model.removeCorrection(correction.id)
+                        }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                }
+            }
+        }
+        .onChange(of: model.settings.learnFromMail) { _, isOn in
+            if isOn { Task { await model.checkMailMoves() } }
         }
     }
 }

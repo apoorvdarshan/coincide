@@ -18,9 +18,11 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Equatable {
     public var action: ActionTaken
     public var source: String
     public var seconds: Double
+    /// The message's Message-ID, normalized, so the app can find it in Mail later.
+    public var messageID: String?
 
     public init(id: UUID = UUID(), date: Date = Date(), sender: String, subject: String, verdict: VerdictKind?,
-                reason: String, action: ActionTaken, source: String, seconds: Double = 0) {
+                reason: String, action: ActionTaken, source: String, seconds: Double = 0, messageID: String? = nil) {
         self.id = id
         self.date = date
         self.sender = sender
@@ -30,6 +32,7 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Equatable {
         self.action = action
         self.source = source
         self.seconds = seconds
+        self.messageID = messageID
     }
 }
 

@@ -81,6 +81,10 @@ final class AppModel {
     /// True after an update installed while Mail was open: Mail checks nothing until it is restarted.
     var mailNeedsRestart = false
     var loginItemError: String?
+    /// Why the last look in Mail for moved messages failed, if it did.
+    var mailLearningProblem: String?
+    var isCheckingMail = false
+    var lastMailCheck: Date?
 
     /// Whether macOS opens Coincide when you log in. On by default, set once on first launch.
     var openAtLogin = false {
@@ -134,6 +138,7 @@ final class AppModel {
             }
         }
         syncLoginItem()
+        Task { await watchMail() }
     }
 
     private func syncLoginItem() {
@@ -343,6 +348,86 @@ final class AppModel {
         switch list {
         case .never: settings.neverSpam.append(entry)
         case .always: settings.alwaysSpam.append(entry)
+        }
+    }
+
+    // MARK: Corrections
+
+    func correction(for entry: HistoryEntry) -> Correction? {
+        settings.corrections.last { $0.entryID == entry.id }
+    }
+
+    func correct(_ entry: HistoryEntry, wanted: Bool) {
+        settings.corrections = Corrections.adding(Correction(entry: entry, wanted: wanted, origin: .app), to: settings.corrections)
+    }
+
+    func removeCorrection(_ id: Correction.ID) {
+        if let entryID = settings.corrections.first(where: { $0.id == id })?.entryID {
+            // So the next look in Mail does not add it straight back.
+            markHandled(entryID)
+        }
+        settings.corrections.removeAll { $0.id == id }
+    }
+
+    /// Decisions already turned into a correction from Mail, or removed by the person, so they are not added again.
+    private var handledEntries: Set<String> {
+        Set(UserDefaults.standard.stringArray(forKey: "mailLearningHandled") ?? [])
+    }
+
+    private func markHandled(_ id: UUID) {
+        var list = UserDefaults.standard.stringArray(forKey: "mailLearningHandled") ?? []
+        guard !list.contains(id.uuidString) else { return }
+        list.append(id.uuidString)
+        UserDefaults.standard.set(Array(list.suffix(2000)), forKey: "mailLearningHandled")
+    }
+
+    /// Looks in Mail every 30 minutes while the setting is on.
+    private func watchMail() async {
+        while !Task.isCancelled {
+            await checkMailMoves()
+            try? await Task.sleep(for: .seconds(30 * 60))
+        }
+    }
+
+    /// How far back moves in Mail are looked for.
+    static let mailLearningDays = 3
+
+    /// Finds decisions the person reversed in Mail and saves them as corrections.
+    func checkMailMoves() async {
+        guard settings.learnFromMail, !isCheckingMail, MailLocations.isMailRunning else { return }
+        refresh()
+        let cutoff = Date().addingTimeInterval(-Double(Self.mailLearningDays) * 24 * 3600)
+        let handled = handledEntries
+        let candidates = entries.filter {
+            $0.date >= cutoff && $0.messageID != nil && ($0.action == .kept || $0.action == .movedToJunk)
+                && correction(for: $0) == nil && !handled.contains($0.id.uuidString)
+        }
+        guard !candidates.isEmpty else {
+            lastMailCheck = Date()
+            return
+        }
+        isCheckingMail = true
+        defer { isCheckingMail = false }
+        let days = Self.mailLearningDays
+        let result = await Task.detached(priority: .utility) { MailLocations.fetch(days: days) }.value
+        lastMailCheck = Date()
+        switch result {
+        case .failure(.notAllowed):
+            mailLearningProblem = "Coincide is not allowed to look in Mail. Turn it on in System Settings > Privacy & Security > Automation > Coincide > Mail."
+        case .failure(.failed(let message)):
+            mailLearningProblem = message.isEmpty ? "Mail did not answer." : message
+        case .success(let found):
+            mailLearningProblem = nil
+            guard settings.learnFromMail else { return }
+            var list = settings.corrections
+            for entry in candidates {
+                guard let id = entry.messageID,
+                      let wanted = Corrections.fromMail(entry: entry, isInJunk: found.junk.contains(id), isInInbox: found.inbox.contains(id))
+                else { continue }
+                list = Corrections.adding(Correction(entry: entry, wanted: wanted, origin: .mail), to: list)
+                markHandled(entry.id)
+            }
+            if list != settings.corrections { settings.corrections = list }
         }
     }
 
