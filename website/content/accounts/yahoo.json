@@ -18,7 +18,7 @@
     },
     {
       "h2": "Where the mail ends up",
-      "html": "<p>Unwanted mail moves to the Yahoo account's Junk mailbox in Mail. The move happens on Yahoo's server, so the message is in the account's spam folder in the Yahoo app and on the Yahoo website as well. Coincide does not delete anything.</p><p>Check that folder now and then. No model is perfect, and Coincide does not learn from corrections on its own. If a wanted message was moved, move it back and add the sender to Never Spam.</p>"
+      "html": "<p>Unwanted mail moves to the Yahoo account's Junk mailbox in Mail. The move happens on Yahoo's server, so the message is in the account's spam folder in the Yahoo app and on the Yahoo website as well. Coincide does not delete anything.</p><p>Check that folder now and then. No model is perfect. If a wanted message was moved, move it back and add the sender to Never Spam. You can also choose Should Be Kept on that message in Activity, so Coincide judges similar mail your way.</p>"
     },
     {
       "h2": "Choosing a model for a personal mailbox",

@@ -22,7 +22,7 @@
     },
     {
       "h2": "Keep an eye on Junk",
-      "html": "<p>No model is perfect. Look in the iCloud Junk mailbox now and then, on any device. If a wanted sender ends up there, add the address or its domain to Never Spam in Coincide. Coincide does not learn from corrections automatically, so the list is how you tell it.</p>"
+      "html": "<p>No model is perfect. Look in the iCloud Junk mailbox now and then, on any device. If a wanted sender ends up there, add the address or its domain to Never Spam in Coincide. That is the most direct fix. You can also find the message in Activity and choose Should Be Kept, so Coincide judges similar mail your way. A correction does not move the message, so move it in Mail yourself.</p>"
     }
   ],
   "faq": [

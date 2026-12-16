@@ -22,7 +22,7 @@
     },
     {
       "h2": "Rescuing mail from the phone",
-      "html": "<p>Because the move is on the server, you can look in the Junk mailbox on your phone and move a wanted message back to the Inbox from there.</p><p>That fixes the one message. To stop it happening again, go to the Mac later: open Activity in Coincide, find the decision, and add the sender to Never Spam, or write a rule. Coincide does not learn from corrections automatically. The full steps are in <a href=\"/guides/rescue-mail-from-junk\">the rescue guide</a>.</p>"
+      "html": "<p>Because the move is on the server, you can look in the Junk mailbox on your phone and move a wanted message back to the Inbox from there.</p><p>That fixes the one message. To stop it happening again, go to the Mac later: open Activity in Coincide, find the decision, and add the sender to Never Spam, or write a rule. You can also choose Should Be Kept on the decision, so Coincide judges similar mail your way. The full steps are in <a href=\"/guides/rescue-mail-from-junk\">the rescue guide</a>.</p>"
     }
   ],
   "faq": [

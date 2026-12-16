@@ -71,8 +71,8 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 - No iPhone or iPad app. No Windows or Linux. No Outlook-app or Gmail-web support (only Apple Mail on the Mac).
 - No accuracy percentage, no "blocks 99%". No claim of being the best or fastest.
 - It does not unsubscribe you, delete mail, or reply to senders.
-- It does not learn from your corrections automatically; you steer it with your own rules and sender lists.
-- API keys are not in the Keychain.
+- It learns from your corrections without being retrained. On a message in Activity, choose Should Be Spam or Should Be Kept. The newest corrections (up to 25) are shown to the model as examples each time it judges mail, so it judges similar mail your way. A correction does not move the message itself; move it in Mail yourself. Corrections are listed on the Rules page under "Learning from your corrections" and can be removed one by one.
+- Optional, off by default: "Learn from what I do in Mail" on the Rules page. When it is on, moving a message Coincide judged into or out of Junk in Mail counts as a correction. Coincide looks every 30 minutes while it runs, at the last 3 days of mail, and Mail asks once for permission. If Mail's own junk filter is on, its moves count too. Sender lists and rules remain the most direct way to steer it.- API keys are not in the Keychain.
 - Coincide is not affiliated with Apple or any model provider.
 - The license is not yet chosen; say "open source" and link the repository, do not name a license.
 

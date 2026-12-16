@@ -14,7 +14,7 @@
     },
     {
       "h2": "Fixing a wrong call",
-      "html": "<p>You can add a sender to <a href=\"/features/sender-lists\">Never Spam or Always Spam</a> straight from Activity. That settles it for that address from then on.</p><p>The reason is useful too. If it shows the model misread a whole kind of mail, a list entry for one sender will not help much. Write a <a href=\"/features/custom-rules\">rule of your own</a> in a plain sentence instead. Coincide does not learn from corrections automatically, so these two tools are how a mistake gets fixed for good.</p><p>To get a wanted message back into your Inbox, see <a href=\"/guides/rescue-mail-from-junk\">rescuing mail from Junk</a>.</p>"
+      "html": "<p>You can add a sender to <a href=\"/features/sender-lists\">Never Spam or Always Spam</a> straight from Activity. That settles it for that address from then on.</p><p>The reason is useful too. If it shows the model misread a whole kind of mail, a list entry for one sender will not help much. Write a <a href=\"/features/custom-rules\">rule of your own</a> in a plain sentence instead. You can also mark the message Should Be Spam or Should Be Kept in Activity. Coincide shows your newest corrections to the model as examples, so it judges similar mail your way. A correction does not move the message itself. Sender lists and rules are still the most direct fix.</p><p>To get a wanted message back into your Inbox, see <a href=\"/guides/rescue-mail-from-junk\">rescuing mail from Junk</a>.</p>"
     },
     {
       "h2": "Not Checked",
@@ -40,7 +40,7 @@
     },
     {
       "q": "Can I undo a decision from Activity?",
-      "a": "You can add the sender to Never Spam or Always Spam from Activity so future mail is handled differently. To get a message back, move it out of Junk in Mail."
+      "a": "You can add the sender to Never Spam or Always Spam from Activity so future mail is handled differently. You can also mark the message Should Be Spam or Should Be Kept, so similar mail is judged your way. To get a message back, move it out of Junk in Mail."
     }
   ],
   "related": ["features/sender-lists", "guides/rescue-mail-from-junk", "guides/not-checked", "guides/first-week"]

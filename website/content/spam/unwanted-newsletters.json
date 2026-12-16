@@ -22,7 +22,7 @@
     },
     {
       "h2": "Steering it yourself",
-      "html": "<p>Coincide does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk, or flags it orange in Watch Only mode. It also does not learn from your corrections automatically.</p><p>You steer it in three ways:</p><ul><li>Add a newsletter you want to Never Spam, by address or by domain.</li><li>Add a persistent sender to Always Spam. An address wins over its domain.</li><li>Write a rule of your own in a plain sentence, for example naming topics you subscribe to.</li></ul><p>No model is perfect, and newsletters are a matter of taste. Check Junk now and then, and use Activity to see the reason for each decision.</p>"
+      "html": "<p>Coincide does not unsubscribe you, delete mail or reply to senders. It moves unwanted mail to Junk, or flags it orange in Watch Only mode. It does learn from your corrections, without being retrained. On a message in Activity, choose Should Be Spam or Should Be Kept, and it judges similar mail your way. A correction does not move the message itself; move it in Mail yourself.</p><p>You steer it most directly in three ways:</p><ul><li>Add a newsletter you want to Never Spam, by address or by domain.</li><li>Add a persistent sender to Always Spam. An address wins over its domain.</li><li>Write a rule of your own in a plain sentence, for example naming topics you subscribe to.</li></ul><p>No model is perfect, and newsletters are a matter of taste. Check Junk now and then, and use Activity to see the reason for each decision.</p>"
     }
   ],
   "faq": [

@@ -14,7 +14,7 @@
     },
     {
       "h2": "Reading the results",
-      "html": "<p>In Mail, look for the orange flag. In Coincide, open the <a href=\"/features/activity-log\">Activity page</a>. It lists every decision with a one-sentence reason, and you can search and filter it.</p><p>When you disagree with a decision, you have two ways to steer. Add the sender to Never Spam or Always Spam straight from Activity, or write a rule in a plain sentence on the Rules page. Coincide does not learn from your corrections automatically, so these are how you teach it.</p>"
+      "html": "<p>In Mail, look for the orange flag. In Coincide, open the <a href=\"/features/activity-log\">Activity page</a>. It lists every decision with a one-sentence reason, and you can search and filter it.</p><p>When you disagree with a decision, you have two direct ways to steer. Add the sender to Never Spam or Always Spam straight from Activity, or write a rule in a plain sentence on the Rules page. You can also choose Should Be Spam or Should Be Kept on the message in Activity. Coincide shows your newest corrections to the model as examples, so it judges similar mail your way. A correction does not move the message itself.</p>"
     },
     {
       "h2": "What Watch Only does not do",

@@ -12,7 +12,7 @@
     },
     {
       "h2": "2. Your sender lists",
-      "html": "<p>You can keep two lists, Never Spam and Always Spam, with addresses or whole domains. An address wins over its domain, so you can block a domain and still allow one person at it. These lists are yours. Coincide does not learn from your corrections automatically, and I prefer it that way. When a sender is on a list, you know exactly why the message was treated the way it was.</p>"
+      "html": "<p>You can keep two lists, Never Spam and Always Spam, with addresses or whole domains. An address wins over its domain, so you can block a domain and still allow one person at it. These lists are yours. Coincide also learns from your corrections. On a message in Activity, choose Should Be Spam or Should Be Kept, and the newest corrections are shown to the model as examples. The lists are still the most direct way to steer it. When a sender is on a list, you know exactly why the message was treated the way it was.</p>"
     },
     {
       "h2": "3. Facts checked in code",

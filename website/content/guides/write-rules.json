@@ -2,7 +2,7 @@
   "title": "How to write your own rules in Coincide - Coincide",
   "description": "Write plain-sentence rules that tell Coincide how to treat your mail, and know when a sender list is the better fix.",
   "h1": "Write good rules",
-  "lede": "Coincide does not learn from your corrections on its own. You steer it with rules written in plain sentences and with sender lists. A few clear rules go a long way.",
+  "lede": "Coincide learns from your corrections, but the most direct way to steer it is with rules written in plain sentences and with sender lists. A few clear rules go a long way.",
   "sections": [
     {
       "h2": "Where rules live",
@@ -32,7 +32,7 @@
     },
     {
       "q": "Does Coincide learn when I move mail out of Junk?",
-      "a": "No. It does not learn from your corrections automatically. Add the sender to Never Spam or write a rule."
+      "a": "Only if you switch it on. \"Learn from what I do in Mail\" on the Rules page is off by default. When it is on, moving a message Coincide judged out of Junk counts as a correction. You can also choose Should Be Kept on the message in Activity. The most direct fix is still to add the sender to Never Spam or write a rule."
     }
   ],
   "related": ["features/custom-rules", "features/sender-lists", "features/test-an-email", "guides/rescue-mail-from-junk"]

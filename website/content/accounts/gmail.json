@@ -18,7 +18,7 @@
     },
     {
       "h2": "Check the Spam folder now and then",
-      "html": "<p>No model is perfect. A wanted message can be judged wrong. Gmail removes old messages from Spam on its own schedule, so do not leave it unchecked for long.</p><p>If you find a wanted message there, move it back to the Inbox, then add the sender to Never Spam from Activity so it does not happen again. Coincide does not learn from corrections automatically. You steer it with sender lists and rules of your own. See <a href=\"/guides/rescue-mail-from-junk\">a wanted email went to Junk</a>.</p><p>If you would rather watch first, switch to <a href=\"/features/watch-only\">Watch Only</a>. Unwanted mail is flagged orange and nothing is moved.</p>"
+      "html": "<p>No model is perfect. A wanted message can be judged wrong. Gmail removes old messages from Spam on its own schedule, so do not leave it unchecked for long.</p><p>If you find a wanted message there, move it back to the Inbox, then add the sender to Never Spam from Activity so it does not happen again. Coincide also learns from corrections: choose Should Be Kept on the message in Activity, and it judges similar mail your way. Sender lists and rules of your own are the most direct way to steer it. See <a href=\"/guides/rescue-mail-from-junk\">a wanted email went to Junk</a>.</p><p>If you would rather watch first, switch to <a href=\"/features/watch-only\">Watch Only</a>. Unwanted mail is flagged orange and nothing is moved.</p>"
     },
     {
       "h2": "What to remember",

@@ -14,7 +14,7 @@
     },
     {
       "h2": "Fix what it gets wrong",
-      "html": "<p>Coincide does not learn from your corrections automatically. You steer it yourself, in three ways:</p><ul><li><strong>Sender lists.</strong> From Activity, add a sender to Never Spam or Always Spam. The lists take addresses or domains, and an address wins over its domain.</li><li><strong>Your own rules.</strong> On the Rules page, write rules in plain sentences. See <a href=\"/guides/write-rules\">how to write rules</a>.</li><li><strong>Cold pitches.</strong> If you want unsolicited sales and outreach mail to reach you, switch off catching cold pitches on the Rules page. Spam, scams and phishing are always caught.</li></ul>"
+      "html": "<p>Coincide learns from your corrections. On a message in Activity, choose Should Be Spam or Should Be Kept. Your newest corrections (up to 25) are shown to the model as examples, so it judges similar mail your way. A correction does not move the message itself, so move it in Mail yourself. For the most direct fix, steer it in three ways:</p><ul><li><strong>Sender lists.</strong> From Activity, add a sender to Never Spam or Always Spam. The lists take addresses or domains, and an address wins over its domain.</li><li><strong>Your own rules.</strong> On the Rules page, write rules in plain sentences. See <a href=\"/guides/write-rules\">how to write rules</a>.</li><li><strong>Cold pitches.</strong> If you want unsolicited sales and outreach mail to reach you, switch off catching cold pitches on the Rules page. Spam, scams and phishing are always caught.</li></ul>"
     },
     {
       "h2": "When you trust it: switch to Move to Junk",

@@ -32,7 +32,7 @@
     },
     {
       "q": "If I mark a message as junk in Mail, does Coincide learn from it?",
-      "a": "No. Coincide does not learn from corrections automatically. Add the sender to Always Spam or write a rule."
+      "a": "Only if you turn it on. \"Learn from what I do in Mail\" on the Rules page is off by default. When it is on, moving a message Coincide judged into Junk in Mail counts as a correction. You can also choose Should Be Spam on the message in Activity. Sender lists and rules are still the most direct fix, so add the sender to Always Spam or write a rule."
     }
   ],
   "related": ["guides/not-checked", "features/sender-lists", "features/fallback-model", "guides/write-rules"]
