@@ -43,21 +43,8 @@ struct RulesView: View {
                     .padding(.leading, 4)
             }
 
-            Group_(title: "Your own rules", subtitle: "Plain sentences that tell the model what you count as unwanted.") {
-                Card(padding: 12) {
-                    TextEditor(text: $model.settings.customInstructions)
-                        .font(.body)
-                        .scrollContentBackground(.hidden)
-                        .frame(minHeight: 84)
-                        .overlay(alignment: .topLeading) {
-                            if model.settings.customInstructions.isEmpty {
-                                Text("Recruiter outreach is unwanted. Anything from my bank is legitimate.")
-                                    .foregroundStyle(.tertiary)
-                                    .padding(.leading, 5)
-                                    .allowsHitTesting(false)
-                            }
-                        }
-                }
+            Group_(title: "Your own rules", subtitle: "Plain sentences that tell the model what you count as unwanted. Switch a rule off to pause it.") {
+                CustomRulesEditor(rules: $model.settings.customRules)
             }
 
             Group_(title: "Senders", subtitle: "These skip the model. An address wins over its domain.") {
@@ -111,6 +98,65 @@ struct SettingRowBody: View {
             Text(title)
             Text(detail).font(.callout).foregroundStyle(.secondary)
         }
+    }
+}
+
+/// The person's own rules as a list: each has an on/off switch and can be edited or removed, and new ones are added below.
+struct CustomRulesEditor: View {
+    @Binding var rules: [CustomRule]
+    @State private var draft = ""
+
+    var body: some View {
+        Card(padding: 0) {
+            VStack(spacing: 0) {
+                ForEach($rules) { $rule in
+                    HStack(alignment: .firstTextBaseline, spacing: 10) {
+                        TextField("Rule", text: $rule.text, axis: .vertical)
+                            .labelsHidden()
+                            .textFieldStyle(.plain)
+                            .foregroundStyle(rule.enabled ? .primary : .secondary)
+                        Toggle("Use this rule", isOn: $rule.enabled)
+                            .labelsHidden()
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+                        Button("Remove rule", systemImage: "minus.circle.fill") {
+                            rules.removeAll { $0.id == rule.id }
+                        }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.tertiary)
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 11)
+                    RowDivider()
+                }
+                HStack(alignment: .firstTextBaseline, spacing: 8) {
+                    TextField("New rule", text: $draft,
+                              prompt: Text("Recruiter outreach is unwanted."), axis: .vertical)
+                        .labelsHidden()
+                        .textFieldStyle(.plain)
+                        .lineLimit(1...6)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 7)
+                        .background(Theme.inset, in: RoundedRectangle(cornerRadius: 9, style: .continuous))
+                        .onSubmit(add)
+                    Button("Add rule", systemImage: "plus.circle.fill", action: add)
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.plain)
+                        .font(.title2)
+                        .foregroundStyle(.tint)
+                        .disabled(draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+                .padding(12)
+            }
+        }
+    }
+
+    private func add() {
+        let text = draft.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty else { return }
+        rules.append(CustomRule(text: text))
+        draft = ""
     }
 }
 

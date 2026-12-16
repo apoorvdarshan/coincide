@@ -108,9 +108,31 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
 
     @Test func customRulesAreIncluded() {
         var s = Settings()
-        s.customInstructions = "Recruiter mail is spam."
-        #expect(Prompt.instructions(for: s, wantJSON: true).contains("Recruiter mail is spam."))
+        s.customRules = [CustomRule(text: "Recruiter mail is spam.")]
+        #expect(Prompt.instructions(for: s, wantJSON: true).contains("- Recruiter mail is spam."))
         #expect(!Prompt.instructions(for: s, wantJSON: false).contains("JSON"))
+    }
+
+    @Test func switchedOffRulesAreLeftOut() {
+        var s = Settings()
+        s.customRules = [CustomRule(text: "Keep podcast pitches."), CustomRule(text: "Recruiter mail is spam.", enabled: false), CustomRule(text: "  ")]
+        let text = Prompt.instructions(for: s, wantJSON: true)
+        #expect(text.contains("- Keep podcast pitches."))
+        #expect(!text.contains("Recruiter mail"))
+        #expect(s.activeRules == ["Keep podcast pitches."])
+        s.customRules[0].enabled = false
+        #expect(!Prompt.instructions(for: s, wantJSON: true).contains("own rules"))
+    }
+
+    @Test func oldRuleTextBecomesAList() throws {
+        let old = #"{"customInstructions": "Recruiter mail is spam.\n\n  Anything from my bank is legitimate. "}"#
+        let s = try JSONDecoder().decode(Settings.self, from: Data(old.utf8))
+        #expect(s.customRules.map(\.text) == ["Recruiter mail is spam.", "Anything from my bank is legitimate."])
+        #expect(s.customRules.allSatisfy { $0.enabled })
+        let again = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(s))
+        #expect(again.customRules == s.customRules)
+        let empty = try JSONDecoder().decode(Settings.self, from: Data("{}".utf8))
+        #expect(empty.customRules.isEmpty)
     }
 
     /// A directory that lists someone's project unasked, then asks them to claim it, once passed as a notification.

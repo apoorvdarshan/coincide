@@ -37,9 +37,10 @@ public enum Prompt {
 
     public static func instructions(for settings: Settings, wantJSON: Bool) -> String {
         var parts = [baseInstructions]
-        let custom = settings.customInstructions.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !custom.isEmpty {
-            parts.append("The inbox owner's own rules, which take priority over the defaults above:\n\(custom)")
+        let rules = settings.activeRules
+        if !rules.isEmpty {
+            let list = rules.map { "- \($0)" }.joined(separator: "\n")
+            parts.append("The inbox owner's own rules, which take priority over the defaults above:\n\(list)")
         }
         if wantJSON { parts.append(jsonFormat) }
         return parts.joined(separator: "\n\n")

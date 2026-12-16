@@ -18,6 +18,27 @@ public enum FilterMode: String, Codable, Sendable, CaseIterable {
     case moveToJunk
 }
 
+/// One of the person's own rules: a plain sentence the model reads, which can be switched off without deleting it.
+public struct CustomRule: Codable, Equatable, Hashable, Sendable, Identifiable {
+    public var id: UUID
+    public var text: String
+    public var enabled: Bool
+
+    public init(id: UUID = UUID(), text: String, enabled: Bool = true) {
+        self.id = id
+        self.text = text
+        self.enabled = enabled
+    }
+
+    /// Rules made from the old single text box: one rule per non-empty line.
+    public static func fromLegacyText(_ text: String) -> [CustomRule] {
+        text.split(whereSeparator: \.isNewline)
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .map { CustomRule(text: $0) }
+    }
+}
+
 public struct Settings: Codable, Equatable, Sendable {
     public var enabled = true
     public var provider: ProviderKind = .appleIntelligence
@@ -30,8 +51,8 @@ public struct Settings: Codable, Equatable, Sendable {
     /// Treat unsolicited sales and outreach from strangers as unwanted.
     public var catchColdPitches = true
     public var maxBodyCharacters = 4000
-    /// The person's own rules, added to the instructions.
-    public var customInstructions = ""
+    /// The person's own rules. The ones switched on are added to the instructions.
+    public var customRules: [CustomRule] = []
     /// Addresses or domains that are never judged.
     public var neverSpam: [String] = []
     /// Addresses or domains that are always treated as spam.
@@ -58,7 +79,13 @@ public struct Settings: Codable, Equatable, Sendable {
         sendBody = try c.decodeIfPresent(Bool.self, forKey: .sendBody) ?? d.sendBody
         catchColdPitches = try c.decodeIfPresent(Bool.self, forKey: .catchColdPitches) ?? d.catchColdPitches
         maxBodyCharacters = try c.decodeIfPresent(Int.self, forKey: .maxBodyCharacters) ?? d.maxBodyCharacters
-        customInstructions = try c.decodeIfPresent(String.self, forKey: .customInstructions) ?? d.customInstructions
+        if let rules = try c.decodeIfPresent([CustomRule].self, forKey: .customRules) {
+            customRules = rules
+        } else {
+            // Settings saved before 0.1.7 kept every rule in one text box.
+            let legacy = try decoder.container(keyedBy: LegacyKeys.self)
+            customRules = CustomRule.fromLegacyText(try legacy.decodeIfPresent(String.self, forKey: .customInstructions) ?? "")
+        }
         neverSpam = try c.decodeIfPresent([String].self, forKey: .neverSpam) ?? d.neverSpam
         alwaysSpam = try c.decodeIfPresent([String].self, forKey: .alwaysSpam) ?? d.alwaysSpam
         fallbackEnabled = try c.decodeIfPresent(Bool.self, forKey: .fallbackEnabled) ?? d.fallbackEnabled
@@ -67,6 +94,17 @@ public struct Settings: Codable, Equatable, Sendable {
         fallbackModel = try c.decodeIfPresent(String.self, forKey: .fallbackModel) ?? d.fallbackModel
         cliTool = try c.decodeIfPresent(CLITool.self, forKey: .cliTool) ?? d.cliTool
         fallbackCLITool = try c.decodeIfPresent(CLITool.self, forKey: .fallbackCLITool) ?? d.fallbackCLITool
+    }
+
+    private enum LegacyKeys: String, CodingKey {
+        case customInstructions
+    }
+
+    /// The rules that are switched on, trimmed, without empty ones.
+    public var activeRules: [String] {
+        customRules.filter(\.enabled)
+            .map { $0.text.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
     }
 
     /// These settings with the fallback model in place of the main one. Nil when no fallback is set.
