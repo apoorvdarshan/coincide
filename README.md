@@ -10,41 +10,52 @@
   <a href="https://www.producthunt.com/posts/coincide-2">Product Hunt</a>
 </p>
 
-An open-source spam filter for Apple Mail on macOS. A Mail extension hands each new message to a language model, which decides whether it is spam or phishing, and Coincide moves it to Junk. It works with every account in Mail, because Mail itself does the moving.
+Coincide filters spam, scams, phishing and optional cold sales pitches across your Apple Mail accounts. It runs on **macOS 26 or later** and can use Apple Intelligence entirely on your Mac. Each decision comes with a short reason you can review in **Activity**.
 
-You choose the model:
-
-- **Apple Intelligence**, on your Mac. Free, no key, and no email leaves the Mac.
-- **A local model** through Ollama, LM Studio or any OpenAI-compatible server on your Mac or network.
-- **Your own API key** for OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or any other OpenAI-compatible service.
-- **A command-line tool you already use**: Claude Code, Codex or OpenCode, with its own sign-in and no key to enter.
-
-> **Status: early.** The classifiers, the app and the extension build and are covered by unit tests, and Apple Intelligence has been checked against sample messages. The extension has not yet been run for long inside Mail, so check Junk and the Activity page while you get used to it.
-
-## How it works
-
-1. Mail downloads a message and calls the extension.
-2. Senders on your Never Spam or Always Spam list are decided at once.
-3. Otherwise the model gets the sender, recipients, subject, a few headers and, unless you turn it off, the message text.
-4. Coincide adds facts it checked in code: a well-known name on an unrelated domain, failed sender checks, links that lead elsewhere, a faked "Re:". The model answers `legitimate`, `cold_pitch`, `spam`, `scam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
-5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
-
-If the model fails, is slow or gives an unreadable answer, the fallback model is asked, if you set one. If that fails too, the message stays in the Inbox. Every decision is listed on the app's Activity page, which stays on your Mac.
-
-## Requirements
-
-- macOS 26 or later.
-- Apple Intelligence needs an Apple silicon Mac with it turned on in System Settings. The other models work without it.
+> **Early release:** The app, extension and classifiers build and have unit test coverage. Apple Intelligence has been checked against sample messages, but the extension has had limited long-term use inside Mail. Start with **Watch Only** and check Junk regularly once you turn on automatic moves.
 
 ## Install
 
-Website: https://coincide.dev
+[Download Coincide.dmg](https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg) and drag Coincide to Applications, or install with Homebrew:
 
-- **Download:** [Coincide.dmg](https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg), then drag Coincide to Applications.
-- **Homebrew:** `brew install --cask apoorvdarshan/tap/coincide`
-- **npm:** `npm install -g coincide-mail`
+```sh
+brew install --cask apoorvdarshan/tap/coincide
+```
 
-All three install the same app, signed with Developer ID and notarized by Apple. Then in Mail choose **Mail > Settings > Extensions** and select **Coincide**.
+You can also use [npm](npm/README.md): `npm install -g coincide-mail`. All three methods install the same Developer ID–signed, Apple-notarized app.
+
+## Try it before moving mail
+
+1. Open Coincide and choose a model under **Model**. For Apple Intelligence, you need an Apple silicon Mac with Apple Intelligence enabled in System Settings.
+2. Open **Test**, select **Phishing**, then press **⌘ Return**. Compare the verdict and reason with **A friend**. You can also open an `.eml` file or paste **View → Message → Raw Source** from Mail. Tests use your selected model and never move messages.
+3. In **Rules**, switch from the default **Move to Junk** to **Watch Only**. Coincide will flag unwanted messages orange and leave them in your Inbox.
+4. In Apple Mail, choose **Mail → Settings → Extensions** and select **Coincide**. Keep Mail running. Review the results in **Activity** before switching back to **Move to Junk**.
+
+![Coincide Overview showing filtering status and recent decisions in dark mode](website/public/shots/overview-dark.png)
+
+## Choose a model
+
+| Option | What you need |
+| --- | --- |
+| Apple Intelligence | Apple silicon with Apple Intelligence enabled. Free, on-device, no API key. |
+| Local server | Ollama, LM Studio or another OpenAI-compatible server on your Mac or network. |
+| Hosted service | Your own API key for OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek or another OpenAI-compatible service. |
+| [Command-line tool](#command-line-tools) | Claude Code, Codex or OpenCode installed and signed in. Keep Coincide running. |
+
+To keep mail on your Mac, choose an on-device model and leave the fallback unset or use another on-device model. A hosted fallback can receive a message when the first model fails. See [Privacy](#privacy).
+
+## How it works
+
+When Mail downloads a new Inbox message, the extension checks **Never Spam** and **Always Spam** first. A matching address takes precedence over its domain, and a match skips the model entirely.
+
+For other messages, Coincide checks signals such as failed sender authentication, misleading links, a familiar brand on an unrelated domain or a “Re:” subject without an actual reply. It sends these facts with the message details to the model. The prompt treats email as untrusted data. The model returns a verdict and a one-sentence reason; Coincide decides what to ask Mail to do.
+
+| Verdict | Action |
+| --- | --- |
+| `legitimate` | Keep in the Inbox. |
+| `cold_pitch` | Keep if you allow cold pitches; otherwise treat as unwanted. |
+| `spam`, `scam`, `phishing` | Move to that account’s Junk mailbox, or flag orange in Watch Only. |
+| No usable answer | Try the optional fallback once. If there’s still no verdict, keep the message in the Inbox. |
 
 ## Build from source
 
@@ -79,19 +90,19 @@ cd Packages/CoincideCore
 swift test
 ```
 
-To judge raw `.eml` files with Apple Intelligence from the command line:
+From the same directory, compare a mock invoice scam with a regular receipt using Apple Intelligence:
 
 ```sh
-swift run coincide-check message.eml
+swift run coincide-check ../../Samples/bad-07-invoice.eml ../../Samples/ok-03-receipt.eml
 ```
 
-`Samples/` holds made-up emails for checking a model: `bad-` files should be caught and `ok-` files kept.
+The checker prints the verdict, elapsed time and reason for each file. To try the full [sample set](Samples/), pass `../../Samples/*.eml` instead. The emails are fictional: `bad-` files should be caught and `ok-` files kept.
 
 ## Privacy
 
 - Coincide has no server, account or analytics.
 - With Apple Intelligence or a local model, mail stays on your Mac or your network.
-- With a hosted service, each new Inbox message's sender, recipients, subject and headers are sent to the address you entered, plus its text unless you turn that off. What happens to it there is up to that service.
+- With a hosted service, the provider receives the sender, recipients, subject, selected headers and checked facts for each message it evaluates. You can limit or disable message text under **Rules**. Attachments are excluded. What happens to it there is up to that service.
 - Plain `http` is accepted only for this Mac and `.local` names. Anything else must be `https`.
 - API keys are stored in a file only your user can read, inside the app's group container. They are sent only in request headers.
 
@@ -107,7 +118,7 @@ Coincide can judge mail with Claude Code, Codex or OpenCode if one is installed 
 
 The app updates itself from the GitHub releases, on by default. A download is checked against GitHub's SHA-256 for the file, must be signed by the same Developer ID and accepted by Gatekeeper, and is swapped in after the app quits, with the old version put back if that fails.
 
-The app is for settings and history; Mail filters whether or not it is open. By default it opens at login in the background, keeps running when its window is closed, and leaves the Dock while the window is closed. A menu bar icon is optional. The app is not sandboxed, so that it can ask macOS whether the extension is switched on in Mail. The extension, which is what reads mail, is sandboxed.
+The app is for settings and history; Mail can filter while Coincide is closed unless you use a command-line tool. By default it opens at login in the background, keeps running when its window is closed, and leaves the Dock while the window is closed. A menu bar icon is optional. The app is not sandboxed, so that it can ask macOS whether the extension is switched on in Mail. The extension, which is what reads mail, is sandboxed.
 
 ## Known limits
 
@@ -119,7 +130,7 @@ The app is for settings and history; Mail filters whether or not it is open. By 
 ## Layout
 
 - `Packages/CoincideCore`: settings, prompt, model backends, email parsing, the decision engine, and tests.
-- `App`: the SwiftUI app (Overview, Activity, Model, Rules, General, Test, About).
+- `App`: the SwiftUI app (Overview, Activity, Model, Rules, General, Test, Support, About).
 - `Extension`: the Mail extension.
 - `Samples`: test emails.
 - `website`: the site at coincide.dev. `python3 website/build.py` writes the pages.
