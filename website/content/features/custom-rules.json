@@ -13,6 +13,10 @@
       "html": "<p>These are illustrations of the idea. Write yours to fit your own mail.</p><ul><li><em>I run a podcast. Guest pitches are welcome, sponsorship offers are not.</em></li><li><em>I am hiring a designer this month. Keep mail from designers sending portfolios.</em></li><li><em>Mail about my open-source project is always wanted, even from strangers.</em></li><li><em>I never buy mailing lists. Treat any offer of leads or contact lists as unwanted.</em></li></ul><p>Rules work in both directions. They can keep mail the model would otherwise catch, or catch mail it would otherwise keep.</p>"
     },
     {
+      "h2": "One rule at a time, each with a switch",
+      "html": "<p>Type a rule and click Add, and it joins a list. Each rule in the list has its own on/off switch, so you can pause one without deleting it, for example while you are hiring or running a promotion, then switch it back on later. Only the rules that are switched on are sent to the model. You can edit a rule in place or remove it.</p>"
+    },
+    {
       "h2": "Rules or sender lists?",
       "html": "<p>The Rules page has two ways to steer Coincide, and they suit different problems.</p><table><thead><tr><th>Use</th><th>When</th></tr></thead><tbody><tr><td>Your own rules</td><td>You care about a kind of mail, whoever sends it.</td></tr><tr><td><a href=\"/features/sender-lists\">Never Spam and Always Spam</a></td><td>You care about a specific address or domain, whatever it sends.</td></tr></tbody></table><p>If one company keeps writing, list it. If a whole category keeps arriving from new senders each time, write a rule.</p>"
     },

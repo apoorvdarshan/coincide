@@ -48,7 +48,7 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 
 ## The app
 - Pages: Overview (on/off switch, linked-to-Mail status, counts for the last 7 days, recent decisions), Activity (every decision with its reason; search and filters; add a sender to Never Spam or Always Spam), Model, Rules, General, Test, Support, About.
-- Rules: Move to Junk or Watch Only; cold pitches on or off; your own rules in plain sentences; Never Spam and Always Spam lists of addresses or domains (an address wins over its domain); whether to send message text.
+- Rules: Move to Junk or Watch Only; cold pitches on or off; your own rules in plain sentences, kept as a list where each rule is added on its own and has an on/off switch (a rule switched off is not sent to the model); Never Spam and Always Spam lists of addresses or domains (an address wins over its domain); whether to send message text.
 - Test page: paste a message's raw source or open an .eml file and see the verdict. Nothing is moved.
 - General: appearance (System, Light, Dark); open at login (on by default, starts in the background); optional menu bar icon; Dock icon shows while the window is open; automatic updates (on by default).
 - Updates: the app updates itself from its GitHub releases. It learns of a new version from a small file on coincide.dev (falling back to GitHub), and the download always comes from the GitHub release. A download is checked against a SHA-256 checksum, must be signed by the same Developer ID and accepted by Gatekeeper, and is swapped in after the app quits.
