@@ -14,7 +14,7 @@
     },
     {
       "h2": "Newsletters you no longer want",
-      "html": "<p>An older personal address often collects subscriptions you did sign up for once and no longer read. Coincide does not unsubscribe you, and a model will usually see those as legitimate.</p><p>You have two tools for them. Add the sender's address or whole domain to Always Spam, from the Activity page or under Rules. Or write a rule of your own in a plain sentence describing what you do not want. An address on a list wins over its domain, so you can block a domain and still allow one address from it. See <a href=\"/features/sender-lists\">Never Spam and Always Spam</a>.</p>"
+      "html": "<p>An older personal address often collects subscriptions you did sign up for once and no longer read. A model will usually see those as legitimate. In Scan Mail, choose Subscriptions only to find old lists. In Subscriptions you can request removal from supported lists.</p><p>To filter them instead, you have two options. Add the sender's address or whole domain to Always Spam, from the Activity page or under Rules. Or write a rule of your own in a plain sentence describing what you do not want. An address on a list wins over its domain, so you can block a domain and still allow one address from it. See <a href=\"/features/sender-lists\">Never Spam and Always Spam</a>.</p>"
     },
     {
       "h2": "Where the mail ends up",
@@ -32,7 +32,7 @@
     },
     {
       "q": "Can Coincide unsubscribe me from old newsletters?",
-      "a": "No. It does not unsubscribe, delete or reply. You can add a sender or domain to Always Spam so its mail goes to Junk."
+      "a": "Yes, for supported one-click lists after you confirm. You can add a sender or domain to Always Spam so its mail goes to Junk."
     }
   ],
   "related": [

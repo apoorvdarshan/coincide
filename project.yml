@@ -21,7 +21,11 @@ targets:
   Coincide:
     type: application
     platform: macOS
-    sources: [App]
+    sources:
+      - path: App
+        excludes: [ScanMail.js]
+      - path: App/ScanMail.js
+        buildPhase: resources
     dependencies:
       - package: CoincideCore
       - target: CoincideMailExtension
@@ -45,14 +49,14 @@ targets:
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         NSLocalNetworkUsageDescription: Coincide connects to a model server on your Mac or local network when you choose one.
-        NSAppleEventsUsageDescription: Coincide looks at which messages you moved into or out of Junk, to learn from your corrections. It reads only where messages are, not what they say.
+        NSAppleEventsUsageDescription: Coincide checks folders for optional corrections. When you start a scan, it reads the selected messages in Mail and applies only the changes you confirm.
     entitlements:
       path: App/Coincide.entitlements
       properties:
         # Lets Coincide ask Mail where messages are, for learning from your corrections.
         com.apple.security.automation.apple-events: true
         # The app is not sandboxed so it can ask macOS whether the Mail extension is switched on.
-        # The extension, which is what reads mail, stays sandboxed.
+        # The incoming mail extension stays sandboxed.
         com.apple.security.app-sandbox: false
         com.apple.security.application-groups:
           - $(DEVELOPMENT_TEAM).$(COINCIDE_BUNDLE_ID)

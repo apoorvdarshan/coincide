@@ -44,6 +44,8 @@ final class AppModel {
     var toolsChecked = false
 
     var page: Page = .overview
+    let scan = MailScan()
+    let lists = SubscriptionModel()
 
     var settings: CoincideCore.Settings {
         didSet {

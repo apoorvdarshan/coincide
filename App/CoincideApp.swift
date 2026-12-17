@@ -120,7 +120,7 @@ struct MenuBarContent: View {
 }
 
 enum Page: String, CaseIterable, Identifiable {
-    case overview, activity, model, rules, general, test, support, about
+    case overview, activity, scan, subscriptions, model, rules, general, test, support, about
 
     var id: String { rawValue }
 
@@ -128,6 +128,8 @@ enum Page: String, CaseIterable, Identifiable {
         switch self {
         case .overview: "Overview"
         case .activity: "Activity"
+        case .scan: "Scan Mail"
+        case .subscriptions: "Subscriptions"
         case .model: "Model"
         case .rules: "Rules"
         case .general: "General"
@@ -141,6 +143,8 @@ enum Page: String, CaseIterable, Identifiable {
         switch self {
         case .overview: "shield.lefthalf.filled"
         case .activity: "clock.arrow.circlepath"
+        case .scan: "tray.full"
+        case .subscriptions: "newspaper"
         case .model: "cpu"
         case .rules: "slider.horizontal.3"
         case .general: "gearshape"
@@ -159,7 +163,7 @@ struct RootView: View {
         NavigationSplitView {
             List(selection: $model.page) {
                 Section {
-                    ForEach([Page.overview, .activity]) { page in
+                    ForEach([Page.overview, .activity, .scan, .subscriptions]) { page in
                         sidebarRow(page)
                     }
                 }
@@ -184,6 +188,8 @@ struct RootView: View {
                 switch model.page {
                 case .overview: OverviewView()
                 case .activity: ActivityView()
+                case .scan: ScanView(scan: model.scan)
+                case .subscriptions: SubscriptionsView(lists: model.lists)
                 case .model: ModelView()
                 case .rules: RulesView()
                 case .general: GeneralView()

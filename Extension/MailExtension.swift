@@ -24,7 +24,7 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
     /// Mail fetches these before calling us. They tell a model a lot about bulk and forged mail.
     var requiredHeaders: [String] {
         ["reply-to", "return-path", "authentication-results", "received-spf", "list-unsubscribe",
-         "precedence", "x-spam-status", "x-spam-flag", "x-mailer", "message-id", "in-reply-to", "references"]
+         "list-id", "list-unsubscribe-post", "delivered-to", "precedence", "x-spam-status", "x-spam-flag", "x-mailer", "message-id", "in-reply-to", "references"]
     }
 
     func decideAction(for message: MEMessage, completionHandler: @escaping (MEMessageActionDecision?) -> Void) {
@@ -44,6 +44,14 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
         Task {
             let decision = await engine.evaluate(email)
             history.append(decision.entry)
+            if let key = MailIdentity.key(email) {
+                do {
+                    let store = try ReviewStore(directory: directory)
+                    try store.record(email, key: key, received: decision.entry.date, verdict: decision.entry.verdict)
+                } catch {
+                    NSLog("Coincide: could not record message for scan deduplication and subscriptions.")
+                }
+            }
             switch decision.outcome {
             case .keep:
                 completionHandler(nil)

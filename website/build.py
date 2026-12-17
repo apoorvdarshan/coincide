@@ -12,7 +12,7 @@ import hashlib
 # Changes whenever the stylesheet or script does, so browsers never pair new pages with old styles.
 ASSET = hashlib.sha256((OUT / "styles.css").read_bytes() + (OUT / "site.js").read_bytes()).hexdigest()[:10]
 UPDATED = "December 5, 2026"
-PRIVACY_UPDATED = "December 15, 2026"
+PRIVACY_UPDATED = "December 17, 2026"
 
 ICONS = {
     "bin": '<path d="M4 7h16M9 7V5h6v2m-8 0 1 12h8l1-12" />',
@@ -353,11 +353,11 @@ privacy = f"""
 <h2>The short version</h2>
 <ul>
 <li><strong>The app collects nothing.</strong> Coincide has no account, no server of ours and no analytics. We never see your mail, your settings or your keys.</li>
-<li><strong>Your mail goes only where you send it.</strong> The model you pick is the only thing that reads a message, and you choose whether that model runs on your Mac or somewhere else.</li>
+<li><strong>Your mail goes only where you send it.</strong> You choose where the model runs. Coincide only contacts mailing lists when you approve an unsubscribe request.</li>
 </ul>
 
 <h2>What the model sees</h2>
-<p>For each new message in your Inbox, Coincide gives the chosen model the sender, the recipients, the subject, a few delivery headers and, unless you turn it off under Rules, the first part of the message text. Attachments are never sent.</p>
+<p>For new Inbox mail and messages you choose to scan for junk, Coincide gives the chosen model the sender, the recipients, the subject, a few delivery headers and, unless you turn it off under Rules, the first part of the message text. Attachments are never sent.</p>
 <ul>
 <li><strong>Apple Intelligence:</strong> the message is judged on your Mac. Nothing leaves it.</li>
 <li><strong>Ollama, LM Studio or another server on your Mac or network:</strong> the message goes to that server and no further.</li>
@@ -365,18 +365,24 @@ privacy = f"""
 <li><strong>A command-line tool</strong> (Claude Code, Codex or OpenCode): the message is passed to that tool on your Mac, which sends it wherever that tool normally sends its work.</li>
 </ul>
 
+<h2>Scanning older mail</h2>
+<p>Scanning starts only when you ask. Choose folders and dates in Scan Mail. With your permission, Coincide asks Apple Mail for matching messages. The Subscriptions only option reads headers locally without using a model. A junk scan uses your current model and fallback settings and can incur provider charges. Coincide shows a preview before applying any moves or flags.</p>
+<p>Your rules and up to 25 recent corrections (sender, subject and your choice) also guide the model. If you enable learning from Mail, Coincide periodically checks recent message IDs in Inbox and Junk to detect corrections.</p>
+
 <h2>What stays on your Mac</h2>
 <ul>
 <li><strong>Settings and your own rules.</strong></li>
 <li><strong>API keys</strong>, in a file only your user account can read. They are sent only to the service they belong to.</li>
-<li><strong>Activity:</strong> the sender, subject, verdict and reason for the most recent messages checked. You can clear it at any time.</li>
+<li><strong>Activity:</strong> the sender, subject, message ID, verdict and reason for recent incoming messages. You can clear this history separately.</li>
+<li><strong>Scan and subscription records:</strong> hashed message identifiers for duplicate checks, delivery dates, sender, recipient, list and message identifiers, eligible unsubscribe links, protection choices and request history. These stay until you choose Clear Records under Subscriptions. Scan previews last until a new scan or app restart. The scan database does not store message bodies.</li>
 </ul>
 <p>All of this lives in the app's own folder on your Mac. Deleting the app's data removes it.</p>
 
 <h2>Network connections Coincide makes</h2>
 <ul>
 <li>To the model you chose, to judge mail and to list its models when you click Connect.</li>
-<li>Nothing else. The app does not check in with us.</li>
+<li>After your confirmation, to each selected mailing list over HTTPS. The unsubscribe link can identify your subscription and the sender can see your IP address. An accepted request does not guarantee delivery has stopped.</li>
+<li>To coincide.dev and GitHub for app updates.</li>
 </ul>
 
 <h2>This website</h2>

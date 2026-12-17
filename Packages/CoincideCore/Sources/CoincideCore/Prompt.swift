@@ -71,7 +71,8 @@ public enum Prompt {
         lines.append("Subject: \(clip(email.subject, 400))")
         for name in headerOrder {
             if let value = email.headers[name], !value.isEmpty {
-                lines.append("\(name): \(clip(value, 400))")
+                // The link may contain a personal unsubscribe token.
+                lines.append(name == "list-unsubscribe" ? "list-unsubscribe: present" : "\(name): \(clip(value, 400))")
             }
         }
         let signals = EmailSignals.describe(email)

@@ -22,7 +22,7 @@
     },
     {
       "h2": "Checking its work",
-      "html": "<p>Cold pitches are the verdict where taste matters most, so check the first days closely. The <a href=\"/features/activity-log\">Activity page</a> shows each decision with a one-sentence reason. <a href=\"/features/watch-only\">Watch Only mode</a> flags unwanted mail orange and moves nothing, which lets you see what would be caught before anything leaves the Inbox.</p><p>Coincide does not reply to senders or unsubscribe you from their lists. It only moves the message.</p>"
+      "html": "<p>Cold pitches are the verdict where taste matters most, so check the first days closely. The <a href=\"/features/activity-log\">Activity page</a> shows each decision with a one-sentence reason. <a href=\"/features/watch-only\">Watch Only mode</a> flags unwanted mail orange and moves nothing, which lets you see what would be caught before anything leaves the Inbox.</p><p>Filtering a pitch does not reply to the sender or unsubscribe you. Unsubscribe requests require separate confirmation in Subscriptions.</p>"
     }
   ],
   "faq": [

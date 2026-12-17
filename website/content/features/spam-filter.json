@@ -14,7 +14,7 @@
     },
     {
       "h2": "What stays in your Inbox",
-      "html": "<p>Bulk mail is not automatically spam. Newsletters and promotions you plausibly signed up for count as legitimate. So do receipts, account and security notices from services you use, personal mail and replies in a conversation.</p><p>If a newsletter you want keeps landing in Junk, add its address or domain to <a href=\"/features/sender-lists\">Never Spam</a>. If one you do not want keeps getting through, add it to Always Spam. Coincide does not unsubscribe you from anything and does not delete mail. It only moves messages to Junk.</p>"
+      "html": "<p>Bulk mail is not automatically spam. Newsletters and promotions you plausibly signed up for count as legitimate. So do receipts, account and security notices from services you use, personal mail and replies in a conversation.</p><p>If a newsletter you want keeps landing in Junk, add its address or domain to <a href=\"/features/sender-lists\">Never Spam</a>. If one you do not want keeps getting through, add it to Always Spam. Filtering moves unwanted messages to Junk. To leave a supported list, review and confirm a request in Subscriptions.</p>"
     },
     {
       "h2": "When the model cannot answer",
@@ -28,7 +28,7 @@
   "faq": [
     {
       "q": "Does Coincide delete spam?",
-      "a": "No. It tells Mail to move unwanted mail to that account's Junk mailbox. It does not delete mail, unsubscribe you or reply to senders."
+      "a": "No. It tells Mail to move unwanted mail to that account's Junk mailbox. It does not delete mail, unsubscribe you automatically or reply to senders."
     },
     {
       "q": "Will it move newsletters I signed up for?",

@@ -16,6 +16,7 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Equatable {
     public var verdict: VerdictKind?
     public var reason: String
     public var action: ActionTaken
+    public var isCaught: Bool { action == .movedToJunk || action == .flagged }
     public var source: String
     public var seconds: Double
     /// The message's Message-ID, normalized, so the app can find it in Mail later.

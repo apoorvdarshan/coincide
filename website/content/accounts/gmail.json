@@ -22,7 +22,7 @@
     },
     {
       "h2": "What to remember",
-      "html": "<ul><li>Filtering happens on the Mac, and Mail must be running there.</li><li>Mail that arrives while the Mac is asleep may not be offered to the extension. That is a Mail limit.</li><li>Coincide does not delete mail, unsubscribe you or reply to anyone.</li></ul>"
+      "html": "<ul><li>Filtering happens on the Mac, and Mail must be running there.</li><li>Mail that arrives while the Mac is asleep may not be offered to the extension. That is a Mail limit.</li><li>Coincide does not delete mail, unsubscribe you automatically or reply to anyone.</li></ul>"
     }
   ],
   "faq": [

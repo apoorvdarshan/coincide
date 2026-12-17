@@ -34,7 +34,7 @@
 		<true/>
 	</dict>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>Coincide looks at which messages you moved into or out of Junk, to learn from your corrections. It reads only where messages are, not what they say.</string>
+	<string>Coincide checks folders for optional corrections. When you start a scan, it reads the selected messages in Mail and applies only the changes you confirm.</string>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>Coincide connects to a model server on your Mac or local network when you choose one.</string>
 </dict>

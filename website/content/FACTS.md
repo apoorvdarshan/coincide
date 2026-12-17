@@ -47,7 +47,7 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 - Sender, recipients, subject, a few delivery headers, the code-checked facts, and (unless switched off under Rules) the first part of the message text, up to a length the person sets (default 4,000 characters). Attachments are never sent.
 
 ## The app
-- Pages: Overview (on/off switch, linked-to-Mail status, counts for the last 7 days, recent decisions), Activity (every decision with its reason; search and filters; add a sender to Never Spam or Always Spam), Model, Rules, General, Test, Support, About.
+- Pages: Overview (on/off switch, linked-to-Mail status, counts for the last 7 days, recent decisions), Activity (every decision with its reason; search and filters; add a sender to Never Spam or Always Spam), Scan Mail, Subscriptions, Model, Rules, General, Test, Support, About.
 - Rules: Move to Junk or Watch Only; cold pitches on or off; your own rules in plain sentences, kept as a list where each rule is added on its own and has an on/off switch (a rule switched off is not sent to the model); Never Spam and Always Spam lists of addresses or domains (an address wins over its domain); whether to send message text.
 - Test page: paste a message's raw source or open an .eml file and see the verdict. Nothing is moved.
 - General: appearance (System, Light, Dark); open at login (on by default, starts in the background); optional menu bar icon; Dock icon shows while the window is open; automatic updates (on by default).
@@ -58,7 +58,9 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 - No account, no server of Coincide's, no analytics. Settings, API keys and history stay on the Mac. API keys are stored in a file only the person's user account can read.
 - That is the app. The website, coincide.dev, uses Cloudflare Web Analytics (no cookies, nothing stored on the device, totals only) and a footer visitor counter. Never say the website has no analytics.
 - With a hosted service, what happens to the mail there is governed by that service.
-- The app is not sandboxed, so it can ask macOS whether the extension is on and run command-line tools. The Mail extension, the only part that reads mail, is sandboxed.
+- The app is not sandboxed, so it can ask macOS whether the extension is on and run command-line tools. The incoming Mail extension is sandboxed.
+- Scan Mail runs only on request. Select folders, dates, sender and unread status. Review and confirm changes. Watch Only suggests orange flags. Subscriptions only uses headers locally.
+- Subscriptions detects list headers in incoming and manually scanned mail. Users can protect lists and confirm single or bulk one-click unsubscribe requests. Only eligible first-party HTTPS endpoints are contacted. Clear Records removes subscription and scan records.
 
 ## Install
 - Download: https://github.com/apoorvdarshan/coincide/releases/latest/download/Coincide.dmg, drag to Applications.
@@ -70,9 +72,10 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 ## Not true / do not claim
 - No iPhone or iPad app. No Windows or Linux. No Outlook-app or Gmail-web support (only Apple Mail on the Mac).
 - No accuracy percentage, no "blocks 99%". No claim of being the best or fastest.
-- It does not unsubscribe you, delete mail, or reply to senders.
+- It never unsubscribes automatically, deletes mail or replies to senders.
 - It learns from your corrections without being retrained. On a message in Activity, choose Should Be Spam or Should Be Kept. The newest corrections (up to 25) are shown to the model as examples each time it judges mail, so it judges similar mail your way. A correction does not move the message itself; move it in Mail yourself. Corrections are listed on the Rules page under "Learning from your corrections" and can be removed one by one.
-- Optional, off by default: "Learn from what I do in Mail" on the Rules page. When it is on, moving a message Coincide judged into or out of Junk in Mail counts as a correction. Coincide looks every 30 minutes while it runs, at the last 3 days of mail, and Mail asks once for permission. If Mail's own junk filter is on, its moves count too. Sender lists and rules remain the most direct way to steer it.- API keys are not in the Keychain.
+- Optional, off by default: "Learn from what I do in Mail" on the Rules page. When it is on, moving a message Coincide judged into or out of Junk in Mail counts as a correction. Coincide looks every 30 minutes while it runs, at the last 3 days of mail, and Mail asks once for permission. If Mail's own junk filter is on, its moves count too. Sender lists and rules remain the most direct way to steer it.
+- API keys are not in the Keychain.
 - Coincide is not affiliated with Apple or any model provider.
 - The license is not yet chosen; say "open source" and link the repository, do not name a license.
 

@@ -306,8 +306,6 @@ extension HistoryEntry {
     }
 
     var senderAddress: String { SenderRules.bareAddress(sender) }
-
-    var isCaught: Bool { action == .movedToJunk || action == .flagged }
 }
 
 extension VerdictKind {
