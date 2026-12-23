@@ -1,9 +1,13 @@
 {
   "title": "Changelog - Coincide",
-  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.2.0.",
+  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.3.0.",
   "h1": "Changelog",
   "lede": "Every release of Coincide, newest first. The app updates itself by default, so you most likely already have the latest version.",
   "sections": [
+    {
+      "h2": "0.3.0 (December 24, 2026)",
+      "html": "<ul><li><strong>Move a message out of Junk and Coincide remembers.</strong> When you move a message it junked back to your Inbox in Mail, mail from that address is kept from then on. To stop anyone faking the address, this only counts when the message proves it is really from there. The addresses are listed on the Rules page under Moved out of Junk, and you can remove any of them.</li><li><strong>Learn from what I do in Mail is now on by default.</strong> Mail asks once for permission. If you used 0.1.8 or 0.2.0, your saved setting stays as it was, so check it on the Rules page.</li><li><strong>Much lighter on Mail.</strong> Coincide now looks only in Junk, which is quick, and reads your Inbox only after a message has left Junk.</li></ul>"
+    },
     {
       "h2": "0.2.0 (December 17, 2026)",
       "html": "<ul><li><strong>Scan Mail.</strong> Check older messages for junk when you choose. Pick folders and dates, filter by sender or unread status, and pause or cancel at any time. Review and confirm suggested moves or flags before Coincide changes anything. Hosted models may charge for scans.</li><li><strong>Subscriptions.</strong> See how often lists send you mail, protect the ones you like and request removal from one or several supported lists. You confirm each batch before Coincide contacts the senders. Choose Subscriptions only in Scan Mail to find older lists using headers on your Mac without calling a model. Thanks to patrickstigler for both suggestions.</li></ul>"

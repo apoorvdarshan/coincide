@@ -32,7 +32,7 @@
     },
     {
       "q": "Does Coincide learn when I mark a message as junk?",
-      "a": "It can. Turn on \"Learn from what I do in Mail\" on the Rules page. It is off by default. When it is on, moving a message Coincide judged into or out of Junk in Mail counts as a correction. If Mail's own junk filter is on, its moves count too. Coincide looks every 30 minutes while it runs, and Mail asks once for permission. You can also correct a message in Activity with Should Be Spam or Should Be Kept. Your own rules and the Never Spam and Always Spam lists are still the most direct way to steer it."
+      "a": "Yes. \"Learn from what I do in Mail\" on the Rules page is on by default. Move a message Coincide junked back to your Inbox, and mail from that exact address is kept from then on, as long as the message proves it is really from there. Move a message into Junk, and similar mail is judged your way. Mail asks once for permission. If Mail's own junk filter is on, its moves count too. You can also correct a message in Activity with Should Be Spam or Should Be Kept, and use your own rules and the Never Spam and Always Spam lists."
     }
   ],
   "related": ["features/checked-facts", "features/watch-only", "guides/first-week", "guides/turn-on-in-mail"]

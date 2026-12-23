@@ -32,7 +32,7 @@
     },
     {
       "q": "Does Coincide learn when I move mail out of Junk?",
-      "a": "Only if you switch it on. \"Learn from what I do in Mail\" on the Rules page is off by default. When it is on, moving a message Coincide judged out of Junk counts as a correction. You can also choose Should Be Kept on the message in Activity. The most direct fix is still to add the sender to Never Spam or write a rule."
+      "a": "Yes. Moving a message Coincide junked back to your Inbox keeps mail from that address from then on and counts as a correction, so similar mail is judged your way. \"Learn from what I do in Mail\" on the Rules page turns this off. You can also choose Should Be Kept on the message in Activity. The most direct fix is still to add the sender to Never Spam or write a rule."
     }
   ],
   "related": ["features/custom-rules", "features/sender-lists", "features/test-an-email", "guides/rescue-mail-from-junk"]

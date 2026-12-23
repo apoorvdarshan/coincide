@@ -86,7 +86,9 @@ public struct FilterEngine: Sendable {
             let (outcome, action) = unwantedOutcome()
             return Decision(outcome: outcome, entry: entry(.spam, "Sender is on your Always Spam list.", action, "Always Spam"))
         case nil:
-            break
+            if settings.allowedFromJunk.contains(email.senderAddress), EmailSignals.isVerifiedSender(email) {
+                return Decision(outcome: .keep, entry: entry(.legitimate, "You moved mail from this sender out of Junk, and this message really is from them.", .kept, "Moved out of Junk"))
+            }
         }
         var source = ClassifierFactory.sourceName(for: settings)
         let started = Date()

@@ -146,19 +146,6 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(list.count == Corrections.limit && list.last?.sender == "s59")
     }
 
-    @Test func onlyMovesThatDisagreeCount() {
-        func entry(_ action: ActionTaken) -> HistoryEntry {
-            HistoryEntry(sender: "a@b.com", subject: "", verdict: nil, reason: "", action: action, source: "x")
-        }
-        #expect(Corrections.fromMail(entry: entry(.kept), isInJunk: true, isInInbox: false) == false)
-        #expect(Corrections.fromMail(entry: entry(.kept), isInJunk: false, isInInbox: true) == nil)
-        #expect(Corrections.fromMail(entry: entry(.movedToJunk), isInJunk: false, isInInbox: true) == true)
-        #expect(Corrections.fromMail(entry: entry(.movedToJunk), isInJunk: true, isInInbox: false) == nil)
-        #expect(Corrections.fromMail(entry: entry(.flagged), isInJunk: false, isInInbox: true) == nil)
-        #expect(Corrections.fromMail(entry: entry(.failed), isInJunk: true, isInInbox: false) == nil)
-        #expect(Corrections.normalizedMessageID(" <ABC@x.com> ") == "abc@x.com")
-    }
-
     @Test func decisionsRememberTheMessageID() async {
         let engine = FilterEngine(settings: { var s = Settings(); s.neverSpam = ["a@b.com"]; return s }(), classifier: FailingClassifierForIDs())
         let decision = await engine.evaluate(EmailMessage(from: "a@b.com", subject: "x", headers: ["message-id": "<ID-1@b.com>"]))

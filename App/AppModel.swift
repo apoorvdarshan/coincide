@@ -87,6 +87,8 @@ final class AppModel {
     var mailLearningProblem: String?
     var isCheckingMail = false
     var lastMailCheck: Date?
+    @ObservationIgnored private lazy var mailMoves = MailMoves(handled: Self.savedIDs("mailLearningHandled"),
+                                                               seenInJunk: Self.savedIDs("mailLearningSeenInJunk"))
 
     /// Whether macOS opens Coincide when you log in. On by default, set once on first launch.
     var openAtLogin = false {
@@ -347,6 +349,7 @@ final class AppModel {
         guard !entry.isEmpty else { return }
         settings.neverSpam.removeAll { $0.lowercased() == entry }
         settings.alwaysSpam.removeAll { $0.lowercased() == entry }
+        settings.allowedFromJunk.removeAll { $0 == entry }
         switch list {
         case .never: settings.neverSpam.append(entry)
         case .always: settings.alwaysSpam.append(entry)
@@ -361,76 +364,93 @@ final class AppModel {
 
     func correct(_ entry: HistoryEntry, wanted: Bool) {
         settings.corrections = Corrections.adding(Correction(entry: entry, wanted: wanted, origin: .app), to: settings.corrections)
+        if !wanted { settings.allowedFromJunk.removeAll { $0 == entry.senderAddress } }
     }
 
     func removeCorrection(_ id: Correction.ID) {
-        if let entryID = settings.corrections.first(where: { $0.id == id })?.entryID {
+        guard let correction = settings.corrections.first(where: { $0.id == id }) else { return }
+        if let entryID = correction.entryID {
             // So the next look in Mail does not add it straight back.
-            markHandled(entryID)
+            mailMoves.handled.insert(entryID)
+            saveMailMoves()
         }
-        settings.corrections.removeAll { $0.id == id }
+        var changed = settings
+        changed.corrections.removeAll { $0.id == id }
+        if correction.origin == .mail, correction.wanted {
+            changed.allowedFromJunk.removeAll { $0 == SenderRules.bareAddress(correction.sender) }
+        }
+        settings = changed
     }
 
-    /// Decisions already turned into a correction from Mail, or removed by the person, so they are not added again.
-    private var handledEntries: Set<String> {
-        Set(UserDefaults.standard.stringArray(forKey: "mailLearningHandled") ?? [])
+    private static func savedIDs(_ key: String) -> Set<UUID> {
+        Set((UserDefaults.standard.stringArray(forKey: key) ?? []).compactMap(UUID.init))
     }
 
-    private func markHandled(_ id: UUID) {
-        var list = UserDefaults.standard.stringArray(forKey: "mailLearningHandled") ?? []
-        guard !list.contains(id.uuidString) else { return }
-        list.append(id.uuidString)
-        UserDefaults.standard.set(Array(list.suffix(2000)), forKey: "mailLearningHandled")
+    /// Only decisions still in Activity matter, so older ones are dropped.
+    private func saveMailMoves() {
+        let current = Set(history.load().map(\.id))
+        UserDefaults.standard.set(mailMoves.handled.intersection(current).map(\.uuidString), forKey: "mailLearningHandled")
+        UserDefaults.standard.set(mailMoves.seenInJunk.intersection(current).map(\.uuidString), forKey: "mailLearningSeenInJunk")
     }
 
-    /// Looks in Mail every 30 minutes while the setting is on.
+    /// Looks in Junk every five minutes while the setting is on, and sooner after Coincide moves something
+    /// there, so a message moved back soon after is still noticed.
     private func watchMail() async {
         while !Task.isCancelled {
-            await checkMailMoves()
-            try? await Task.sleep(for: .seconds(30 * 60))
+            refresh()
+            let isDue = lastMailCheck.map { Date().timeIntervalSince($0) >= 5 * 60 } ?? true
+            let justMoved = entries.filter { $0.date > Date().addingTimeInterval(-15 * 60) }
+            if isDue || mailMoves.isWaitingForJunk(justMoved) { await checkMailMoves() }
+            try? await Task.sleep(for: .seconds(60))
         }
     }
 
     /// How far back moves in Mail are looked for.
     static let mailLearningDays = 3
 
-    /// Finds decisions the person reversed in Mail and saves them as corrections.
+    /// Finds decisions the person reversed in Mail and learns from them.
     func checkMailMoves() async {
         guard settings.learnFromMail, !isCheckingMail, MailLocations.isMailRunning else { return }
-        refresh()
-        let cutoff = Date().addingTimeInterval(-Double(Self.mailLearningDays) * 24 * 3600)
-        let handled = handledEntries
-        let candidates = entries.filter {
-            $0.date >= cutoff && $0.messageID != nil && ($0.action == .kept || $0.action == .movedToJunk)
-                && correction(for: $0) == nil && !handled.contains($0.id.uuidString)
-        }
-        guard !candidates.isEmpty else {
+        let days = Self.mailLearningDays
+        let cutoff = Date().addingTimeInterval(-Double(days) * 24 * 3600)
+        let recent = entries.filter { $0.date >= cutoff && $0.messageID != nil && ($0.action == .kept || $0.action == .movedToJunk) }
+        guard !recent.isEmpty else {
             lastMailCheck = Date()
             return
         }
         isCheckingMail = true
-        defer { isCheckingMail = false }
-        let days = Self.mailLearningDays
-        let result = await Task.detached(priority: .utility) { MailLocations.fetch(days: days) }.value
-        lastMailCheck = Date()
+        defer {
+            isCheckingMail = false
+            lastMailCheck = Date()
+        }
+        guard let junk = await find(.junk, days: days) else { return }
+        var needsInbox = false
+        learn { needsInbox = $0.look(inJunk: junk, entries: recent, settings: &$1) }
+        guard needsInbox, let inbox = await find(.inbox, days: days) else { return }
+        learn { $0.look(inInbox: inbox, junk: junk, entries: recent, settings: &$1) }
+    }
+
+    private func find(_ folder: MailLocations.Folder, days: Int) async -> Set<String>? {
+        let result = await Task.detached(priority: .utility) { MailLocations.fetch(folder, days: days) }.value
+        // The switch may have been turned off while Mail was answering.
+        guard settings.learnFromMail else { return nil }
         switch result {
+        case .success(let found):
+            mailLearningProblem = nil
+            return found
         case .failure(.notAllowed):
             mailLearningProblem = "Coincide is not allowed to look in Mail. Turn it on in System Settings > Privacy & Security > Automation > Coincide > Mail."
         case .failure(.failed(let message)):
             mailLearningProblem = message.isEmpty ? "Mail did not answer." : message
-        case .success(let found):
-            mailLearningProblem = nil
-            guard settings.learnFromMail else { return }
-            var list = settings.corrections
-            for entry in candidates {
-                guard let id = entry.messageID,
-                      let wanted = Corrections.fromMail(entry: entry, isInJunk: found.junk.contains(id), isInInbox: found.inbox.contains(id))
-                else { continue }
-                list = Corrections.adding(Correction(entry: entry, wanted: wanted, origin: .mail), to: list)
-                markHandled(entry.id)
-            }
-            if list != settings.corrections { settings.corrections = list }
         }
+        return nil
+    }
+
+    private func learn(_ work: (inout MailMoves, inout CoincideCore.Settings) -> Void) {
+        var changed = settings
+        work(&mailMoves, &changed)
+        settings = changed
+        saveMailMoves()
     }
 
     /// Judges one email with the current settings. Nothing is moved.

@@ -2,12 +2,12 @@ import AppKit
 import CoincideCore
 import Foundation
 
-/// Asks Mail which recent messages are in Junk and which are in the Inbox, by their Message-ID.
+/// Asks Mail which recent messages are in Junk or in the Inbox, by their Message-ID.
 /// Mail asks the person once whether Coincide may do this.
 enum MailLocations {
-    struct Result: Sendable {
-        var junk: Set<String>
-        var inbox: Set<String>
+    enum Folder: String, Sendable {
+        case junk = "junk mailbox"
+        case inbox
     }
 
     enum Failure: Error, Sendable {
@@ -19,23 +19,23 @@ enum MailLocations {
         !NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.mail").isEmpty
     }
 
-    private static func script(days: Int) -> String {
+    /// Without its own timeout, Mail gives up on a large Inbox after two minutes.
+    private static func script(_ folder: Folder, days: Int, timeout: TimeInterval) -> String {
         """
         set cutoff to (current date) - \(days) * days
-        tell application "Mail"
-            set j to message id of (messages of junk mailbox whose date received > cutoff)
-            set i to message id of (messages of inbox whose date received > cutoff)
-        end tell
+        with timeout of \(Int(timeout)) seconds
+            tell application "Mail" to set found to message id of (messages of \(folder.rawValue) whose date received > cutoff)
+        end timeout
         set AppleScript's text item delimiters to linefeed
-        return "JUNK" & linefeed & (j as text) & linefeed & "INBOX" & linefeed & (i as text)
+        return found as text
         """
     }
 
-    /// Runs on a background thread. Large mailboxes can take a minute.
-    static func fetch(days: Int, timeout: TimeInterval = 240) -> Swift.Result<Result, Failure> {
+    /// Runs on a background thread. Junk is quick. A large Inbox can take a minute or more.
+    static func fetch(_ folder: Folder, days: Int, timeout: TimeInterval = 240) -> Swift.Result<Set<String>, Failure> {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-        process.arguments = ["-e", script(days: days)]
+        process.arguments = ["-e", script(folder, days: days, timeout: timeout)]
         let out = Pipe()
         let err = Pipe()
         process.standardOutput = out
@@ -70,17 +70,7 @@ enum MailLocations {
         return .success(parse(String(decoding: output, as: UTF8.self)))
     }
 
-    static func parse(_ text: String) -> Result {
-        var result = Result(junk: [], inbox: [])
-        var inJunk = true
-        for raw in text.split(whereSeparator: \.isNewline) {
-            let line = String(raw)
-            if line == "JUNK" { inJunk = true; continue }
-            if line == "INBOX" { inJunk = false; continue }
-            let id = Corrections.normalizedMessageID(line)
-            guard !id.isEmpty else { continue }
-            if inJunk { result.junk.insert(id) } else { result.inbox.insert(id) }
-        }
-        return result
+    static func parse(_ text: String) -> Set<String> {
+        Set(text.split(whereSeparator: \.isNewline).map { Corrections.normalizedMessageID(String($0)) }.filter { !$0.isEmpty })
     }
 }

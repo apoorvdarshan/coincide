@@ -14,7 +14,7 @@
     },
     {
       "h2": "Stop it happening again",
-      "html": "<p>Moving a message out of Junk fixes that one message. For next time, choose Should Be Kept on it in Activity, and Coincide judges similar mail your way. If you turn on Learn from what I do in Mail on the Rules page, moving it out of Junk in Mail counts as that correction by itself. For the most direct fix, pick the one that matches the cause:</p><ul><li><strong>You trust this sender.</strong> In Activity, add the sender to Never Spam. You can list an address or a whole domain, and an address wins over its domain.</li><li><strong>You want this kind of mail.</strong> Write a rule in a plain sentence on the Rules page. See <a href=\"/guides/write-rules\">how to write rules</a>.</li><li><strong>It was a cold pitch and you want pitches.</strong> Switch off catching cold pitches on the Rules page. Spam, scams and phishing are still caught.</li></ul>"
+      "html": "<p>Coincide notices when you move a message it junked back to your Inbox. From then on it keeps mail from that exact address, as long as the message proves it is really from there. This can take a few minutes, and Mail has to be open. You can see and remove those addresses on the Rules page under Moved out of Junk.</p><p>To cover more than that one address, pick the fix that matches the cause:</p><ul><li><strong>You trust this sender.</strong> In Activity, add the sender to Never Spam. You can list an address or a whole domain, and an address wins over its domain.</li><li><strong>You want this kind of mail.</strong> Write a rule in a plain sentence on the Rules page. See <a href=\"/guides/write-rules\">how to write rules</a>.</li><li><strong>It was a cold pitch and you want pitches.</strong> Switch off catching cold pitches on the Rules page. Spam, scams and phishing are still caught.</li></ul>"
     },
     {
       "h2": "Check that the fix works",
@@ -32,7 +32,7 @@
     },
     {
       "q": "Will Coincide remember that I moved the message back?",
-      "a": "Only if you turn on Learn from what I do in Mail on the Rules page. It is off by default. You can also choose Should Be Kept on the message in Activity. The most direct fix is still to add the sender to Never Spam or write a rule."
+      "a": "Yes. Coincide keeps mail from that address from then on and shows the message to the model as an example. Learn from what I do in Mail on the Rules page turns this off. You can also choose Should Be Kept on the message in Activity. The most direct fix is still to add the sender to Never Spam or write a rule."
     }
   ],
   "related": ["features/sender-lists", "features/activity-log", "guides/write-rules", "features/watch-only"]

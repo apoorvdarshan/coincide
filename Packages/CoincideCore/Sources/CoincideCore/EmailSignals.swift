@@ -73,6 +73,36 @@ public enum EmailSignals {
         )
     }
 
+    /// Whether the receiving server confirmed that the address in From is real: DMARC passed, or DKIM passed
+    /// for the sender's own domain. SPF alone is not enough, because it can pass for a different domain.
+    static func isVerifiedSender(_ email: EmailMessage) -> Bool {
+        let sender = site(domain(of: email.from))
+        guard !sender.isEmpty, var header = email.headers["authentication-results"]?.lowercased() else { return false }
+        // Comments can quote text the sender chose, so they never count as results.
+        while let comment = header.range(of: "\\([^()]*\\)", options: .regularExpression) {
+            header.replaceSubrange(comment, with: " ")
+        }
+        func value(_ name: String, in result: String) -> String? {
+            guard let range = result.range(of: "(?<=\\s\(NSRegularExpression.escapedPattern(for: name))=)[^\\s,]+", options: .regularExpression) else { return nil }
+            return result[range].trimmingCharacters(in: CharacterSet(charactersIn: "\"'"))
+        }
+        let results = header.split(separator: ";").map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+        func outcomes(_ method: String) -> [(outcome: String, result: String)] {
+            results.filter { $0.hasPrefix(method + "=") }.map {
+                (String($0.dropFirst(method.count + 1).prefix { $0.isLetter }), $0)
+            }
+        }
+        let dmarc = outcomes("dmarc")
+        if dmarc.contains(where: { $0.outcome == "fail" }) { return false }
+        if !dmarc.isEmpty, dmarc.allSatisfy({ $0.outcome == "pass" && value("header.from", in: $0.result).map(site) ?? sender == sender }) {
+            return true
+        }
+        return outcomes("dkim").contains { outcome, result in
+            guard outcome == "pass", let signer = value("header.d", in: result) ?? value("header.i", in: result) else { return false }
+            return site(signer.split(separator: "@").last.map(String.init) ?? "") == sender
+        }
+    }
+
     static func displayName(_ from: String) -> String {
         guard let open = from.lastIndex(of: "<") else { return "" }
         return from[..<open].trimmingCharacters(in: CharacterSet(charactersIn: " \"'")).lowercased()

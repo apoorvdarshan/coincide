@@ -24,7 +24,7 @@ You choose the model:
 ## How it works
 
 1. Mail downloads a message and calls the extension.
-2. Senders on your Never Spam or Always Spam list are decided at once.
+2. Senders on your Never Spam or Always Spam list are decided at once. So are addresses whose mail you moved out of Junk, when the message proves it is really from them.
 3. Otherwise the model gets the sender, recipients, subject, a few headers and, unless you turn it off, the message text.
 4. Coincide adds facts it checked in code: a well-known name on an unrelated domain, failed sender checks, links that lead elsewhere, a faked "Re:". The model answers `legitimate`, `cold_pitch`, `spam`, `scam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
 5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
@@ -113,7 +113,7 @@ The app is for settings and history; Mail filters whether or not it is open. By 
 
 - Mac only, and Mail must be running. Mail on iPhone has no extensions, though it sees the result once the Mac moves a message.
 - Mail calls the extension as it downloads a message. Mail that arrives while the Mac sleeps may not be offered to it.
-- No model is perfect. Look in Junk now and then, and add senders you trust to Never Spam.
+- No model is perfect. Look in Junk now and then. Move a wanted message back to your Inbox and Coincide keeps mail from that address from then on.
 - API keys are not in the Keychain yet.
 
 ## Layout

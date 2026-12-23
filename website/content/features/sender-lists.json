@@ -14,7 +14,7 @@
     },
     {
       "h2": "Adding a sender from Activity",
-      "html": "<p>You do not have to type addresses. The <a href=\"/features/activity-log\">Activity page</a> shows every decision Coincide has made, and you can add a sender to Never Spam or Always Spam from there. This is the quickest fix when you find a wanted message in Junk or a pitch that stayed in the Inbox.</p><p>Coincide also learns from your corrections. On a message in Activity, choose Should Be Spam or Should Be Kept, and it judges similar mail your way. Dragging a message out of Junk in Mail counts as a correction only if you turn on Learn from what I do in Mail on the Rules page. Adding the sender to a list is still the most direct fix.</p>"
+      "html": "<p>You do not have to type addresses. The <a href=\"/features/activity-log\">Activity page</a> shows every decision Coincide has made, and you can add a sender to Never Spam or Always Spam from there. This is the quickest fix when you find a wanted message in Junk or a pitch that stayed in the Inbox.</p><p>Coincide also learns from your corrections. On a message in Activity, choose Should Be Spam or Should Be Kept, and it judges similar mail your way. If you move a message Coincide junked back to your Inbox in Mail, it keeps mail from that address from then on. Those addresses are listed on the Rules page under Moved out of Junk, where you can remove them.</p>"
     },
     {
       "h2": "Take care with Never Spam",
@@ -32,7 +32,7 @@
     },
     {
       "q": "Does moving a message out of Junk add the sender to Never Spam?",
-      "a": "No. Add the sender yourself, from the Activity page or the Rules page. If Learn from what I do in Mail is on, moving a message Coincide judged out of Junk counts as a correction, so it judges similar mail your way. It does not add the sender to a list."
+      "a": "Almost. The exact address goes on its own list, Moved out of Junk, on the Rules page. Mail from it is kept as long as the message proves it is really from there, with a DMARC pass or a DKIM signature from the sender's own domain. If it does not, the model decides as usual. Never Spam has no such check, takes whole domains, and is filled in by you. To switch this off, turn off Learn from what I do in Mail."
     },
     {
       "q": "Does Always Spam block or delete the mail?",

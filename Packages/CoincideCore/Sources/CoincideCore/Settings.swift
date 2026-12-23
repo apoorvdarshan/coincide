@@ -56,7 +56,10 @@ public struct Settings: Codable, Equatable, Sendable {
     /// Emails the person said were judged wrongly, oldest first. Recent ones are shown to the model as examples.
     public var corrections: [Correction] = []
     /// Count moving mail into or out of Junk in Mail as a correction. Read by the app, which asks Mail.
-    public var learnFromMail = false
+    public var learnFromMail = true
+    /// Exact addresses whose mail the person moved out of Junk in Mail. Unlike `neverSpam`, an address here
+    /// only counts when the message proves it really came from there. See `EmailSignals.isVerifiedSender`.
+    public var allowedFromJunk: [String] = []
     /// Addresses or domains that are never judged.
     public var neverSpam: [String] = []
     /// Addresses or domains that are always treated as spam.
@@ -92,6 +95,7 @@ public struct Settings: Codable, Equatable, Sendable {
         }
         corrections = try c.decodeIfPresent([Correction].self, forKey: .corrections) ?? d.corrections
         learnFromMail = try c.decodeIfPresent(Bool.self, forKey: .learnFromMail) ?? d.learnFromMail
+        allowedFromJunk = try c.decodeIfPresent([String].self, forKey: .allowedFromJunk) ?? d.allowedFromJunk
         neverSpam = try c.decodeIfPresent([String].self, forKey: .neverSpam) ?? d.neverSpam
         alwaysSpam = try c.decodeIfPresent([String].self, forKey: .alwaysSpam) ?? d.alwaysSpam
         fallbackEnabled = try c.decodeIfPresent(Bool.self, forKey: .fallbackEnabled) ?? d.fallbackEnabled

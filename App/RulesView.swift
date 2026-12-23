@@ -57,6 +57,9 @@ struct RulesView: View {
                     SenderListEditor(title: "Never Spam", symbol: "checkmark.circle.fill", color: .green, entries: $model.settings.neverSpam)
                     SenderListEditor(title: "Always Spam", symbol: "xmark.circle.fill", color: .red, entries: $model.settings.alwaysSpam)
                 }
+                if !model.settings.allowedFromJunk.isEmpty {
+                    AllowedFromJunkList(entries: $model.settings.allowedFromJunk)
+                }
             }
 
             Group_(title: "What the model sees") {
@@ -115,7 +118,7 @@ struct CorrectionsEditor: View {
         Card(padding: 0) {
             VStack(spacing: 0) {
                 SettingRow(title: "Learn from what I do in Mail",
-                           detail: "When you move a message Coincide judged into or out of Junk, that counts as a correction. Coincide looks every 30 minutes while it runs, and Mail asks once for permission. If Mail's own junk filter is on, its moves count too.",
+                           detail: "Move a message from Junk to your Inbox, and Coincide keeps mail from that address from then on. Move one into Junk, and it learns that mail like it is unwanted. Mail asks once for permission. If Mail's own junk filter is on, its moves count too.",
                            isOn: $model.settings.learnFromMail)
                 if model.settings.learnFromMail {
                     HStack(spacing: 8) {
@@ -126,6 +129,7 @@ struct CorrectionsEditor: View {
                         }
                         Spacer()
                         Button(model.isCheckingMail ? "Looking…" : "Look Now") {
+                            model.refresh()
                             Task { await model.checkMailMoves() }
                         }
                         .disabled(model.isCheckingMail)
@@ -230,6 +234,36 @@ struct CustomRulesEditor: View {
         guard !text.isEmpty else { return }
         rules.append(CustomRule(text: text))
         draft = ""
+    }
+}
+
+/// Addresses the person rescued from Junk in Mail, each removable.
+struct AllowedFromJunkList: View {
+    @Binding var entries: [String]
+
+    var body: some View {
+        Card(padding: 14) {
+            VStack(alignment: .leading, spacing: 10) {
+                Label("Moved out of Junk", systemImage: "tray.and.arrow.up.fill")
+                    .font(.headline)
+                    .foregroundStyle(.green)
+                Text("You moved mail from these addresses out of Junk, so it is kept when the message proves it is really from them. Otherwise the model decides.")
+                    .font(.callout)
+                    .foregroundStyle(.secondary)
+                ForEach(entries.reversed(), id: \.self) { entry in
+                    HStack {
+                        Text(entry).lineLimit(1).truncationMode(.middle)
+                        Spacer()
+                        Button("Remove \(entry)", systemImage: "minus.circle.fill") {
+                            entries.removeAll { $0 == entry }
+                        }
+                        .labelStyle(.iconOnly)
+                        .buttonStyle(.plain)
+                        .foregroundStyle(.tertiary)
+                    }
+                }
+            }
+        }
     }
 }
 
