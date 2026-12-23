@@ -13,67 +13,81 @@ struct MailMovesTests {
         HistoryEntry(sender: sender, subject: "Hi", verdict: nil, reason: "", action: action, source: "x", messageID: id)
     }
 
+    private let spot = JunkSpot(account: "A", received: Date(timeIntervalSince1970: 1_000))
+
     @Test func movingOutOfJunkAllowsThatAddress() {
         let entries = [entry(.movedToJunk)]
         var moves = MailMoves(), settings = Settings()
         #expect(moves.isWaitingForJunk(entries))
-        let first = moves.look(inJunk: ["1@x"], entries: entries, settings: &settings)
-        #expect(!first && !moves.isWaitingForJunk(entries) && settings == Settings())
+        let first = moves.look(inJunk: ["1@x": spot], entries: entries, settings: &settings)
+        #expect(first.isEmpty && !moves.isWaitingForJunk(entries) && settings == Settings())
         // Survives a restart of the app.
         moves = MailMoves(handled: moves.handled, seenInJunk: moves.seenInJunk)
-        let left = moves.look(inJunk: [], entries: entries, settings: &settings)
-        #expect(left)
-        moves.look(inInbox: ["1@x"], junk: [], entries: entries, settings: &settings)
+        let left = moves.look(inJunk: [:], entries: entries, settings: &settings)
+        #expect(left == [.init(entryID: entries[0].id, messageID: "1@x", spot: spot)])
+        moves.finish(left[0], inInbox: true, entries: entries, settings: &settings)
         #expect(settings.allowedFromJunk == ["ann@shop.example"])
         #expect(settings.corrections.map(\.wanted) == [true] && settings.corrections[0].origin == .mail)
         #expect(settings.neverSpam.isEmpty)
-        // Once learned, the Inbox is not read again for it.
-        let again = moves.look(inJunk: [], entries: entries, settings: &settings)
-        #expect(!again)
+        // Once learned, it is not looked for again.
+        let again = moves.look(inJunk: [:], entries: entries, settings: &settings)
+        #expect(again.isEmpty)
     }
 
-    @Test func aMessageMailNeverJunkedDoesNotCount() {
+    @Test func onlyMailSeenInJunkIsLookedFor() {
         let entries = [entry(.movedToJunk)]
         var moves = MailMoves(), settings = Settings()
-        let needsInbox = moves.look(inJunk: [], entries: entries, settings: &settings)
-        moves.look(inInbox: ["1@x"], junk: [], entries: entries, settings: &settings)
-        #expect(!needsInbox && settings == Settings())
-    }
-
-    @Test func aCopyStillInJunkDoesNotCount() {
-        let entries = [entry(.movedToJunk)]
-        var moves = MailMoves(), settings = Settings()
-        _ = moves.look(inJunk: ["1@x"], entries: entries, settings: &settings)
-        moves.look(inInbox: ["1@x"], junk: ["1@x"], entries: entries, settings: &settings)
-        #expect(settings == Settings())
+        let neverThere = moves.look(inJunk: [:], entries: entries, settings: &settings)
+        _ = moves.look(inJunk: ["1@x": spot], entries: entries, settings: &settings)
+        let stillThere = moves.look(inJunk: ["1@x": spot], entries: entries, settings: &settings)
+        #expect(neverThere.isEmpty && stillThere.isEmpty && settings == Settings())
     }
 
     @Test func deletedMailStopsBeingLookedFor() {
         let entries = [entry(.movedToJunk)]
         var moves = MailMoves(), settings = Settings()
-        _ = moves.look(inJunk: ["1@x"], entries: entries, settings: &settings)
-        var reads = 0
-        for _ in 0..<10 where moves.look(inJunk: [], entries: entries, settings: &settings) {
-            reads += 1
-            moves.look(inInbox: [], junk: [], entries: entries, settings: &settings)
+        _ = moves.look(inJunk: ["1@x": spot], entries: entries, settings: &settings)
+        var searches = 0
+        for _ in 0..<10 {
+            for search in moves.look(inJunk: [:], entries: entries, settings: &settings) {
+                searches += 1
+                moves.finish(search, inInbox: false, entries: entries, settings: &settings)
+            }
         }
-        #expect(reads == MailMoves.patience && settings == Settings())
+        #expect(searches == MailMoves.patience && settings == Settings())
+    }
+
+    @Test func emptyingJunkIsWorkedThroughAFewAtATime() {
+        let entries = (0..<12).map { entry(.movedToJunk, id: "\($0)@x") }
+        var moves = MailMoves(), settings = Settings()
+        _ = moves.look(inJunk: Dictionary(uniqueKeysWithValues: (0..<12).map { ("\($0)@x", spot) }), entries: entries, settings: &settings)
+        var rounds: [Int] = []
+        while rounds.count < 20 {
+            let searches = moves.look(inJunk: [:], entries: entries, settings: &settings)
+            if searches.isEmpty { break }
+            rounds.append(searches.count)
+            for search in searches { moves.finish(search, inInbox: false, entries: entries, settings: &settings) }
+        }
+        #expect(rounds.max() == MailMoves.searchLimit && rounds.reduce(0, +) == 12 * MailMoves.patience)
+        #expect(moves.handled.count == 12 && settings == Settings())
     }
 
     @Test func activityCorrectionThenMovingStillAllowsTheSender() {
         let junked = entry(.movedToJunk)
         var moves = MailMoves(), settings = Settings()
         settings.corrections = [Correction(entry: junked, wanted: true, origin: .app)]
-        _ = moves.look(inJunk: ["1@x"], entries: [junked], settings: &settings)
-        moves.look(inInbox: ["1@x"], junk: [], entries: [junked], settings: &settings)
+        _ = moves.look(inJunk: ["1@x": spot], entries: [junked], settings: &settings)
+        for search in moves.look(inJunk: [:], entries: [junked], settings: &settings) {
+            moves.finish(search, inInbox: true, entries: [junked], settings: &settings)
+        }
         #expect(settings.allowedFromJunk == ["ann@shop.example"] && settings.corrections.count == 1)
     }
 
     @Test func movingIntoJunkTakesTheAddressBack() {
         var moves = MailMoves(), settings = Settings()
         settings.allowedFromJunk = ["ann@shop.example", "bob@shop.example"]
-        let needsInbox = moves.look(inJunk: ["2@x", "3@x"], entries: [entry(.kept, id: "2@x"), entry(.failed, id: "3@x")], settings: &settings)
-        #expect(!needsInbox && settings.allowedFromJunk == ["bob@shop.example"])
+        let searches = moves.look(inJunk: ["2@x": spot, "3@x": spot], entries: [entry(.kept, id: "2@x"), entry(.failed, id: "3@x")], settings: &settings)
+        #expect(searches.isEmpty && settings.allowedFromJunk == ["bob@shop.example"])
         #expect(settings.corrections.map(\.wanted) == [false])
     }
 

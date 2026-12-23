@@ -367,7 +367,7 @@ privacy = f"""
 
 <h2>Scanning older mail</h2>
 <p>Scanning starts only when you ask. Choose folders and dates in Scan Mail. With your permission, Coincide asks Apple Mail for matching messages. The Subscriptions only option reads headers locally without using a model. A junk scan uses your current model and fallback settings and can incur provider charges. Coincide shows a preview before applying any moves or flags.</p>
-<p>Your rules and up to 25 recent corrections (sender, subject and your choice) also guide the model. Learn from what I do in Mail is on by default. With your permission, Coincide asks Apple Mail every few minutes for the IDs of recent messages in Junk, and of those in your Inbox when a message has left Junk, to notice what you moved. This happens on your Mac. Addresses you moved out of Junk are saved on your Mac, and you can remove them or turn this off on the Rules page.</p>
+<p>Your rules and up to 25 recent corrections (sender, subject and your choice) also guide the model. Learn from what I do in Mail is on by default. With your permission, Coincide asks Apple Mail every few minutes for the IDs and dates of recent messages in Junk. When a message has left Junk, it looks for that message in the Inbox of the same account, to notice what you moved. This happens on your Mac. Addresses you moved out of Junk are saved on your Mac, and you can remove them or turn this off on the Rules page.</p>
 
 <h2>What stays on your Mac</h2>
 <ul>

@@ -87,8 +87,9 @@ final class AppModel {
     var mailLearningProblem: String?
     var isCheckingMail = false
     var lastMailCheck: Date?
-    @ObservationIgnored private lazy var mailMoves = MailMoves(handled: Self.savedIDs("mailLearningHandled"),
-                                                               seenInJunk: Self.savedIDs("mailLearningSeenInJunk"))
+    @ObservationIgnored private lazy var mailMoves = Self.savedMailMoves()
+    /// Since when looking in the Inbox has been put off because the Mac is busy.
+    @ObservationIgnored private var inboxWaitingSince: Date?
 
     /// Whether macOS opens Coincide when you log in. On by default, set once on first launch.
     var openAtLogin = false {
@@ -382,15 +383,20 @@ final class AppModel {
         settings = changed
     }
 
-    private static func savedIDs(_ key: String) -> Set<UUID> {
-        Set((UserDefaults.standard.stringArray(forKey: key) ?? []).compactMap(UUID.init))
+    private static func savedMailMoves() -> MailMoves {
+        let defaults = UserDefaults.standard
+        let handled = (defaults.stringArray(forKey: "mailLearningHandled") ?? []).compactMap(UUID.init)
+        let spots = defaults.data(forKey: "mailLearningJunk").flatMap { try? JSONDecoder().decode([UUID: JunkSpot].self, from: $0) }
+        // Kept by 0.3.0, without the account and date.
+        defaults.removeObject(forKey: "mailLearningSeenInJunk")
+        return MailMoves(handled: Set(handled), seenInJunk: spots ?? [:])
     }
 
     /// Only decisions still in Activity matter, so older ones are dropped.
     private func saveMailMoves() {
         let current = Set(history.load().map(\.id))
         UserDefaults.standard.set(mailMoves.handled.intersection(current).map(\.uuidString), forKey: "mailLearningHandled")
-        UserDefaults.standard.set(mailMoves.seenInJunk.intersection(current).map(\.uuidString), forKey: "mailLearningSeenInJunk")
+        UserDefaults.standard.set(try? JSONEncoder().encode(mailMoves.seenInJunk.filter { current.contains($0.key) }), forKey: "mailLearningJunk")
     }
 
     /// Looks in Junk every five minutes while the setting is on, and sooner after Coincide moves something
@@ -423,21 +429,34 @@ final class AppModel {
             isCheckingMail = false
             lastMailCheck = Date()
         }
-        guard let junk = await find(.junk, days: days) else { return }
-        var needsInbox = false
-        learn { needsInbox = $0.look(inJunk: junk, entries: recent, settings: &$1) }
-        guard needsInbox, let inbox = await find(.inbox, days: days) else { return }
-        learn { $0.look(inInbox: inbox, junk: junk, entries: recent, settings: &$1) }
+        guard let junk = await ask({ MailLocations.junk(days: days) }) else { return }
+        var searches: [MailMoves.Search] = []
+        learn { searches = $0.look(inJunk: junk, entries: recent, settings: &$1) }
+        guard !searches.isEmpty else {
+            inboxWaitingSince = nil
+            return
+        }
+        // Finding a message in the Inbox is work for Mail, so it waits while the Mac is busy, but not forever.
+        if MailLocations.isMacBusy {
+            let since = inboxWaitingSince ?? Date()
+            inboxWaitingSince = since
+            if Date().timeIntervalSince(since) < 3600 { return }
+        }
+        inboxWaitingSince = nil
+        for search in searches {
+            guard let inInbox = await ask({ MailLocations.isInInbox(search) }) else { return }
+            learn { $0.finish(search, inInbox: inInbox, entries: recent, settings: &$1) }
+        }
     }
 
-    private func find(_ folder: MailLocations.Folder, days: Int) async -> Set<String>? {
-        let result = await Task.detached(priority: .utility) { MailLocations.fetch(folder, days: days) }.value
+    private func ask<Answer: Sendable>(_ question: @escaping @Sendable () -> Swift.Result<Answer, MailLocations.Failure>) async -> Answer? {
+        let result = await Task.detached(priority: .utility) { question() }.value
         // The switch may have been turned off while Mail was answering.
         guard settings.learnFromMail else { return nil }
         switch result {
-        case .success(let found):
+        case .success(let answer):
             mailLearningProblem = nil
-            return found
+            return answer
         case .failure(.notAllowed):
             mailLearningProblem = "Coincide is not allowed to look in Mail. Turn it on in System Settings > Privacy & Security > Automation > Coincide > Mail."
         case .failure(.failed(let message)):

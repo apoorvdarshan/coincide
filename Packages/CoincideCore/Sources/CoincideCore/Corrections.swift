@@ -55,19 +55,41 @@ public enum Corrections {
         value.trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "<>"))).lowercased()
     }
 }
-/// Works out what the person did in Mail with messages Coincide judged. Reading the Inbox can take Mail over a minute,
-/// so it is only read after a message that was seen in Junk has left it.
+/// Where a message was found in Junk: enough to look for it in the right Inbox later.
+public struct JunkSpot: Codable, Hashable, Sendable {
+    /// Mail's own ID for the account. Empty for mail kept only on this Mac.
+    public var account: String
+    /// Mail lists the newest messages first, so the date says where in the Inbox to look.
+    public var received: Date
+
+    public init(account: String, received: Date) {
+        self.account = account
+        self.received = received
+    }
+}
+
+/// Works out what the person did in Mail with messages Coincide judged. Junk is quick to read. A large Inbox is not,
+/// so it is never read as a whole: only a message that was seen in Junk and has left it is looked for there.
 public struct MailMoves: Sendable {
+    /// A message that has left Junk and may be in the Inbox.
+    public struct Search: Hashable, Sendable {
+        public var entryID: UUID
+        public var messageID: String
+        public var spot: JunkSpot
+    }
+
     /// Decisions that already taught something, or were settled, so they are not used again.
     public var handled: Set<UUID>
     /// Decisions whose message was found in Junk. A message Mail never moved there cannot count as moved out.
-    public var seenInJunk: Set<UUID>
+    public var seenInJunk: [UUID: JunkSpot]
     /// How often a message that left Junk was not in the Inbox either.
     private var missing: [UUID: Int] = [:]
     /// Looks before giving up on a message that was deleted or filed elsewhere.
-    static let patience = 3
+    static let patience = 2
+    /// Searches in one go, so emptying Junk does not keep Mail busy. The rest wait for the next look.
+    static let searchLimit = 5
 
-    public init(handled: Set<UUID> = [], seenInJunk: Set<UUID> = []) {
+    public init(handled: Set<UUID> = [], seenInJunk: [UUID: JunkSpot] = [:]) {
         self.handled = handled
         self.seenInJunk = seenInJunk
     }
@@ -81,39 +103,37 @@ public struct MailMoves: Sendable {
 
     /// True while a message Coincide sent to Junk has not been found there yet.
     public func isWaitingForJunk(_ entries: [HistoryEntry]) -> Bool {
-        open(entries).contains { $0.entry.action == .movedToJunk && !seenInJunk.contains($0.entry.id) }
+        open(entries).contains { $0.entry.action == .movedToJunk && seenInJunk[$0.entry.id] == nil }
     }
 
-    /// Takes what is in Junk now. Returns true when the Inbox has to be read as well.
-    public mutating func look(inJunk junk: Set<String>, entries: [HistoryEntry], settings: inout Settings) -> Bool {
-        var hasLeft = false
+    /// Takes what is in Junk now, by Message-ID. Returns the messages to look for in the Inbox, newest first.
+    public mutating func look(inJunk junk: [String: JunkSpot], entries: [HistoryEntry], settings: inout Settings) -> [Search] {
+        var searches: [Search] = []
         // Oldest first, so the newest correction ends up last.
         for (entry, id) in open(entries).sorted(by: { $0.entry.date < $1.entry.date }) {
-            switch (entry.action, junk.contains(id)) {
-            case (.kept, true):
+            switch (entry.action, junk[id]) {
+            case (.kept, .some):
                 learn(entry, wanted: false, settings: &settings)
-            case (.movedToJunk, true):
-                seenInJunk.insert(entry.id)
+            case (.movedToJunk, .some(let spot)):
+                seenInJunk[entry.id] = spot
                 missing[entry.id] = nil
-            case (.movedToJunk, false):
-                if seenInJunk.contains(entry.id) { hasLeft = true }
+            case (.movedToJunk, nil):
+                if let spot = seenInJunk[entry.id] { searches.append(Search(entryID: entry.id, messageID: id, spot: spot)) }
             default:
                 break
             }
         }
-        return hasLeft
+        return Array(searches.reversed().prefix(Self.searchLimit))
     }
 
-    /// Takes what is in the Inbox, read just after Junk.
-    public mutating func look(inInbox inbox: Set<String>, junk: Set<String>, entries: [HistoryEntry], settings: inout Settings) {
-        for (entry, id) in open(entries).sorted(by: { $0.entry.date < $1.entry.date })
-        where entry.action == .movedToJunk && seenInJunk.contains(entry.id) && !junk.contains(id) {
-            if inbox.contains(id) {
-                learn(entry, wanted: true, settings: &settings)
-            } else {
-                missing[entry.id, default: 0] += 1
-                if missing[entry.id] == Self.patience { handled.insert(entry.id) }
-            }
+    /// Takes the answer to one search.
+    public mutating func finish(_ search: Search, inInbox: Bool, entries: [HistoryEntry], settings: inout Settings) {
+        guard !handled.contains(search.entryID), let entry = entries.first(where: { $0.id == search.entryID }) else { return }
+        if inInbox {
+            learn(entry, wanted: true, settings: &settings)
+        } else {
+            missing[entry.id, default: 0] += 1
+            if missing[entry.id] == Self.patience { handled.insert(entry.id) }
         }
     }
 
