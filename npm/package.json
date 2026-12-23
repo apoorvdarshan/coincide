@@ -18,7 +18,7 @@
     "node": ">=18"
   },
   "coincide": {
-    "sha256": "b06c4817555a34cf2648cab1d9a280f1c9bd6528cb20f97e709aa76155fd5af5"
+    "sha256": "51271024b27043ebc500d1080a7013c601359960537863be2f09d9795069a774"
   },
   "repository": {
     "type": "git",
