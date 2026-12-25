@@ -1,0 +1,38 @@
+{
+  "publish": "2027-01-06",
+  "title": "Is this email a scam? A checklist to print",
+  "description": "Six quick checks for a suspicious email, on one page you can print and give to your parents. Free, with what to do if you clicked.",
+  "h1": "Is this email a scam? A checklist for the fridge",
+  "lede": "Six checks to make before you click anything, on one page. Print it, or send it to someone who clicks everything.",
+  "sections": [
+    {
+      "h2": "Why these six",
+      "html": "<p><strong>The address.</strong> The name on an email can be anything. The part after the @ is much harder to fake. On a phone, tap the name to see it.</p><p><strong>The rush.</strong> A deadline stops you from thinking or asking someone. Real banks and shops give you time.</p><p><strong>Codes and passwords.</strong> A code sent to your phone is a key to your account. Anyone who asks you to read it out is trying to get in.</p><p><strong>Gift cards.</strong> They work like cash and are very hard to get back. That is the only reason anyone asks for them. See <a href=\"/spam/gift-card-scams\">gift card scams</a>.</p><p><strong>The phone number.</strong> Fake <a href=\"/spam/subscription-renewal-scams\">renewal notices</a> want you to call, because a person on the phone is persuasive. Use a number you already have.</p><p><strong>Asking first.</strong> This is the one that matters most. People get caught when they are alone with it and embarrassed. Agree now that asking is always fine.</p>"
+    },
+    {
+      "h2": "If you already clicked",
+      "html": "<ul><li><strong>Only opened the email?</strong> That is usually harmless. Delete it.</li><li><strong>Typed a password?</strong> Change it now on the real site, and anywhere else you used it. Turn on two-step sign-in.</li><li><strong>Gave card or bank details?</strong> Call the bank on the number printed on your card.</li><li><strong>Let someone control your computer?</strong> Disconnect it from the internet, then call someone you trust to look at it. Our page on <a href=\"/spam/tech-support-scams\">tech support scams</a> says more.</li><li><strong>Sent money?</strong> Tell the bank right away. Speed matters more than anything else.</li></ul>"
+    },
+    {
+      "h2": "Setting up a parent's Mac",
+      "html": "<p>If they read email in Apple Mail, <a href=\"/guides/install\">Coincide</a> can check each new message for them. It is free, and moves scams and phishing to Junk with a one-sentence reason. On a Mac with Apple Intelligence it needs no account or key, and no mail leaves the Mac.</p><p>It will miss some, as every filter does. Keep the list on the fridge.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a padlock or https mean a site is safe?",
+      "a": "No. It only means the connection is private. Scam sites have padlocks too."
+    },
+    {
+      "q": "Can a scam email come from the real address of someone I know?",
+      "a": "Yes, if their account was taken over. If the request is odd, call them."
+    }
+  ],
+  "related": [
+    "spam/gift-card-scams",
+    "spam/bank-phishing",
+    "spam/tech-support-scams",
+    "guides/install"
+  ],
+  "widget": true
+}

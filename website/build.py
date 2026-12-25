@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Writes the static pages into public/. Run after changing copy: python3 website/build.py"""
 import datetime
+import json
+import os
 import pathlib
 
 OUT = pathlib.Path(__file__).parent / "public"
 SITE = "https://coincide.dev"
 REPO = "https://github.com/apoorvdarshan/coincide"
 DMG = REPO + "/releases/latest/download/Coincide.dmg"
-TODAY = datetime.date.today().isoformat()
+# SITE_DATE previews the site as it will be on a later day.
+TODAY = os.environ.get("SITE_DATE") or datetime.date.today().isoformat()
 import hashlib
 # Changes whenever the stylesheet or script does, so browsers never pair new pages with old styles.
 ASSET = hashlib.sha256((OUT / "styles.css").read_bytes() + (OUT / "site.js").read_bytes()).hexdigest()[:10]
@@ -42,8 +45,18 @@ SECTIONS = [
     ("spam", "Spam types", "The kinds of unwanted mail, how to spot each, and how Coincide handles it."),
     ("compare", "Compare", "How Coincide differs from other ways to filter mail on a Mac."),
     ("use-cases", "Use cases", "Who Coincide suits, and the settings that fit."),
+    ("extras", "Extras", "A game, a bingo card and things to print."),
     ("blog", "Blog", "Notes from building Coincide."),
 ]
+
+
+def published(section):
+    """The section's page files that are out: a page with a "publish" date stays hidden until that day."""
+    files = sorted((pathlib.Path(__file__).parent / "content" / section).glob("*.json"))
+    return [f for f in files if json.loads(f.read_text()).get("publish", "") <= TODAY]
+
+
+SECTIONS = [s for s in SECTIONS if published(s[0])]
 SECTION_NAMES = {key: name for key, name, _ in SECTIONS}
 PAGES = []  # (path, lastmod) for the sitemap
 
@@ -185,10 +198,11 @@ def model(slug, logo, name):
 
 
 def count(key):
-    return len(list((pathlib.Path(__file__).parent / "content" / key).glob("*.json")))
+    pages = len(published(key))
+    return f"{pages} page" + ("" if pages == 1 else "s")
 
 
-index_links = "".join(f'<a href="/{k}"><strong>{n}</strong><span>{d}</span><em>{count(k)} pages</em></a>' for k, n, d in SECTIONS)
+index_links = "".join(f'<a href="/{k}"><strong>{n}</strong><span>{d}</span><em>{count(k)}</em></a>' for k, n, d in SECTIONS)
 
 home = f"""
 <section class="hero"><div class="wrap">
@@ -441,13 +455,17 @@ page("404", "Page not found - Coincide", "That page does not exist.",
      '<div class="doc"><div class="wrap narrow"><h1>Page not found</h1><p>That page does not exist. <a href="/">Go to the home page.</a></p></div></div>')
 
 # ---- Content pages, one JSON file each (see content/SCHEMA.md) ----
-import json
-
 CONTENT = pathlib.Path(__file__).parent / "content"
 docs = {}
 for file in sorted(CONTENT.rglob("*.json")):
     slug = str(file.relative_to(CONTENT).with_suffix(""))
-    docs[slug] = json.loads(file.read_text())
+    doc = json.loads(file.read_text())
+    if doc.get("publish", "") > TODAY:
+        (OUT / f"{slug}.html").unlink(missing_ok=True)
+        continue
+    if doc.get("widget"):  # hand-written HTML shown above the text, in a file of the same name
+        doc["widget"] = file.with_suffix(".html").read_text()
+    docs[slug] = doc
 
 
 def crumbs_for(slug):
@@ -487,7 +505,7 @@ def render_doc(slug, doc):
 <h1>{esc(doc["h1"])}</h1>
 {meta}
 <p class="lede">{esc(doc["lede"])}</p>
-{body}
+{doc.get("widget", "")}{body}
 {faq_block}
 <div class="cta-box"><div><h3>Try Coincide</h3><p>Free and open source. Requires macOS 26 or later.</p></div>
 <a class="btn primary" href="{DMG}">{icon("download")}Download for Mac</a></div>
@@ -500,6 +518,8 @@ def render_doc(slug, doc):
 for slug, doc in docs.items():
     render_doc(slug, doc)
 
+if not published("extras"):
+    (OUT / "extras.html").unlink(missing_ok=True)
 for key, name, blurb in SECTIONS:
     items = [(slug, d) for slug, d in docs.items() if slug.startswith(key + "/")]
     if not items:

@@ -1,0 +1,37 @@
+{
+  "publish": "2027-01-26",
+  "title": "The periodic table of junk email",
+  "description": "Thirty kinds of junk email in one table, from Quick question to the lost uncle, with a guide to spotting each of the common ones.",
+  "h1": "The periodic table of junk",
+  "lede": "Thirty elements, all unstable. Tap one to read how it works.",
+  "sections": [
+    {
+      "h2": "Cold pitches",
+      "html": "<p>Real people selling real things you never asked about. Harmless, endless.</p><ul><li><strong>Qq, Quick question.</strong> A stranger opens small so you will answer the big ask. <a href=\"/spam/cold-sales-emails\">Read the guide</a>.</li><li><strong>Cb, Circling back.</strong> The follow-up to a message you ignored on purpose. <a href=\"/spam/follow-up-emails\">Read the guide</a>.</li><li><strong>Bu, Bumping this.</strong> The same email again, now at the top. <a href=\"/spam/follow-up-emails\">Read the guide</a>.</li><li><strong>Se, SEO audit.</strong> Your site has 41 errors, found by someone who never opened it. <a href=\"/spam/seo-pitches\">Read the guide</a>.</li><li><strong>Bl, Backlinks.</strong> A swap of links nobody asked for. <a href=\"/spam/guest-post-requests\">Read the guide</a>.</li><li><strong>Gp, Guest post.</strong> A free article for your blog, with their links inside. <a href=\"/spam/guest-post-requests\">Read the guide</a>.</li><li><strong>Mt, 15 minutes?.</strong> A quick call that has a slide deck. <a href=\"/spam/cold-sales-emails\">Read the guide</a>.</li><li><strong>Cf, Close your file?.</strong> A threat to stop emailing you. Tempting. <a href=\"/spam/follow-up-emails\">Read the guide</a>.</li></ul>"
+    },
+    {
+      "h2": "Spam",
+      "html": "<p>Sent in bulk, to everyone, for almost nothing.</p><ul><li><strong>Wi, You have won.</strong> A prize from a draw you never entered. <a href=\"/spam/lottery-and-inheritance-scams\">Read the guide</a>.</li><li><strong>Cr, Crypto Gary.</strong> Double your coins by Friday, says someone you have never met. <a href=\"/spam/crypto-giveaways\">Read the guide</a>.</li><li><strong>So, Sock sale.</strong> You bought once. The emails are forever. <a href=\"/spam/unwanted-newsletters\">Read the guide</a>.</li><li><strong>Lt, Lottery.</strong> Congratulations, please pay to collect. <a href=\"/spam/lottery-and-inheritance-scams\">Read the guide</a>.</li><li><strong>Pi, Miracle pills.</strong> A cure for everything, in bulk.</li><li><strong>Ca, Casino.</strong> Free spins from a site you have never heard of.</li><li><strong>Nl, Mystery news.</strong> A newsletter you never signed up for. <a href=\"/spam/unwanted-newsletters\">Read the guide</a>.</li><li><strong>Gw, Giveaway.</strong> A free phone for the price of your details.</li></ul>"
+    },
+    {
+      "h2": "Phishing",
+      "html": "<p>Pretends to be a company or colleague to get a password, code or card number.</p><ul><li><strong>Ac, Account locked.</strong> A fake warning that sends you to a fake sign-in page. <a href=\"/spam/account-suspended-phishing\">Read the guide</a>.</li><li><strong>Pa, Parcel on hold.</strong> A tiny delivery fee, paid on a page that wants your card. <a href=\"/spam/delivery-phishing\">Read the guide</a>.</li><li><strong>Pw, Password reset.</strong> Your password expires today, unless you type it here. <a href=\"/spam/password-expiry-phishing\">Read the guide</a>.</li><li><strong>Tx, Tax refund.</strong> Money back from the tax office, if you confirm your bank details. <a href=\"/spam/bank-phishing\">Read the guide</a>.</li><li><strong>Dc, Shared doc.</strong> A document you must sign in to see. <a href=\"/spam/shared-document-phishing\">Read the guide</a>.</li><li><strong>Vm, New voicemail.</strong> An attachment pretending to be a missed call.</li><li><strong>Qr, Scan this code.</strong> A square picture that hides a link.</li></ul>"
+    },
+    {
+      "h2": "Scams",
+      "html": "<p>After your money directly, usually with a story.</p><ul><li><strong>Pr, The prince.</strong> A fortune is stuck abroad, and only your fee can free it. <a href=\"/spam/lottery-and-inheritance-scams\">Read the guide</a>.</li><li><strong>In, Fake invoice.</strong> A bill for something you never bought. <a href=\"/spam/fake-invoices\">Read the guide</a>.</li><li><strong>Gc, Gift cards.</strong> Your boss is in a meeting and needs card codes. It is not your boss. <a href=\"/spam/gift-card-scams\">Read the guide</a>.</li><li><strong>Wc, Webcam threat.</strong> They claim they filmed you. They almost never did. <a href=\"/spam/blackmail-emails\">Read the guide</a>.</li><li><strong>Jb, Dream job.</strong> High pay, no interview, and a fee to start. <a href=\"/spam/job-offer-scams\">Read the guide</a>.</li><li><strong>Ih, Lost uncle.</strong> An inheritance from a relative you did not have. <a href=\"/spam/lottery-and-inheritance-scams\">Read the guide</a>.</li><li><strong>Ro, Sudden romance.</strong> Love first, then a money problem.</li></ul>"
+    },
+    {
+      "h2": "Why four groups",
+      "html": "<p>They are the four kinds of unwanted mail <a href=\"/features/spam-filter\">Coincide</a> looks for in Apple Mail. Each message it moves to Junk gets one of these labels and a one-sentence reason, which you can read in <a href=\"/features/activity-log\">Activity</a>. The lines blur in real life: a lottery email can be spam or a scam, depending on what it asks of you.</p>"
+    }
+  ],
+  "faq": [],
+  "related": [
+    "features/spam-filter",
+    "features/activity-log",
+    "spam/lottery-and-inheritance-scams",
+    "spam/cold-sales-emails"
+  ],
+  "widget": true
+}

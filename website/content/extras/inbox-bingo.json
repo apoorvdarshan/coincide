@@ -1,0 +1,38 @@
+{
+  "publish": "2027-01-02",
+  "title": "Inbox bingo: a free card for junk email",
+  "description": "A free bingo card of the lines junk email always uses. Tap it as they arrive, deal a new card, or print one for the office.",
+  "h1": "Inbox bingo",
+  "lede": "Twenty-four lines you will see this month, and one free space you already have. Tap them as they land, or print a card for the office.",
+  "sections": [
+    {
+      "h2": "How to play",
+      "html": "<ol><li>Keep the card open, or print it and find a pen.</li><li>When a line lands in your inbox, mark its square. Close enough counts.</li><li>Five in a row, in any direction, is bingo.</li><li>Playing with others? Press <strong>New card</strong> so each person gets a different order.</li></ol><p>Marks are not saved. Reload the page and you start again, like every Monday.</p>"
+    },
+    {
+      "h2": "Where the lines come from",
+      "html": "<p>Most squares are cold outreach. \"Quick question\", \"Loved your website\" and \"Should I close your file?\" are written to sound like one person wrote to you, and sent to thousands. We have a page on <a href=\"/spam/cold-sales-emails\">cold sales emails</a> and another on <a href=\"/spam/follow-up-emails\">the follow-ups that never end</a>.</p><p>Some are less funny. \"Your account is limited\" and \"Your parcel is on hold\" are common <a href=\"/spam/account-suspended-phishing\">account</a> and <a href=\"/spam/delivery-phishing\">delivery</a> phishing lines, and a \"CEO\" who needs a favor is usually after <a href=\"/spam/gift-card-scams\">gift cards</a>. Mark the square, but do not click the link.</p><p>The rest is ordinary marketing mail you may even have asked for once. For those, the unsubscribe link is the right tool, when you can <a href=\"/spam/unwanted-newsletters\">find it</a>.</p>"
+    },
+    {
+      "h2": "How to lose at this game",
+      "html": "<p>The best score is zero. Coincide is a free Mac app that works inside Apple Mail. A model you choose checks each new message and moves spam, scams, phishing and cold pitches to Junk, with a one-sentence reason for each. Cold pitches have their own switch, in case you like them.</p><p>No model is perfect, so look in Junk now and then. You can also start in <a href=\"/features/watch-only\">Watch Only</a>, which flags mail and moves nothing.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I print the card?",
+      "a": "Yes. Press Print under the card. Only the card is printed."
+    },
+    {
+      "q": "Can I use it at work or in a talk?",
+      "a": "Yes, please do. Keep the coincide.dev line on it if you can."
+    }
+  ],
+  "related": [
+    "spam/cold-sales-emails",
+    "spam/follow-up-emails",
+    "features/cold-pitch-blocker",
+    "features/watch-only"
+  ],
+  "widget": true
+}

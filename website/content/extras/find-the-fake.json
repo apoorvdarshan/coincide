@@ -1,0 +1,38 @@
+{
+  "publish": "2027-01-12",
+  "title": "Find the fake: a look-alike address game",
+  "description": "Spot the fake web address hidden among the real ones. Eight quick rounds, ten seconds each, and the tricks behind every one.",
+  "h1": "Find the fake",
+  "lede": "Scammers buy addresses that look right at a glance. See how many you can catch in ten seconds.",
+  "sections": [
+    {
+      "h2": "The tricks in this game",
+      "html": "<table><thead><tr><th>Trick</th><th>Looks like</th><th>Is really</th></tr></thead><tbody><tr><td>r + n for m</td><td>arnazon.com</td><td>a-r-n-a-z-o-n</td></tr><tr><td>Capital i for L</td><td>paypaI.com</td><td>p-a-y-p-a-i</td></tr><tr><td>Number 1 for L</td><td>goog1e.com</td><td>g-o-o-g-one-e</td></tr><tr><td>Zero for o</td><td>faceb00k.com</td><td>f-a-c-e-b-zero-zero-k</td></tr></tbody></table><p>If you missed a few, that is the point. You read the shape of a word, not its letters. These addresses are here only as examples: do not visit them.</p>"
+    },
+    {
+      "h2": "Real scams rarely need tricks this good",
+      "html": "<p>Most fake addresses do not swap letters at all. They put the real name in the wrong place:</p><ul><li><code>paypal.com.signin.example</code> belongs to signin.example, not PayPal.</li><li><code>apple-support.example</code> is not Apple. Anyone can buy a name with \"apple\" in it.</li></ul><p>To read a link, find the first single slash after the start. The words just before it are the real site. Everything to the left of those can say anything.</p>"
+    },
+    {
+      "h2": "What to do instead of squinting",
+      "html": "<ul><li>Do not follow sign-in links from email. Open the site yourself, or use your bookmark.</li><li>Use a password manager. It fills in your password only on the real site, so if it stays quiet, stop.</li><li>On a Mac, rest the pointer on a link to see where it goes before you click.</li></ul><p>Coincide does part of this for you in Apple Mail. Before a model reads a message, the app <a href=\"/features/checked-facts\">checks facts in code</a>: whether replies go to a different domain, where links lead, and whether an address uses look-alike characters. See also <a href=\"/features/phishing-protection\">phishing protection</a>.</p>"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are the brands in the game involved?",
+      "a": "No. Their names are used only to show how look-alike addresses work."
+    },
+    {
+      "q": "Does the game store anything?",
+      "a": "No. Your score stays on the page and is gone when you leave."
+    }
+  ],
+  "related": [
+    "features/checked-facts",
+    "features/phishing-protection",
+    "spam/account-suspended-phishing",
+    "spam/bank-phishing"
+  ],
+  "widget": true
+}

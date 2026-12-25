@@ -1,0 +1,40 @@
+<style>
+.bingo{background:#ff7a59;color:#1b1b1b;border-radius:20px;padding:22px;margin:32px 0 14px}
+.bingo-top{display:flex;justify-content:space-between;align-items:end;gap:12px;font-weight:800;letter-spacing:-.05em;font-size:clamp(1.9rem,6vw,3.2rem);line-height:1}
+.bingo-top small{font-size:.95rem;letter-spacing:-.01em;line-height:1.15;text-align:right}
+.bingo-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#1b1b1b;padding:4px;border-radius:12px;margin-top:16px}
+.bingo-grid button{aspect-ratio:1;border:0;background:#fff8ee;color:#1b1b1b;font:700 clamp(.54rem,1.9vw,.9rem)/1.12 var(--sans);letter-spacing:-.02em;padding:4px;cursor:pointer;text-wrap:balance;position:relative;overflow-wrap:anywhere}
+.bingo-grid button[aria-pressed=true]{padding:0 14%}
+.bingo-grid button.free{background:#ffe066}
+.bingo-grid button[aria-pressed=true]::after{content:"";position:absolute;inset:5%;border:clamp(2px,.6vw,5px) solid #1e54e6;border-radius:48% 52% 50% 50%;rotate:-6deg}
+.bingo-foot{font-weight:700;margin-top:14px;min-height:1.6em}
+.widget-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+@media print{@page{margin:12mm}html,body{background:#fff!important}header.site,footer.site,.skip,.related,.doc .wrap>:not(.bingo){display:none!important}.doc{padding:0}.bingo{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}#bingo-say{visibility:hidden}}
+</style>
+<div class="bingo"><div class="bingo-top"><span>Inbox bingo</span><small>2027 edition<br>coincide.dev</small></div>
+<div class="bingo-grid" id="bingo"></div><div class="bingo-foot" id="bingo-say" role="status">Tap a square when it lands in your inbox.</div></div>
+<div class="widget-buttons"><button class="btn small" id="bingo-shuffle" type="button">New card</button><button class="btn small" id="bingo-print" type="button">Print</button></div>
+<noscript><p>The card needs JavaScript. The squares are listed below.</p></noscript>
+<script>
+(() => {
+  const words = ['Just circling back', 'You have won', 'Final notice (it is not final)', 'Hi {first_name}', 'Webinar tonight', 'Your account is limited', 'Quick question', 'We miss you', 'Free SEO audit', 'Dear Sir or Madam', 'Per my last email', '50% off, again', 'Did you see my last email?', 'Unknown invoice', 'A prince', 'Your parcel is on hold', '15 minutes this week?', 'We updated our terms', 'Crypto', 'Loved your website', 'Fake "CEO"', 'Should I close your file?', 'Socks', '"Last" email'];
+  const grid = document.getElementById('bingo'), say = document.getElementById('bingo-say');
+  const lines = [0, 1, 2, 3, 4].flatMap((i) => [[0, 1, 2, 3, 4].map((j) => i * 5 + j), [0, 1, 2, 3, 4].map((j) => j * 5 + i)]).concat([[0, 6, 12, 18, 24], [4, 8, 12, 16, 20]]);
+  function check() {
+    const on = [...grid.children].map((b) => b.getAttribute('aria-pressed') === 'true');
+    const won = lines.filter((l) => l.every((i) => on[i])).length;
+    say.textContent = on.every(Boolean) ? 'Full card. Please go outside.' : won ? `Bingo! ${won === 1 ? 'One line' : won + ' lines'}. We are sorry.` : 'Tap a square when it lands in your inbox.';
+  }
+  function deal(list) {
+    grid.replaceChildren(...[...list.slice(0, 12), '4,000 unread (free space)', ...list.slice(12)].map((word, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = word; b.setAttribute('aria-pressed', String(i === 12)); if (i === 12) b.className = 'free';
+      b.addEventListener('click', () => { b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true')); check(); });
+      return b;
+    }));
+    check();
+  }
+  deal(words);
+  document.getElementById('bingo-shuffle').addEventListener('click', () => { const l = [...words]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } deal(l); });
+  document.getElementById('bingo-print').addEventListener('click', () => print());
+})();
+</script>

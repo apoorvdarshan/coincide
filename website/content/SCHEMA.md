@@ -21,3 +21,6 @@ One JSON file per page at `website/content/<section>/<name>.json`. The URL becom
 - `faq` is optional: 2 to 4 entries, plain text answers.
 - `related`: 3 or 4 slugs of other pages that exist in the plan.
 - Valid JSON, UTF-8, straight quotes inside strings escaped.
+- `publish` is optional: a date (YYYY-MM-DD). Until that day the page is not built and nothing lists it. Preview with
+  `SITE_DATE=2027-01-26 python3 website/build.py`. `website/publish.sh` builds, checks and deploys from a clean clone.
+- `widget: true` is optional: shows `<name>.html` (its own markup, style and script) between the lede and the text.

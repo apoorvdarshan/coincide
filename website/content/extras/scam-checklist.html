@@ -1,0 +1,22 @@
+<style>
+.fridge{background:#fff3c9;color:#1a1a1a;border-radius:20px;padding:clamp(20px,5vw,40px);margin:32px 0 14px}
+.fridge h2{color:#1a1a1a;font-size:clamp(1.9rem,6vw,3rem);font-weight:800;letter-spacing:-.05em;line-height:1;margin:0 0 8px}
+.doc .fridge p{color:#1a1a1a;margin:0 0 18px;font-weight:600}
+.doc .fridge ol{list-style:none;margin:0;padding:0;counter-reset:n}
+.doc .fridge li{color:#1a1a1a;counter-increment:n;display:grid;grid-template-columns:2.2rem 1fr;gap:0 8px;border-top:2px solid #1a1a1a;padding:12px 0;margin:0}
+.doc .fridge li::before{content:counter(n);color:#d6202b;font-weight:800;font-size:1.9rem;line-height:1;grid-row:span 2}
+.doc .fridge strong{color:#1a1a1a;font-size:1.2rem;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.doc .fridge span{line-height:1.35}
+.fridge small{display:block;text-align:right;opacity:.7}
+.widget-buttons{display:flex;gap:10px;margin-bottom:8px}
+@media print{@page{margin:12mm}html,body{background:#fff!important}header.site,footer.site,.skip,.related,.doc .wrap>:not(.fridge){display:none!important}.doc{padding:0}.fridge{margin:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<div class="fridge"><h2>Is this email a scam?</h2><p>Six checks. Ten seconds.</p><ol>
+<li><strong>Read the address, not the name.</strong><span>Anyone can call themselves "Your Bank".</span></li>
+<li><strong>Rushing you is the trick.</strong><span>"Within 24 hours" means slow down.</span></li>
+<li><strong>Never give a code or password.</strong><span>No real company asks for it by email.</span></li>
+<li><strong>Asked for gift cards? Scam.</strong><span>No bill is ever paid with one.</span></li>
+<li><strong>Don't call the number in the email.</strong><span>Find it on the back of your card.</span></li>
+<li><strong>Not sure? Send it to me first.</strong><span>I will never be annoyed.</span></li>
+</ol><small>coincide.dev</small></div>
+<div class="widget-buttons"><button class="btn small" type="button" onclick="print()">Print it</button></div>

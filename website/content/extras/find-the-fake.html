@@ -1,0 +1,43 @@
+<style>
+.fake{background:#ffe9a8;color:#111;border-radius:20px;padding:clamp(16px,4vw,30px);margin:32px 0 14px;min-height:560px}
+.fake-top{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:76px}
+.doc .fake-top strong{color:#111;font-size:clamp(1.3rem,4.4vw,2rem);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.fake-clock{flex:none;width:64px;height:64px;border-radius:50%;background:#111;color:#fff;font-size:1.9rem;font-weight:800;display:grid;place-content:center}
+.fake-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.fake-grid button{border:0;background:none;color:#111;font:600 clamp(.72rem,3vw,1.12rem)/1 Arial,Helvetica,sans-serif;padding:13px 2px;border-radius:8px;cursor:pointer}
+.fake-grid button:hover{background:#0001}
+.fake-grid.done button{opacity:.3;cursor:default}
+.fake-grid.done button.it{opacity:1;background:#e0242f;color:#fff;font-family:ui-monospace,Menlo,monospace}
+.fake .btn{color:#fff;background:#111;border-color:#111;margin-top:14px}
+.doc .fake p{color:#111;font-size:1.1rem}
+</style>
+<div class="fake"><div class="fake-top"><strong id="fake-say" role="status">One address in each grid is fake. Eight rounds, ten seconds each.</strong><span class="fake-clock" id="fake-clock" hidden></span></div>
+<div class="fake-grid" id="fake-grid"></div><button class="btn" id="fake-go" type="button">Start</button></div>
+<noscript><p>The game needs JavaScript. The tricks it uses are explained below.</p></noscript>
+<script>
+(() => {
+  const all = [['amazon.com', 'arnazon.com', 'r + n is not m.'], ['paypal.com', 'paypaI.com', "That's a capital i, not an L."], ['microsoft.com', 'rnicrosoft.com', 'r + n again. It always gets someone.'], ['google.com', 'goog1e.com', "That's the number 1."], ['netflix.com', 'netfIix.com', 'A capital i is hiding as an L.'], ['facebook.com', 'faceb00k.com', 'Two zeros.'], ['apple.com', 'appIe.com', 'Capital i, pretending to be an L.'], ['instagram.com', 'instagrarn.com', 'The last m is r + n.'], ['linkedin.com', 'linkedln.com', "The second i is an L."], ['dropbox.com', 'dr0pbox.com', 'A zero.']];
+  const id = (x) => document.getElementById('fake-' + x), say = id('say'), clock = id('clock'), grid = id('grid'), go = id('go');
+  let rounds, at, score, timer, left;
+  const mix = (l) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  function next() {
+    if (at === rounds.length) {
+      grid.replaceChildren(); clock.hidden = true; go.hidden = false; go.textContent = 'Play again'; at = -1;
+      say.textContent = `You got ${score} of ${rounds.length}. ` + (score === rounds.length ? 'You are the family IT department now.' : score > 4 ? 'Better than most Mondays.' : 'This is why it works on people.');
+      return;
+    }
+    const [real, fake] = rounds[at], spot = Math.floor(Math.random() * 27);
+    say.textContent = `Round ${at + 1}. Tap the fake.`; go.hidden = true; grid.className = 'fake-grid';
+    grid.replaceChildren(...Array.from({ length: 27 }, (_, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = i === spot ? fake : real; if (i === spot) b.dataset.it = '1'; b.addEventListener('click', () => end(i === spot)); return b; }));
+    left = 10; clock.hidden = false; clock.textContent = left; clearInterval(timer);
+    timer = setInterval(() => { left -= 1; clock.textContent = left; if (left <= 0) end(null); }, 1000);
+  }
+  function end(right) {
+    if (grid.classList.contains('done')) return;
+    clearInterval(timer); if (right) score += 1; grid.classList.add('done'); grid.querySelector('[data-it]').classList.add('it');
+    say.textContent = (right ? 'Got it. ' : right === null ? 'Time. ' : 'Nope. ') + rounds[at][2]; at += 1; go.textContent = at === rounds.length ? 'See your score' : 'Next round'; go.hidden = false; go.focus({ preventScroll: true });
+  }
+  at = -1;
+  go.addEventListener('click', () => { if (at < 0) { rounds = mix(all).slice(0, 8); at = 0; score = 0; } next(); });
+})();
+</script>
