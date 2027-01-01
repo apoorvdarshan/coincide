@@ -10,7 +10,7 @@
     },
     {
       "h2": "Why it matters",
-      "html": "<p>Coincide never guesses. If the model fails, times out or gives an unreadable answer, the message stays in the Inbox and nothing is moved. That is the safe choice, because a wanted email is never sent to Junk on a failed answer. The cost is that unwanted mail gets through while the model is down.</p><p>A fallback closes most of that gap. Without one, an outage means unfiltered mail until the model is back. With one, the second model keeps sorting. If both fail, the message stays in the Inbox as before.</p>"
+      "html": "<p>Coincide never guesses. If the model fails, times out or gives an unreadable answer, the message stays in the Inbox and nothing is moved. That is the safe choice, because a wanted email is never sent to Junk on a failed answer. The cost is that unwanted mail gets through while the model is down.</p><p>A fallback closes most of that gap. Without one, an outage means unfiltered mail until the model is back. With one, the second model keeps sorting. If both fail, the message stays in the Inbox as before, and you can choose Try Again on it in Activity.</p>"
     },
     {
       "h2": "Pairings that make sense",

@@ -29,12 +29,13 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 
 ## Safety behaviour
 - If the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Nothing is moved on a failed answer.
+- A failed message shows as Not Checked in Activity. Try Again there finds it in the Inbox (Mail must be open), asks the model again and acts on the answer. Messages that failed in the last 24 hours are also tried again on their own after the Mac wakes fully, if they are still unread in the Inbox: one try per wake, up to three. That needs the Coincide app running and permission to control Mail.
 - Email text is treated as untrusted data. The model only returns a verdict; Coincide's code does the moving. The model has no tools.
 - Default is Move to Junk. Watch Only mode flags unwanted mail orange and moves nothing.
 - No model is perfect. People should look in Junk now and then.
 
 ## Models
-- Apple Intelligence: on the Mac, free, no key, nothing leaves the Mac. Needs Apple silicon and Apple Intelligence turned on in System Settings. Reads about the first 3,000 characters of a message and declines some kinds of mail; those stay in the Inbox and show as Not Checked.
+- Apple Intelligence: on the Mac, free, no key, nothing leaves the Mac. Needs Apple silicon and Apple Intelligence turned on in System Settings. Reads about the first 3,000 characters of a message (less if that does not fit in the model) and declines some kinds of mail; those stay in the Inbox and show as Not Checked.
 - Ollama (default address http://localhost:11434/v1) and LM Studio (http://localhost:1234/v1): local models through their OpenAI-compatible servers. No key needed. Mail stays on the Mac or local network.
 - Your own API key: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server address. The person types or picks the model name; a Connect button loads the service's model list. Coincide does not recommend specific model names.
 - Command-line tools: Claude Code, Codex, OpenCode, if installed and signed in. No key to enter; they use their own sign-in and plan. The app runs the tool for the extension through a token-guarded connection on 127.0.0.1. They take several seconds a message and need the Coincide app running. Claude Code runs with no tools, Codex in a read-only sandbox, OpenCode without permission to approve anything; all run in an empty folder.

@@ -13,6 +13,10 @@
       "html": "<p>Not Checked does not mean the message is safe, and it does not mean it is spam. It means nobody judged it. Read those messages yourself with the same care you would give any unfiltered mail, especially if they ask for a password, a code, a payment or a gift card.</p><p>You can see which messages were affected on the Activity page, which lists every decision with its reason.</p>"
     },
     {
+      "h2": "Checking a message again",
+      "html": "<p>Open Activity, select the message and choose <strong>Try Again</strong>. Coincide finds it in your Inbox, asks the model again and acts on the answer. Mail has to be open.</p><p>Messages that failed while your Mac was asleep are tried again on their own after it wakes, if they are still unread in your Inbox and less than a day old. Each one gets one try per wake, up to three. The Coincide app has to be running and allowed to control Mail. Mail asks for that permission once.</p>"
+    },
+    {
       "h2": "Fix 1: add a fallback model",
       "html": "<p>A fallback model is a second model that is asked when the first fails, is over its limit, or times out. With one set, a message that Apple Intelligence will not judge gets a second chance at a verdict.</p><p>What you can use as a fallback:</p><ul><li><strong>A local model</strong> through Ollama or LM Studio. No key needed, and mail stays on the Mac or your local network.</li><li><strong>A hosted service</strong> with your own API key: OpenAI, Anthropic, Google Gemini, OpenRouter, DeepSeek, or any OpenAI-compatible server address.</li><li><strong>A command-line tool</strong>: Claude Code, Codex or OpenCode, if installed and signed in.</li></ul><p>Keep privacy in mind. If your first model is on the Mac and your fallback is a hosted service, the messages that fall through are sent to that service. See <a href=\"/guides/keep-mail-private\">the private setup guide</a>.</p>"
     },
@@ -36,7 +40,7 @@
     },
     {
       "q": "Does a long email cause Not Checked?",
-      "a": "Length alone is handled differently. Apple Intelligence reads about the first 3,000 characters of a message and judges it on that."
+      "a": "Length alone is handled differently. Apple Intelligence reads about the first 3,000 characters of a message and judges it on that. If even that does not fit in the model, Coincide asks again with less text."
     }
   ],
   "related": ["features/fallback-model", "models/apple-intelligence", "guides/missed-spam", "guides/choose-a-model"]

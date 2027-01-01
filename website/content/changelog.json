@@ -1,9 +1,13 @@
 {
   "title": "Changelog - Coincide",
-  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.3.1.",
+  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.3.2.",
   "h1": "Changelog",
   "lede": "Every release of Coincide, newest first. The app updates itself by default, so you most likely already have the latest version.",
   "sections": [
+    {
+      "h2": "0.3.2 (January 1, 2027)",
+      "html": "<ul><li><strong>Mail that failed while your Mac slept is checked again.</strong> A Mac that half wakes to fetch mail can be too slow for a model to answer. Once it is fully awake, Coincide checks those messages again if they are still unread in your Inbox and less than a day old. Each message gets one try per wake, up to three.</li><li><strong>Try Again in Activity.</strong> Select a message that was not checked and choose Try Again. Coincide finds it in your Inbox, asks the model again and acts on the answer.</li><li><strong>Long mail works with Apple Intelligence on macOS 27 again.</strong> When a message does not fit in the model, Coincide asks again with less text. An error that changed in macOS 27 had stopped this.</li></ul>"
+    },
     {
       "h2": "0.3.1 (December 24, 2026)",
       "html": "<ul><li><strong>Mail stays responsive when you move a message out of Junk.</strong> Coincide used to read your recent Inbox to find it, which could freeze Mail for a minute or more when the Inbox was large. It now looks for just that message, in the account it came from, in short steps.</li><li><strong>It waits when your Mac is busy.</strong> If your Mac is overloaded, Coincide looks later, within an hour.</li></ul>"

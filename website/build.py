@@ -15,7 +15,7 @@ import hashlib
 # Changes whenever the stylesheet or script does, so browsers never pair new pages with old styles.
 ASSET = hashlib.sha256((OUT / "styles.css").read_bytes() + (OUT / "site.js").read_bytes()).hexdigest()[:10]
 UPDATED = "December 5, 2026"
-PRIVACY_UPDATED = "December 24, 2026"
+PRIVACY_UPDATED = "January 1, 2027"
 
 ICONS = {
     "bin": '<path d="M4 7h16M9 7V5h6v2m-8 0 1 12h8l1-12" />',
@@ -381,7 +381,7 @@ privacy = f"""
 
 <h2>Scanning older mail</h2>
 <p>Scanning starts only when you ask. Choose folders and dates in Scan Mail. With your permission, Coincide asks Apple Mail for matching messages. The Subscriptions only option reads headers locally without using a model. A junk scan uses your current model and fallback settings and can incur provider charges. Coincide shows a preview before applying any moves or flags.</p>
-<p>Your rules and up to 25 recent corrections (sender, subject and your choice) also guide the model. Learn from what I do in Mail is on by default. With your permission, Coincide asks Apple Mail every few minutes for the IDs and dates of recent messages in Junk. When a message has left Junk, it looks for that message in the Inbox of the same account, to notice what you moved. This happens on your Mac. Addresses you moved out of Junk are saved on your Mac, and you can remove them or turn this off on the Rules page.</p>
+<p>Your rules and up to 25 recent corrections (sender, subject and your choice) also guide the model. Learn from what I do in Mail is on by default. With your permission, Coincide asks Apple Mail every few minutes for the IDs and dates of recent messages in Junk. When a message has left Junk, it looks for that message in the Inbox of the same account, to notice what you moved. When a message could not be checked and is tried again, it reads that message from your Inbox and sends the model the same things as the first time. Looking in Mail happens on your Mac. Addresses you moved out of Junk are saved on your Mac, and you can remove them or turn this off on the Rules page.</p>
 
 <h2>What stays on your Mac</h2>
 <ul>

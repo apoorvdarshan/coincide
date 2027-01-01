@@ -18,7 +18,7 @@
     },
     {
       "h2": "Not Checked",
-      "html": "<p>Some messages get no verdict. Apple Intelligence declines some kinds of mail, and those stay in the Inbox and show as Not Checked. A model that fails or times out also leaves the message in the Inbox, because nothing is moved on a failed answer. The <a href=\"/guides/not-checked\">Not Checked guide</a> explains the causes.</p>"
+      "html": "<p>Some messages get no verdict. Apple Intelligence declines some kinds of mail, and those stay in the Inbox and show as Not Checked. A model that fails or times out also leaves the message in the Inbox, because nothing is moved on a failed answer. Choose Try Again on one of these to have it checked again. The <a href=\"/guides/not-checked\">Not Checked guide</a> explains the causes.</p>"
     },
     {
       "h2": "Where the history lives",
