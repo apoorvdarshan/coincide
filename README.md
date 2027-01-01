@@ -113,7 +113,7 @@ The app is for settings and history; Mail filters whether or not it is open. By 
 
 - Mac only, and Mail must be running. Mail on iPhone has no extensions, though it sees the result once the Mac moves a message.
 - Mail calls the extension as it downloads a message. Mail that arrives while the Mac sleeps may not be offered to it.
-- No model is perfect. Look in Junk now and then. Move a wanted message back to your Inbox and Coincide keeps mail from that address from then on.
+- No model is perfect. Look in Junk now and then. Move a wanted message back to your Inbox and Coincide keeps mail from that address from then on, even if you archive it right after.
 - API keys are not in the Keychain yet.
 
 ## Layout

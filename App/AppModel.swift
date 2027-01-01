@@ -554,7 +554,7 @@ final class AppModel {
             inboxWaitingSince = nil
             return
         }
-        // Finding a message in the Inbox is work for Mail, so it waits while the Mac is busy, but not forever.
+        // Finding a message in the Inbox or the archive is work for Mail, so it waits while the Mac is busy, but not forever.
         if MailLocations.isMacBusy {
             let since = inboxWaitingSince ?? Date()
             inboxWaitingSince = since
@@ -562,8 +562,8 @@ final class AppModel {
         }
         inboxWaitingSince = nil
         for search in searches {
-            guard let inInbox = await ask({ MailLocations.isInInbox(search) }) else { return }
-            learn { $0.finish(search, inInbox: inInbox, entries: recent, settings: &$1) }
+            guard let kept = await ask({ MailLocations.wasKept(search) }) else { return }
+            learn { $0.finish(search, kept: kept, entries: recent, settings: &$1) }
         }
     }
 

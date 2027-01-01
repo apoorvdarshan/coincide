@@ -25,7 +25,7 @@ struct MailMovesTests {
         moves = MailMoves(handled: moves.handled, seenInJunk: moves.seenInJunk)
         let left = moves.look(inJunk: [:], entries: entries, settings: &settings)
         #expect(left == [.init(entryID: entries[0].id, messageID: "1@x", spot: spot)])
-        moves.finish(left[0], inInbox: true, entries: entries, settings: &settings)
+        moves.finish(left[0], kept: true, entries: entries, settings: &settings)
         #expect(settings.allowedFromJunk == ["ann@shop.example"])
         #expect(settings.corrections.map(\.wanted) == [true] && settings.corrections[0].origin == .mail)
         #expect(settings.neverSpam.isEmpty)
@@ -51,7 +51,7 @@ struct MailMovesTests {
         for _ in 0..<10 {
             for search in moves.look(inJunk: [:], entries: entries, settings: &settings) {
                 searches += 1
-                moves.finish(search, inInbox: false, entries: entries, settings: &settings)
+                moves.finish(search, kept: false, entries: entries, settings: &settings)
             }
         }
         #expect(searches == MailMoves.patience && settings == Settings())
@@ -66,7 +66,7 @@ struct MailMovesTests {
             let searches = moves.look(inJunk: [:], entries: entries, settings: &settings)
             if searches.isEmpty { break }
             rounds.append(searches.count)
-            for search in searches { moves.finish(search, inInbox: false, entries: entries, settings: &settings) }
+            for search in searches { moves.finish(search, kept: false, entries: entries, settings: &settings) }
         }
         #expect(rounds.max() == MailMoves.searchLimit && rounds.reduce(0, +) == 12 * MailMoves.patience)
         #expect(moves.handled.count == 12 && settings == Settings())
@@ -78,7 +78,7 @@ struct MailMovesTests {
         settings.corrections = [Correction(entry: junked, wanted: true, origin: .app)]
         _ = moves.look(inJunk: ["1@x": spot], entries: [junked], settings: &settings)
         for search in moves.look(inJunk: [:], entries: [junked], settings: &settings) {
-            moves.finish(search, inInbox: true, entries: [junked], settings: &settings)
+            moves.finish(search, kept: true, entries: [junked], settings: &settings)
         }
         #expect(settings.allowedFromJunk == ["ann@shop.example"] && settings.corrections.count == 1)
     }

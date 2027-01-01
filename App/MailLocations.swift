@@ -60,13 +60,14 @@ enum MailLocations {
         }
     }
 
-    /// Takes account, seconds since it arrived, how many seconds earlier it may have arrived, and Message-ID.
+    /// Takes account, seconds since it arrived, how many seconds earlier it may have arrived, and Message-ID,
+    /// then the names of more mailboxes to look in after the Inbox.
     /// Answers Mail's own ID for the message, or 0.
     /// Asking Mail to search a large Inbox freezes it for up to a minute. Asking for one message by position takes
     /// about half a second, and the newest come first, so this halves its way to the right date instead.
     private static let inboxScript = """
     on run argv
-        set {accountID, age, slack, wanted} to argv
+        set {accountID, age, slack, wanted} to items 1 thru 4 of argv
         set target to (current date) - (age as integer)
         tell application "Mail"
             repeat with n from 1 to count of (get every mailbox of inbox)
@@ -78,6 +79,17 @@ enum MailLocations {
                 if accountID is "any" or owner is accountID then
                     set found to my find(box, target, slack as integer, wanted)
                     if found is not 0 then return found
+                end if
+            end repeat
+            if (count of argv) is 4 then return 0
+            repeat with owner in (get every account)
+                if accountID is "any" or id of owner is accountID then
+                    repeat with box in (get every mailbox of owner)
+                        if (items 5 thru -1 of argv) contains {name of box} then
+                            set found to my find(box, target, slack as integer, wanted)
+                            if found is not 0 then return found
+                        end if
+                    end repeat
                 end if
             end repeat
         end tell
@@ -125,9 +137,17 @@ enum MailLocations {
     end find
     """
 
-    /// Whether the message is in the Inbox of the account whose Junk it was in.
-    static func isInInbox(_ search: MailMoves.Search) -> Swift.Result<Bool, Failure> {
-        find(search.messageID, account: search.spot.account, received: search.spot.received, slack: 60).map { $0 != nil }
+    /// What Mail calls the mailbox archived messages go to. Gmail keeps them in All Mail, named in the account's language.
+    private static let archives = [
+        "All Mail", "Archive", "Alle Nachrichten", "Archiv", "Tous les messages", "Archives", "Todos", "Archivo",
+        "Todos os e-mails", "Todo o correio", "Arquivo", "Arquivar", "Tutti i messaggi", "Archivio", "Alle e-mails", "Archief",
+        "Alla mail", "Arkiv", "Al e-post", "All e-post", "Wszystkie", "Archiwum", "Вся почта", "Архив", "すべてのメール", "アーカイブ",
+        "所有邮件", "归档", "所有郵件", "封存", "전체보관함", "보관함",
+    ]
+
+    /// Whether a message that left Junk was kept: it is in the Inbox of the same account, or was archived from there.
+    static func wasKept(_ search: MailMoves.Search) -> Swift.Result<Bool, Failure> {
+        find(search.messageID, account: search.spot.account, received: search.spot.received, slack: 60, alsoIn: archives).map { $0 != nil }
     }
 
     /// Mail's ID for a message Coincide could not check, if it is still in an Inbox.
@@ -137,9 +157,10 @@ enum MailLocations {
              slack: entry.received == nil ? 3600 : 600)
     }
 
-    private static func find(_ messageID: String, account: String, received: Date, slack: Int) -> Swift.Result<Int?, Failure> {
+    private static func find(_ messageID: String, account: String, received: Date, slack: Int,
+                             alsoIn more: [String] = []) -> Swift.Result<Int?, Failure> {
         let age = Int(Date().timeIntervalSince(received))
-        return run(inboxScript, [account.isEmpty ? "any" : account, String(age), String(slack), messageID])
+        return run(inboxScript, [account.isEmpty ? "any" : account, String(age), String(slack), messageID] + more)
             .map { $0.first.flatMap(Int.init).flatMap { $0 == 0 ? nil : $0 } }
     }
 

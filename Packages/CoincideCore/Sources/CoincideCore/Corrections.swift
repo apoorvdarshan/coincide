@@ -82,9 +82,9 @@ public struct MailMoves: Sendable {
     public var handled: Set<UUID>
     /// Decisions whose message was found in Junk. A message Mail never moved there cannot count as moved out.
     public var seenInJunk: [UUID: JunkSpot]
-    /// How often a message that left Junk was not in the Inbox either.
+    /// How often a message that left Junk was not in the Inbox or the archive either.
     private var missing: [UUID: Int] = [:]
-    /// Looks before giving up on a message that was deleted or filed elsewhere.
+    /// Looks before giving up on a message that was deleted or filed in another folder.
     static let patience = 2
     /// Searches in one go, so emptying Junk does not keep Mail busy. The rest wait for the next look.
     static let searchLimit = 5
@@ -127,9 +127,9 @@ public struct MailMoves: Sendable {
     }
 
     /// Takes the answer to one search.
-    public mutating func finish(_ search: Search, inInbox: Bool, entries: [HistoryEntry], settings: inout Settings) {
+    public mutating func finish(_ search: Search, kept: Bool, entries: [HistoryEntry], settings: inout Settings) {
         guard !handled.contains(search.entryID), let entry = entries.first(where: { $0.id == search.entryID }) else { return }
-        if inInbox {
+        if kept {
             learn(entry, wanted: true, settings: &settings)
         } else {
             missing[entry.id, default: 0] += 1
