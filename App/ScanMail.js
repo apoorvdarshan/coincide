@@ -75,10 +75,11 @@ function handle(mail, request) {
         const headers = msg.allHeaders()
         if (!headers) throw Error('Headers unavailable.')
         const body = request.limit ? String(msg.content() || '').slice(0, request.limit * 2) : ''
-        return {identity, headers, body}
+        return {identity, headers, body, read: msg.readStatus()}
     }
     if (!identity.messageID || !Object.keys(identity).every(k => identity[k] === request.expected[k]))
         throw Error('Message changed.')
+    if (request.unread && msg.readStatus()) throw Error('Already read.')
     if (request.op === 'flag') {
         if (msg.flaggedStatus()) throw Error('Already flagged.')
         msg.flagIndex = 1

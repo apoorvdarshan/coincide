@@ -29,7 +29,7 @@ You choose the model:
 4. Coincide adds facts it checked in code: a well-known name on an unrelated domain, failed sender checks, links that lead elsewhere, a faked "Re:". The model answers `legitimate`, `cold_pitch`, `spam`, `scam` or `phishing` with a one-sentence reason. Coincide does the moving; the model has no tools and email text is treated as data, never as instructions.
 5. Unwanted mail goes to that account's Junk mailbox. In **Watch Only** it is flagged orange instead and nothing moves.
 
-If the model fails, is slow or gives an unreadable answer, the fallback model is asked, if you set one. If that fails too, the message stays in the Inbox. Every decision is listed on the app's Activity page, which stays on your Mac.
+If the model fails, is slow or gives an unreadable answer, the fallback model is asked, if you set one. If that fails too, the message stays in the Inbox. Messages that failed while the Mac slept are checked again after it wakes, if they are still unread in the Inbox, and Try Again on the Activity page checks one on request. Every decision is listed on the app's Activity page, which stays on your Mac.
 
 ## Requirements
 

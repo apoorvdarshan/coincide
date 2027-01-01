@@ -59,3 +59,14 @@ test('moves to the same account only, and never overwrites flags', () => {
     ask('junk', { expected })
     assert.deepEqual(moved, [[msg, junk]])
 })
+test('an automatic retry leaves mail the person has opened', () => {
+    const { ask, msg, moved } = fixture()
+    const { identity: expected, read } = ask('read')
+    assert.equal(read, false)
+    msg.readStatus = () => true
+    assert.equal(ask('read').read, true)
+    assert.throws(() => ask('junk', { expected, unread: true }))
+    assert.equal(moved.length, 0)
+    ask('junk', { expected })
+    assert.equal(moved.length, 1)
+})

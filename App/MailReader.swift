@@ -20,6 +20,7 @@ struct MessageReference: Codable {
 struct MailSnapshot: Decodable {
     let identity: MessageReference
     let headers, body: String
+    let read: Bool
 
     var email: EmailMessage {
         var mail = MIMEParser.message(fromRaw: Data((headers.replacingOccurrences(of: "\r\n", with: "\n")

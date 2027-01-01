@@ -109,11 +109,27 @@ struct ActivityView: View {
             Text("Judged by \(entry.source) in \(entry.seconds, format: .number.precision(.fractionLength(1))) s")
                 .font(.callout)
                 .foregroundStyle(.tertiary)
+            if entry.action == .failed { retryBar(entry) }
             correctionBar(entry)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.card)
+    }
+
+    private func retryBar(_ entry: HistoryEntry) -> some View {
+        HStack(spacing: 10) {
+            Button("Try Again", systemImage: "arrow.clockwise") { Task { await model.tryAgain(entry) } }
+                .buttonStyle(.bordered)
+                .disabled(model.retrying.contains(entry.id))
+            if model.retrying.contains(entry.id) {
+                ProgressView().controlSize(.small)
+                Text("Checking…").foregroundStyle(.secondary)
+            } else if let note = model.retryNotes[entry.id] {
+                Text(note).foregroundStyle(.secondary)
+            }
+        }
+        .font(.callout)
     }
 
     /// Lets the person say a decision was wrong, so the model sees it as an example next time.
@@ -155,6 +171,11 @@ struct ActivityView: View {
 
     @ViewBuilder
     private func senderActions(_ entry: HistoryEntry) -> some View {
+        if entry.action == .failed {
+            Button("Try Again", systemImage: "arrow.clockwise") { Task { await model.tryAgain(entry) } }
+                .disabled(model.retrying.contains(entry.id))
+            Divider()
+        }
         if model.correction(for: entry) == nil {
             correctionButtons(entry)
             Divider()

@@ -143,6 +143,7 @@ final class AppModel {
             }
         }
         syncLoginItem()
+        watchSleep()
         Task { await watchMail() }
     }
 
@@ -223,6 +224,122 @@ final class AppModel {
     var caughtCount: Int { recent.filter { $0.action == .movedToJunk || $0.action == .flagged }.count }
     var keptCount: Int { recent.filter { $0.action == .kept }.count }
     var problemCount: Int { recent.filter { $0.action == .failed }.count }
+
+    // MARK: Trying again
+
+    /// Messages being checked again now.
+    private(set) var retrying: Set<HistoryEntry.ID> = []
+    /// What came of the last try, for messages that still have no decision.
+    private(set) var retryNotes: [HistoryEntry.ID: String] = [:]
+    /// Set when the Mac wakes fully, which macOS does not report when it only half wakes to fetch mail.
+    @ObservationIgnored private var wokeAt: Date?
+
+    private func watchSleep() {
+        let center = NSWorkspace.shared.notificationCenter
+        center.addObserver(forName: NSWorkspace.didWakeNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.wokeAt = Date() }
+        }
+        center.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.wokeAt = nil }
+        }
+    }
+
+    /// Checks messages that failed while the Mac slept. Ones the person has opened since are left alone.
+    private func retryAfterWake() async {
+        // Mail and local model servers need a moment after the Mac wakes.
+        guard let woke = wokeAt, Date().timeIntervalSince(woke) > 30, settings.enabled, !scan.busy,
+              MailLocations.isMailRunning else { return }
+        let due = Retries.due(history.load(), wokeAt: woke, corrected: Set(settings.corrections.compactMap(\.entryID)))
+        guard !due.isEmpty else {
+            if Date().timeIntervalSince(woke) > Retries.settleTime { wokeAt = nil }
+            return
+        }
+        guard await Task.detached(priority: .utility, operation: { MailLocations.isAllowed }).value else {
+            wokeAt = nil
+            return
+        }
+        for entry in due where wokeAt == woke && settings.enabled {
+            // When Mail does not answer, wait for the next wake instead of asking over and over.
+            if await !retry(entry, automatic: true) { wokeAt = nil }
+        }
+    }
+
+    func tryAgain(_ entry: HistoryEntry) async {
+        await retry(entry, automatic: false)
+    }
+
+    /// Finds the message in the Inbox, asks the model again and acts on the answer. False when Mail cannot be asked.
+    @discardableResult
+    private func retry(_ entry: HistoryEntry, automatic: Bool) async -> Bool {
+        guard entry.action == .failed, retrying.insert(entry.id).inserted else { return true }
+        defer { retrying.remove(entry.id) }
+        retryNotes[entry.id] = nil
+        guard entry.messageID != nil, MailLocations.isMailRunning else {
+            retryNotes[entry.id] = entry.messageID == nil ? "This message has no ID, so Coincide cannot find it in Mail." : "Open Mail first."
+            return entry.messageID == nil
+        }
+        let found: Int?
+        switch await Task.detached(priority: .utility, operation: { MailLocations.inInbox(entry) }).value {
+        case .success(let id):
+            found = id
+        case .failure(.notAllowed):
+            retryNotes[entry.id] = "Coincide is not allowed to look in Mail. Turn it on in System Settings > Privacy & Security > Automation > Coincide > Mail."
+            return false
+        case .failure(.failed):
+            retryNotes[entry.id] = "Mail did not answer. Try again in a moment."
+            return false
+        }
+        guard let found else {
+            save(entry.triedAgain(entry), note: "Coincide could not find this message in your Inbox. If it is still there, use Scan Mail.")
+            return true
+        }
+        do {
+            var settings = settings
+            settings.enabled = true
+            let limit = settings.sendBody ? settings.maxBodyCharacters : 0
+            let message: MailSnapshot = try await MailReader.ask(.init(op: "read", folder: .inbox, id: found, limit: limit))
+            guard Corrections.normalizedMessageID(message.identity.messageID) == entry.messageID else {
+                throw MailReader.Problem("The Inbox changed while Coincide was looking. Try again.")
+            }
+            if automatic, message.read {
+                save(entry.triedAgain(entry))
+                return true
+            }
+            let mail = message.email
+            var result = await FilterEngine(settings: settings, keys: keys).evaluate(mail).entry
+            if let key = MailIdentity.key(mail) {
+                let store = try ReviewStore(directory: SharedGroup.directory())
+                try store.record(mail, key: key, received: message.identity.date, verdict: result.verdict)
+                if result.isCaught { await act(on: &result, message.identity, claimed: try store.claim(result.action, for: key), onlyUnread: automatic) }
+            } else if result.isCaught {
+                result.action = .failed
+            }
+            save(entry.triedAgain(result), note: result.verdict == nil ? "Tried again, but there is still no decision." : nil)
+        } catch {
+            save(entry.triedAgain(entry), note: error.localizedDescription)
+        }
+        return true
+    }
+
+    private func act(on result: inout HistoryEntry, _ message: MessageReference, claimed: Bool, onlyUnread: Bool) async {
+        do {
+            guard claimed else { throw MailReader.Problem("") }
+            let done: Bool = try await MailReader.ask(.init(op: result.action == .flagged ? "flag" : "junk", folder: .inbox,
+                                                            unread: onlyUnread, id: message.id, expected: message))
+            guard done else { throw MailReader.Problem("") }
+        } catch {
+            result.reason = "This looks unwanted, but Mail did not confirm the change. Check it in Mail. \(result.reason)"
+            result.action = .failed
+        }
+    }
+
+    private func save(_ entry: HistoryEntry, note: String? = nil) {
+        // The history may have been cleared in the meantime.
+        guard history.load().contains(where: { $0.id == entry.id }) else { return }
+        history.append(entry)
+        retryNotes[entry.id] = note
+        entries = history.load()
+    }
 
     // MARK: Model
 
@@ -404,6 +521,7 @@ final class AppModel {
     private func watchMail() async {
         while !Task.isCancelled {
             refresh()
+            await retryAfterWake()
             let isDue = lastMailCheck.map { Date().timeIntervalSince($0) >= 5 * 60 } ?? true
             let justMoved = entries.filter { $0.date > Date().addingTimeInterval(-15 * 60) }
             if isDue || mailMoves.isWaitingForJunk(justMoved) { await checkMailMoves() }

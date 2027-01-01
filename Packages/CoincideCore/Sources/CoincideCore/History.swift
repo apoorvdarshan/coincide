@@ -21,9 +21,15 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Equatable {
     public var seconds: Double
     /// The message's Message-ID, normalized, so the app can find it in Mail later.
     public var messageID: String?
+    /// When the message reached the mailbox, which can be long before it was checked if the Mac was asleep.
+    public var received: Date?
+    /// How often a message that could not be checked was tried again, and when last.
+    public var tries: Int?
+    public var lastTry: Date?
 
     public init(id: UUID = UUID(), date: Date = Date(), sender: String, subject: String, verdict: VerdictKind?,
-                reason: String, action: ActionTaken, source: String, seconds: Double = 0, messageID: String? = nil) {
+                reason: String, action: ActionTaken, source: String, seconds: Double = 0, messageID: String? = nil,
+                received: Date? = nil) {
         self.id = id
         self.date = date
         self.sender = sender
@@ -34,6 +40,20 @@ public struct HistoryEntry: Codable, Sendable, Identifiable, Equatable {
         self.source = source
         self.seconds = seconds
         self.messageID = messageID
+        self.received = received
+    }
+
+    /// This decision with the result of another try. It stays the same line in Activity.
+    public func triedAgain(_ result: HistoryEntry, at now: Date = Date()) -> HistoryEntry {
+        var entry = self
+        entry.verdict = result.verdict
+        entry.reason = result.reason
+        entry.action = result.action
+        entry.source = result.source
+        entry.seconds = result.seconds
+        entry.tries = (tries ?? 0) + 1
+        entry.lastTry = now
+        return entry
     }
 }
 
@@ -60,19 +80,19 @@ public final class HistoryStore: @unchecked Sendable {
         return d
     }()
 
+    /// An entry with the ID of an earlier one takes its place.
     public func append(_ entry: HistoryEntry) {
         lock.lock()
         defer { lock.unlock() }
         guard var line = try? Self.encoder.encode(entry) else { return }
         line.append(0x0A)
         try? FileManager.default.createDirectory(at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-        if let handle = try? FileHandle(forWritingTo: fileURL) {
-            defer { try? handle.close() }
-            _ = try? handle.seekToEnd()
-            try? handle.write(contentsOf: line)
-        } else {
-            try? line.write(to: fileURL, options: .atomic)
-        }
+        // The app and the Mail extension both add lines, so the system has to find the end of the file.
+        let file = open(fileURL.path, O_WRONLY | O_APPEND | O_CREAT, 0o644)
+        guard file >= 0 else { return }
+        let handle = FileHandle(fileDescriptor: file, closeOnDealloc: true)
+        try? handle.write(contentsOf: line)
+        try? handle.close()
         trimIfNeeded()
     }
 
@@ -93,9 +113,18 @@ public final class HistoryStore: @unchecked Sendable {
         lock.lock()
         defer { lock.unlock() }
         guard let data = try? Data(contentsOf: fileURL) else { return [] }
-        return data.split(separator: 0x0A).suffix(limit)
-            .compactMap { try? Self.decoder.decode(HistoryEntry.self, from: Data($0)) }
-            .reversed()
+        var entries: [HistoryEntry] = []
+        var places: [UUID: Int] = [:]
+        for line in data.split(separator: 0x0A).suffix(limit) {
+            guard let entry = try? Self.decoder.decode(HistoryEntry.self, from: Data(line)) else { continue }
+            if let place = places[entry.id] {
+                entries[place] = entry
+            } else {
+                places[entry.id] = entries.count
+                entries.append(entry)
+            }
+        }
+        return entries.reversed()
     }
 
     public func clear() {

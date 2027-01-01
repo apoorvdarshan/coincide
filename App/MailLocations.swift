@@ -60,12 +60,13 @@ enum MailLocations {
         }
     }
 
-    /// Takes account, seconds since it arrived and Message-ID. Answers 1 or 0.
+    /// Takes account, seconds since it arrived, how many seconds earlier it may have arrived, and Message-ID.
+    /// Answers Mail's own ID for the message, or 0.
     /// Asking Mail to search a large Inbox freezes it for up to a minute. Asking for one message by position takes
     /// about half a second, and the newest come first, so this halves its way to the right date instead.
     private static let inboxScript = """
     on run argv
-        set {accountID, age, wanted} to argv
+        set {accountID, age, slack, wanted} to argv
         set target to (current date) - (age as integer)
         tell application "Mail"
             repeat with n from 1 to count of (get every mailbox of inbox)
@@ -75,7 +76,8 @@ enum MailLocations {
                     set owner to id of account of box
                 end try
                 if accountID is "any" or owner is accountID then
-                    if my isIn(box, target, wanted) then return 1
+                    set found to my find(box, target, slack as integer, wanted)
+                    if found is not 0 then return found
                 end if
             end repeat
         end tell
@@ -91,7 +93,7 @@ enum MailLocations {
         end try
     end received
 
-    on isIn(box, target, wanted)
+    on find(box, target, slack, wanted)
         set newer to 0
         set older to 1
         set newerDate to missing value
@@ -101,7 +103,9 @@ enum MailLocations {
             if not isGrowing then set probe to (newer + older) div 2
             set found to my received(box, probe)
             if found is not missing value and newerDate is not missing value and found > newerDate then
-                tell application "Mail" to return (count of (messages of box whose message id is wanted)) > 0
+                tell application "Mail" to set matches to id of (messages of box whose message id is wanted)
+                if matches is {} then return 0
+                return item 1 of matches
             end if
             if found is missing value or found ≤ target + 60 then
                 set older to probe
@@ -114,17 +118,35 @@ enum MailLocations {
         end repeat
         repeat with n from older to older + 50
             set found to my received(box, n)
-            if found is missing value or found < target - 60 then return false
-            tell application "Mail" to if (message id of message n of box) is wanted then return true
+            if found is missing value or found < target - slack then return 0
+            tell application "Mail" to if (message id of message n of box) is wanted then return id of message n of box
         end repeat
-        return false
-    end isIn
+        return 0
+    end find
     """
 
     /// Whether the message is in the Inbox of the account whose Junk it was in.
     static func isInInbox(_ search: MailMoves.Search) -> Swift.Result<Bool, Failure> {
-        let age = Int(Date().timeIntervalSince(search.spot.received))
-        return run(inboxScript, [search.spot.account.isEmpty ? "any" : search.spot.account, String(age), search.messageID]).map { $0 == ["1"] }
+        find(search.messageID, account: search.spot.account, received: search.spot.received, slack: 60).map { $0 != nil }
+    }
+
+    /// Mail's ID for a message Coincide could not check, if it is still in an Inbox.
+    static func inInbox(_ entry: HistoryEntry) -> Swift.Result<Int?, Failure> {
+        // Without the time it arrived, all that is known is that it came some time before the check.
+        find(entry.messageID ?? "", account: "", received: entry.received?.addingTimeInterval(300) ?? entry.date,
+             slack: entry.received == nil ? 3600 : 600)
+    }
+
+    private static func find(_ messageID: String, account: String, received: Date, slack: Int) -> Swift.Result<Int?, Failure> {
+        let age = Int(Date().timeIntervalSince(received))
+        return run(inboxScript, [account.isEmpty ? "any" : account, String(age), String(slack), messageID])
+            .map { $0.first.flatMap(Int.init).flatMap { $0 == 0 ? nil : $0 } }
+    }
+
+    /// Whether the person already let Coincide control Mail. Asking this never shows the system's question.
+    static var isAllowed: Bool {
+        let mail = NSAppleEventDescriptor(bundleIdentifier: "com.apple.mail")
+        return AEDeterminePermissionToAutomateTarget(mail.aeDesc, typeWildCard, typeWildCard, false) == noErr
     }
 
     /// Runs the script and returns the lines it answered. Values from mail are only ever passed as arguments.

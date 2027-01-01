@@ -43,17 +43,42 @@ public struct AppleIntelligenceClassifier: SpamClassifier {
         if let reason = Self.unavailableReason { throw FilterError.modelUnavailable(reason) }
         // The on-device model reads only a few pages, so the text is cut shorter than for a server.
         let limit = min(Prompt.bodyLimit(for: settings), 3000)
+        return try await Self.shorteningIfNeeded(limit) { try await ask(email, settings: settings, bodyLimit: $0) }
+    }
+
+    /// Asks once more with less text when the email does not fit in the model.
+    static func shorteningIfNeeded(_ limit: Int, _ ask: (Int) async throws -> Verdict) async throws -> Verdict {
         do {
-            return try await ask(email, settings: settings, bodyLimit: limit)
-        } catch let error as LanguageModelSession.GenerationError {
-            if case .exceededContextWindowSize = error, limit > 600 {
-                return try await ask(email, settings: settings, bodyLimit: 600)
+            do {
+                return try await ask(limit)
+            } catch where limit > 600 && isTooLong(error) {
+                return try await ask(600)
             }
-            if case .guardrailViolation = error {
-                throw FilterError.modelUnavailable("Apple Intelligence declined to read this email")
-            }
-            throw FilterError.modelUnavailable(error.localizedDescription)
+        } catch {
+            throw readable(error)
         }
+    }
+
+    // macOS 27 throws LanguageModelError where macOS 26 throws GenerationError. Xcode 26 does not know the new one.
+    private static func isTooLong(_ error: Error) -> Bool {
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *), case .contextSizeExceeded? = error as? LanguageModelError { return true }
+        #endif
+        if case .exceededContextWindowSize? = error as? LanguageModelSession.GenerationError { return true }
+        return false
+    }
+
+    private static func readable(_ error: Error) -> Error {
+        let declined = FilterError.modelUnavailable("Apple Intelligence declined to read this email")
+        #if compiler(>=6.4)
+        if #available(macOS 27.0, *), let error = error as? LanguageModelError {
+            if case .guardrailViolation = error { return declined }
+            return FilterError.modelUnavailable(error.localizedDescription)
+        }
+        #endif
+        guard let error = error as? LanguageModelSession.GenerationError else { return error }
+        if case .guardrailViolation = error { return declined }
+        return FilterError.modelUnavailable(error.localizedDescription)
     }
 
     private func ask(_ email: EmailMessage, settings: Settings, bodyLimit: Int) async throws -> Verdict {

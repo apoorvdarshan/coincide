@@ -42,7 +42,8 @@ final class MessageActionHandler: NSObject, MEMessageActionHandler {
         let engine = FilterEngine(settings: settings, keys: SharedGroup.keys)
         let history = history
         Task {
-            let decision = await engine.evaluate(email)
+            var decision = await engine.evaluate(email)
+            decision.entry.received = message.__dateReceived
             history.append(decision.entry)
             if let key = MailIdentity.key(email) {
                 do {
