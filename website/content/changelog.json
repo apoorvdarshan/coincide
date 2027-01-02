@@ -1,9 +1,13 @@
 {
   "title": "Changelog - Coincide",
-  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.3.2.",
+  "description": "What changed in each version of Coincide, the open-source AI spam filter for Apple Mail, from 0.1.0 to 0.3.3.",
   "h1": "Changelog",
   "lede": "Every release of Coincide, newest first. The app updates itself by default, so you most likely already have the latest version.",
   "sections": [
+    {
+      "h2": "0.3.3 (January 2, 2027)",
+      "html": "<ul><li><strong>Mail that was missed while your Mac slept is found and checked.</strong> A check cut off by sleep could leave no trace in Activity. A few minutes after your Mac wakes, Coincide now looks for unread Inbox messages that arrived during sleep and were never checked, and checks them.</li><li><strong>Better at unwanted newsletters.</strong> Bulk mail that fails SPF or DKIM and passes no sender check is now pointed out to the model, so it is less likely to take an unknown sender for one you know.</li><li><strong>Clearer scan results.</strong> Scan Mail says how many messages were kept, and shows all results when it has no changes to suggest.</li></ul>"
+    },
     {
       "h2": "0.3.2 (January 1, 2027)",
       "html": "<ul><li><strong>Coincide learns from rescued mail you have already archived.</strong> When you moved a message out of Junk and archived it soon after, Coincide did not find it in the Inbox and learned nothing, so the next one went to Junk again. It now looks in the archive too, including All Mail on Gmail.</li><li><strong>Mail that failed while your Mac slept is checked again.</strong> A Mac that half wakes to fetch mail can be too slow for a model to answer. Once it is fully awake, Coincide checks those messages again if they are still unread in your Inbox and less than a day old. Each message gets one try per wake, up to three.</li><li><strong>Try Again in Activity.</strong> Select a message that was not checked and choose Try Again. Coincide finds it in your Inbox, asks the model again and acts on the answer.</li><li><strong>Long mail works with Apple Intelligence on macOS 27 again.</strong> When a message does not fit in the model, Coincide asks again with less text. An error that changed in macOS 27 had stopped this.</li></ul>"

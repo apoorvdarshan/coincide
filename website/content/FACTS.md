@@ -22,14 +22,14 @@ Everything on the site must be true to this sheet. If a fact is not here, do not
 - A well-known brand name in the sender's display name while the address is on an unrelated domain.
 - Sent from a free personal mail address.
 - Reply-To on a different domain than the sender.
-- SPF, DKIM, DMARC results: failures, or all three passing.
+- SPF, DKIM, DMARC results: failures, or all three passing. Bulk mail that fails SPF or DKIM and passes no check is pointed out as likely spam.
 - Where links lead, and whether that differs from the sender's site; raw-number addresses and look-alike characters.
 - A real reply inside an existing thread, versus a subject that starts with "Re:" but is not a reply to anything.
 - An unsubscribe header, meaning bulk mail.
 
 ## Safety behaviour
 - If the model fails, times out or gives an unreadable answer, the message stays in the Inbox. Nothing is moved on a failed answer.
-- A failed message shows as Not Checked in Activity. Try Again there finds it in the Inbox (Mail must be open), asks the model again and acts on the answer. Messages that failed in the last 24 hours are also tried again on their own after the Mac wakes fully, if they are still unread in the Inbox: one try per wake, up to three. That needs the Coincide app running and permission to control Mail.
+- A failed message shows as Not Checked in Activity. Try Again there finds it in the Inbox (Mail must be open), asks the model again and acts on the answer. Messages that failed in the last 24 hours are also tried again on their own after the Mac wakes fully, if they are still unread in the Inbox: one try per wake, up to three. Unread Inbox messages that arrived while the Mac slept and have no decision are found a few minutes after it wakes and checked the same way. That needs the Coincide app running and permission to control Mail.
 - Email text is treated as untrusted data. The model only returns a verdict; Coincide's code does the moving. The model has no tools.
 - Default is Move to Junk. Watch Only mode flags unwanted mail orange and moves nothing.
 - No model is perfect. People should look in Junk now and then.

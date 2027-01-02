@@ -14,7 +14,7 @@
     },
     {
       "h2": "Checking a message again",
-      "html": "<p>Open Activity, select the message and choose <strong>Try Again</strong>. Coincide finds it in your Inbox, asks the model again and acts on the answer. Mail has to be open.</p><p>Messages that failed while your Mac was asleep are tried again on their own after it wakes, if they are still unread in your Inbox and less than a day old. Each one gets one try per wake, up to three. The Coincide app has to be running and allowed to control Mail. Mail asks for that permission once.</p>"
+      "html": "<p>Open Activity, select the message and choose <strong>Try Again</strong>. Coincide finds it in your Inbox, asks the model again and acts on the answer. Mail has to be open.</p><p>Messages that failed while your Mac was asleep, or arrived then and were never checked, are tried again on their own after it wakes, if they are still unread in your Inbox and less than a day old. Each one gets one try per wake, up to three. The Coincide app has to be running and allowed to control Mail. Mail asks for that permission once.</p>"
     },
     {
       "h2": "Fix 1: add a fallback model",
