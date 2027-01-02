@@ -35,6 +35,20 @@ struct RetryTests {
         #expect(Retries.due([entry], wokeAt: woke.addingTimeInterval(600), corrected: []).isEmpty)
     }
 
+    @Test func mailThatNeverGotALineIsCheckedOnce() {
+        func arrival(_ id: String, _ secondsBeforeWake: Double) -> Retries.Arrival {
+            .init(messageID: id, sender: "a@b.example", subject: "Hi", received: woke.addingTimeInterval(-secondsBeforeWake))
+        }
+        let known = failed(60)
+        let missed = Retries.missed([arrival("<1@X>", 60), arrival("<2@x>", 50), arrival("2@x", 50), arrival("3@x", 5000), arrival("", 5)],
+                                    known: [known])
+        #expect(missed.map(\.messageID) == ["3@x", "2@x"])
+        #expect(missed.allSatisfy { $0.action == .failed })
+        #expect(due(missed).count == 2)
+        #expect(Retries.start(sleptAt: woke.addingTimeInterval(-3600), wokeAt: woke) == woke.addingTimeInterval(-3900))
+        #expect(Retries.start(sleptAt: woke.addingTimeInterval(-90 * 3600), wokeAt: woke) == woke.addingTimeInterval(-24 * 3600))
+    }
+
     @Test func aNewResultTakesTheOldLinesPlace() {
         let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: dir) }

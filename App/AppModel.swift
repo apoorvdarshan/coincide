@@ -233,6 +233,8 @@ final class AppModel {
     private(set) var retryNotes: [HistoryEntry.ID: String] = [:]
     /// Set when the Mac wakes fully, which macOS does not report when it only half wakes to fetch mail.
     @ObservationIgnored private var wokeAt: Date?
+    /// When the Mac fell asleep, until the mail that arrived meanwhile has been looked at.
+    @ObservationIgnored private var sleptAt: Date?
 
     private func watchSleep() {
         let center = NSWorkspace.shared.notificationCenter
@@ -240,18 +242,21 @@ final class AppModel {
             MainActor.assumeIsolated { self?.wokeAt = Date() }
         }
         center.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.wokeAt = nil }
+            MainActor.assumeIsolated {
+                self?.wokeAt = nil
+                self?.sleptAt = self?.sleptAt ?? Date()
+            }
         }
     }
 
-    /// Checks messages that failed while the Mac slept. Ones the person has opened since are left alone.
+    /// Checks messages that failed or were missed while the Mac slept. Ones the person has opened since are left alone.
     private func retryAfterWake() async {
         // Mail and local model servers need a moment after the Mac wakes.
         guard let woke = wokeAt, Date().timeIntervalSince(woke) > 30, settings.enabled, !scan.busy,
               MailLocations.isMailRunning else { return }
         let due = Retries.due(history.load(), wokeAt: woke, corrected: Set(settings.corrections.compactMap(\.entryID)))
         guard !due.isEmpty else {
-            if Date().timeIntervalSince(woke) > Retries.settleTime { wokeAt = nil }
+            if Date().timeIntervalSince(woke) > Retries.settleTime, await !findMissed(wokeAt: woke), wokeAt == woke { wokeAt = nil }
             return
         }
         guard await Task.detached(priority: .utility, operation: { MailLocations.isAllowed }).value else {
@@ -262,6 +267,29 @@ final class AppModel {
             // When Mail does not answer, wait for the next wake instead of asking over and over.
             if await !retry(entry, automatic: true) { wokeAt = nil }
         }
+    }
+
+    /// Adds unread messages that arrived during sleep but have no line in Activity. The next round checks them.
+    /// True when there is more to do for this wake.
+    private func findMissed(wokeAt woke: Date) async -> Bool {
+        guard let slept = sleptAt else { return false }
+        guard isLinkedToMail else {
+            sleptAt = nil
+            return false
+        }
+        // The extension may still be working through what came in.
+        if let beat = heartbeat.lastBeat, Date().timeIntervalSince(beat) < Retries.quietTime { return true }
+        let start = Retries.start(sleptAt: slept, wokeAt: woke)
+        let found = await Task.detached(priority: .utility) {
+            MailLocations.isAllowed ? MailLocations.arrivals(from: start, to: woke) : .failure(.notAllowed)
+        }.value
+        guard wokeAt == woke else { return false }
+        sleptAt = nil
+        guard case .success(let arrivals) = found else { return false }
+        let missed = Retries.missed(arrivals, known: history.load())
+        missed.forEach(history.append)
+        entries = history.load()
+        return !missed.isEmpty
     }
 
     func tryAgain(_ entry: HistoryEntry) async {

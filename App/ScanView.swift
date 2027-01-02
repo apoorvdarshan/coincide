@@ -6,7 +6,6 @@ struct ScanView: View {
     @Bindable var scan: MailScan
     @State private var choosingFolders = false
     @State private var confirmStart = false
-    @State private var suggestionsOnly = true
 
     var body: some View {
         PageScroll(title: "Scan Mail", subtitle: "Check existing messages when you choose. Review changes before applying them.") {
@@ -18,7 +17,7 @@ struct ScanView: View {
                 Label(problem, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
             }
             if !scan.running && !scan.results.isEmpty {
-                review.onChange(of: scan.applying) { _, active in if !active { suggestionsOnly = false } }
+                review.onChange(of: scan.applying) { _, active in if !active { scan.suggestionsOnly = false } }
             }
         }
         .sheet(isPresented: $choosingFolders) {
@@ -61,7 +60,7 @@ struct ScanView: View {
                         .font(.callout).foregroundStyle(.secondary)
                 } else {
                     if scan.failed > 0 && !scan.results.isEmpty {
-                        Button("Show All Results") { suggestionsOnly = false }
+                        Button("Show All Results") { scan.suggestionsOnly = false }
                     }
                     Button("View Subscriptions") { model.page = .subscriptions }
                 }
@@ -71,9 +70,9 @@ struct ScanView: View {
 
     private var review: some View {
         let suggestions = scan.results.filter(\.eligible)
-        let rows = suggestionsOnly ? suggestions : scan.results
+        let rows = scan.suggestionsOnly ? suggestions : scan.results
         return VStack(alignment: .leading, spacing: 12) {
-            Picker("Results", selection: $suggestionsOnly) {
+            Picker("Results", selection: $scan.suggestionsOnly) {
                 Text("Suggested changes (\(suggestions.count))").tag(true)
                 Text("All results (\(scan.results.count))").tag(false)
             }.pickerStyle(.segmented)

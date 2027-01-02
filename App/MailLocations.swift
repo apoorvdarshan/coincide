@@ -60,6 +60,49 @@ enum MailLocations {
         }
     }
 
+    /// Takes how many seconds ago the Mac fell asleep and woke. Messages are read one at a time, newest first,
+    /// because asking a large Inbox to filter them freezes Mail. One line each: age, Message-ID, sender, subject.
+    private static let arrivalsScript = """
+    on run argv
+        set started to current date
+        set earliest to started - ((item 1 of argv) as integer)
+        set latest to started - ((item 2 of argv) as integer)
+        set found to {}
+        tell application "Mail"
+            repeat with n from 1 to count of (get every mailbox of inbox)
+                set box to a reference to mailbox n of inbox
+                repeat with i from 1 to 60
+                    try
+                        set arrived to date received of message i of box
+                        if arrived < earliest then exit repeat
+                        if arrived ≤ latest and read status of message i of box is false then
+                            set {messageID, author, topic} to {message id, sender, subject} of message i of box
+                            set end of found to ((started - arrived) as integer as text) & tab & messageID & tab & author & tab & topic
+                        end if
+                    on error number code
+                        if code is -1719 or code is -1728 then exit repeat
+                        error number code
+                    end try
+                end repeat
+            end repeat
+        end tell
+        set AppleScript's text item delimiters to linefeed
+        return found as text
+    end run
+    """
+
+    /// Unread Inbox messages that arrived between two times.
+    static func arrivals(from start: Date, to end: Date) -> Swift.Result<[Retries.Arrival], Failure> {
+        let now = Date()
+        return run(arrivalsScript, [start, end].map { String(Int(now.timeIntervalSince($0))) }).map { lines in
+            lines.compactMap { line in
+                let parts = line.split(separator: "\t", maxSplits: 3, omittingEmptySubsequences: false).map(String.init)
+                guard parts.count == 4, let age = TimeInterval(parts[0]) else { return nil }
+                return .init(messageID: parts[1], sender: parts[2], subject: parts[3], received: now.addingTimeInterval(-age))
+            }
+        }
+    }
+
     /// Takes account, seconds since it arrived, how many seconds earlier it may have arrived, and Message-ID,
     /// then the names of more mailboxes to look in after the Inbox.
     /// Answers Mail's own ID for the message, or 0.

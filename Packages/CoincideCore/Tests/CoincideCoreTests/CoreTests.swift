@@ -625,6 +625,21 @@ let sample = EmailMessage(from: "Sales Guy <sales@pushy.example>", to: ["me@exam
         #expect(!facts.contains("may be forged"))
     }
 
+    /// Bulk mail that passes no check is pointed out. Newsletters that pass one, and personal mail, are not.
+    @Test func bulkMailWithoutAnyPassedCheck() {
+        func flagged(_ headers: [String: String], _ body: String = "Abmelden: https://a.example/u") -> Bool {
+            EmailSignals.describe(EmailMessage(from: "News <n@a.example>", to: [], subject: "Tips", headers: headers, body: body))
+                .contains { $0.contains("no sender check passed") }
+        }
+        #expect(flagged(["received-spf": "softfail (mx: 192.0.2.1)"]))
+        #expect(flagged(["authentication-results": "mx; spf=softfail; dkim=none", "list-unsubscribe": "<https://a.example/u>"], "Hi"))
+        #expect(!flagged(["authentication-results": "mx; spf=softfail; dkim=pass"]))
+        #expect(!flagged(["authentication-results": "mx; spf=pass; dkim=none", "received-spf": "fail"]))
+        #expect(!flagged(["received-spf": "pass"]))
+        #expect(!flagged([:]))
+        #expect(!flagged(["received-spf": "softfail"], "See you at lunch"))
+    }
+
     /// A failed SPF or DKIM is still reported as possible forgery, with or without DMARC.
     @Test func realAuthFailuresAreStillForgery() {
         for header in ["mx; spf=fail; dkim=pass; dmarc=fail", "mx; spf=pass; dkim=fail", "mx; spf=softfail"] {

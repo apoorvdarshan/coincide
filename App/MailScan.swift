@@ -71,6 +71,7 @@ final class MailScan {
     var failed = 0
     var pending: Int { total - processed - skipped - failed }
     var results = [ScanRow]()
+    var suggestionsOnly = true
     var selection = Set<String>()
     var reviewing = false
     var busy: Bool { running || applying || loadingFolders }
@@ -112,6 +113,7 @@ final class MailScan {
         failed = 0
         total = 0
         results = []
+        suggestionsOnly = true
         selection = []
         status = "Finding messages…"
         task = Task {
@@ -178,7 +180,12 @@ final class MailScan {
                 if total == 0 { status = "No messages matched these filters." }
                 else if scope.listsOnly { status = "Finished. See Subscriptions." }
                 else if results.isEmpty { status = "No new results. Choose Recheck to include previously processed mail." }
-                else { status = "Scan complete. Review the suggestions below." }
+                else {
+                    let suggested = results.filter(\.eligible).count
+                    let kept = results.filter { $0.decision.action == .kept }.count
+                    suggestionsOnly = suggested > 0
+                    status = "Scan complete. \(suggested) suggested, \(kept) kept."
+                }
             } catch is CancellationError {
                 status = "Cancelled. No messages changed."
             } catch {

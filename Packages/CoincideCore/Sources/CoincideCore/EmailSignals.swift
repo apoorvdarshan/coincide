@@ -65,12 +65,24 @@ public enum EmailSignals {
     }
 
     static func authentication(_ email: EmailMessage) -> Authentication? {
-        guard let auth = email.headers["authentication-results"]?.lowercased() else { return nil }
+        let auth = email.headers["authentication-results"]?.lowercased()
         let checks = ["spf", "dkim", "dmarc"]
-        return Authentication(
-            passed: checks.filter { auth.contains("\($0)=pass") },
-            failed: checks.filter { auth.contains("\($0)=fail") || auth.contains("\($0)=softfail") }
+        var result = Authentication(
+            passed: checks.filter { auth?.contains("\($0)=pass") == true },
+            failed: checks.filter { auth?.contains("\($0)=fail") == true || auth?.contains("\($0)=softfail") == true }
         )
+        // Some servers report SPF only here. A pass is not counted, because the sender can add this header too.
+        let spf = email.headers["received-spf"]?.lowercased().trimmingCharacters(in: .whitespaces) ?? ""
+        if auth?.contains("spf=") != true, spf.hasPrefix("fail") || spf.hasPrefix("softfail") { result.failed.insert("spf", at: 0) }
+        return auth == nil && result.failed.isEmpty ? nil : result
+    }
+
+    /// Says it can be unsubscribed from, in a header or in the text.
+    static func looksBulk(_ email: EmailMessage) -> Bool {
+        if email.headers["list-unsubscribe"] != nil || email.headers["precedence"]?.lowercased() == "bulk" { return true }
+        let body = email.body.lowercased()
+        return ["unsubscribe", "abmelden", "abbestellen", "désabonner", "desabonner", "darse de baja", "disiscriviti", "afmelden"]
+            .contains { body.contains($0) }
     }
 
     /// Whether the receiving server confirmed that the address in From is real: DMARC passed, or DKIM passed
@@ -197,6 +209,11 @@ public enum EmailSignals {
             facts.append("This is a real reply inside an existing email thread, so the person very likely wrote to this sender first.")
         } else if saysReply, email.headers["message-id"] != nil {
             facts.append("The subject starts with \"Re:\" but the email is not a reply to anything, a common trick to look like a conversation.")
+        }
+
+        if !isReply, looksBulk(email), let auth, auth.passed.isEmpty, auth.failed.contains(where: { $0 != "dmarc" }) {
+            facts.append("This is bulk mail and no sender check passed. Real newsletters and shops normally pass, so nothing shows that the person knows this sender or signed up. "
+                + "Answer spam unless the message itself proves otherwise.")
         }
 
         if isBulk, !isReply {
